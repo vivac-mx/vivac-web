@@ -752,7 +752,7 @@ function actualizarRenta() {
   var res = document.getElementById("cal-resumen"), card = document.getElementById("renta-form");
   var vacio = document.getElementById("auto-vacio"), borrar = document.getElementById("cal-borrar");
   borrar.hidden = !RENTA.desde;
-  if (!RENTA.desde) { res.textContent = "Elige la fecha de recogida (a partir de mañana)."; }
+  if (!RENTA.desde) { res.textContent = "Elige las fechas de recogida y devolución del vehículo"; }
   else if (!RENTA.hasta) { res.textContent = "Recogida: " + fechaLarga(RENTA.desde) + ". Ahora elige la fecha de devolución."; }
   else { res.textContent = "Recogida: " + fechaLarga(RENTA.desde) + " · Devolución: " + fechaLarga(RENTA.hasta); }
   var listo = !!(RENTA.auto && RENTA.desde && RENTA.hasta);
