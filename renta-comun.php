@@ -106,10 +106,15 @@ function clip($metodo, $ruta, $cuerpo = null) {
 }
 
 function enviar($para, $asunto, $texto, $responder = '') {
+    return enviar_smtp($para, $asunto, $texto, '', [], $responder);
+}
     $h = "From: vivac.mx <no-reply@vivac.mx>\r\n"
         . ($responder !== '' ? "Reply-To: $responder\r\n" : '')
         . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-    return @mail($para, mb_encode_mimeheader($asunto, 'UTF-8', 'B', "\r\n"), $texto, $h);
+    return require_once __DIR__ . '/smtp.php';
+
+function enviar_smtp($para, $asunto, $texto, $html = '', $adjuntos = [], $responder = '') {
+    return vivac_smtp_send($para, $asunto, $texto, $html, $adjuntos, $responder);
 }
 
 // ---------- Formato, número de reserva, correo con adjuntos y calendario ----------
@@ -127,7 +132,9 @@ function numero_reserva($r) {
 }
 
 // Correo con texto, HTML y adjuntos. $adjuntos: [['nombre' => , 'tipo' => , 'datos' => ]]
-function enviar_completo($para, $asunto, $texto, $html, $adjuntos = [], $responder = '') {
+function enviar_completo($para, $asunto, $texto, $responder = '') {
+    return enviar_smtp($para, $asunto, $texto, '', [], $responder);
+}
     $b1 = 'mix_' . bin2hex(random_bytes(8));
     $b2 = 'alt_' . bin2hex(random_bytes(8));
     $h = "From: vivac.mx <no-reply@vivac.mx>\r\n"
@@ -142,7 +149,10 @@ function enviar_completo($para, $asunto, $texto, $html, $adjuntos = [], $respond
             . "Content-Disposition: attachment; filename=\"{$a['nombre']}\"\r\n\r\n" . chunk_split(base64_encode($a['datos']));
     }
     $c .= "--$b1--\r\n";
-    return @mail($para, mb_encode_mimeheader($asunto, 'UTF-8', 'B', "\r\n"), $c, $h);
+    return require_once __DIR__ . '/smtp.php';
+
+function enviar_smtp($para, $asunto, $texto, $html = '', $adjuntos = [], $responder = '') {
+    return vivac_smtp_send($para, $asunto, $texto, $html, $adjuntos, $responder);
 }
 
 function ics_texto($t) {
