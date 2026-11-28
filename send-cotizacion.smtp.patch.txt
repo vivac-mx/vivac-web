@@ -1,0 +1,15 @@
+Archivo: public_html/send-cotizacion.php
+
+Reemplaza la función de envío SMTP anterior por esta función:
+
+function enviar_smtp($para, $asunto, $texto, $responder = '') {
+    require_once __DIR__ . '/../smtp.php';
+    return vivac_smtp_send($para, $asunto, $texto, '', [], $responder);
+}
+
+El formulario debe llamar a:
+
+enviar_smtp(DESTINO, $asunto, $cuerpo, $correo)
+
+La ubicación de smtp.php debe ser:
+/domains/vivac.mx/smtp.php

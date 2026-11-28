@@ -1,0 +1,17 @@
+Archivo: public_html/renta-comun.php
+
+Reemplaza la función de envío SMTP anterior por esta función:
+
+function enviar_smtp($para, $asunto, $texto, $html = '', $adjuntos = [], $responder = '') {
+    require_once __DIR__ . '/../smtp.php';
+    return vivac_smtp_send($para, $asunto, $texto, $html, $adjuntos, $responder);
+}
+
+Esta integración conserva:
+- El correo de texto y HTML.
+- Los archivos PDF.
+- Los archivos de reservación.
+- La dirección Reply-To del cliente.
+
+La ubicación de smtp.php debe ser:
+/domains/vivac.mx/smtp.php
