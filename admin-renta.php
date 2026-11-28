@@ -162,13 +162,29 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         volver($q);
     }
     if ($accion === 'reenviar') {
+        $a = (string) ($_POST['a'] ?? 'ambos');
         $rr = null;
         foreach (todas() as $x) { if ($x['id'] === $id) { $rr = $x; } }
         if ($rr && !es_bloqueo($rr) && $rr['estado'] === 'confirmada') {
-            enviar_confirmaciones($rr);
-            aviso('Correos de confirmación reenviados al cliente y a vivac.mx.');
+            $e = enviar_confirmaciones($rr, $a);
+            $partes = [];
+            if ($e['cliente'] !== null) { $partes[] = 'cliente: ' . ($e['cliente'] ? 'enviado' : 'FALLÓ'); }
+            if ($e['staff'] !== null) { $partes[] = 'vivac.mx: ' . ($e['staff'] ? 'enviado' : 'FALLÓ'); }
+            $fallo = $e['cliente'] === false || $e['staff'] === false;
+            aviso('Correo de confirmación → ' . implode(' · ', $partes) . ($e['pdf'] ? ' (con PDF).' : ' (SIN PDF: no se pudo generar).'), $fallo ? 'err' : 'ok');
         } else {
             aviso('No se puede reenviar esta reservación.', 'err');
+        }
+        volver($q);
+    }
+    if ($accion === 'verificar') {
+        $rr = null;
+        foreach (todas() as $x) { if ($x['id'] === $id) { $rr = $x; } }
+        if ($rr && !empty($rr['clip_id']) && !es_bloqueo($rr)) {
+            $res = procesar_pago($rr['clip_id'], 'panel');
+            aviso($res['detalle'], $res['confirmada'] ? 'ok' : 'err');
+        } else {
+            aviso('Esta reservación no tiene un pago de Clip que verificar.', 'err');
         }
         volver($q);
     }
@@ -328,8 +344,12 @@ details{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:12px
 <div class="acc">
 <?php if (!$bl && $det['estado'] === 'confirmada') { ?><a class="btn n" href="admin-renta.php?pdf=<?= h($det['id']) ?>">Descargar PDF</a><?php } ?>
 <?php if (!$bl && $tel !== '') { ?><a class="btn v" href="https://wa.me/<?= h($tel) ?>" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a><?php } ?>
-<?php if (!$bl && $det['estado'] === 'confirmada') { ?>
-<form method="post" data-confirmar="¿Reenviar los correos de confirmación al cliente y a vivac.mx?"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="accion" value="reenviar"><input type="hidden" name="id" value="<?= h($det['id']) ?>"><button class="btn g" type="submit">Reenviar correos</button></form>
+<?php if (!$bl && $det['estado'] === 'confirmada') {
+    foreach (['cliente' => 'Reenviar al cliente', 'staff' => 'Reenviar a vivac.mx', 'ambos' => 'Reenviar a ambos'] as $va => $ta) { ?>
+<form method="post" data-confirmar="¿<?= $ta ?> el correo de confirmación con el PDF?"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="accion" value="reenviar"><input type="hidden" name="a" value="<?= $va ?>"><input type="hidden" name="id" value="<?= h($det['id']) ?>"><button class="btn g" type="submit"><?= $ta ?></button></form>
+<?php } } ?>
+<?php if (!$bl && !empty($det['clip_id']) && in_array($det['estado'], ['pendiente', 'expirada', 'pago_sin_fechas'], true)) { ?>
+<form method="post"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="accion" value="verificar"><input type="hidden" name="id" value="<?= h($det['id']) ?>"><button class="btn v" type="submit">Verificar pago en Clip</button></form>
 <?php } ?>
 </div>
 
@@ -395,9 +415,16 @@ details{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:12px
 <tr><td><?= h(numero_reserva($r)) ?></td><td><b><?= h($r['nombre']) ?></b><br><small><?= h($r['telefono']) ?></small></td>
 <td><?= h(date('d/m/Y', strtotime($r['desde']))) ?> – <?= h(date('d/m/Y', strtotime($r['hasta']))) ?></td><td><?= h($r['dias']) ?></td>
 <td><?= es_bloqueo($r) ? '—' : h(dinero($r['total'])) ?></td><td><span class="tag <?= $cls ?>"><?= h($etq) ?></span></td>
-<td><a class="btn g" href="?ver=<?= h($r['id']) ?>&amp;mes=<?= h($mes) ?>">Ver</a></td></tr>
+<td style="white-space:nowrap"><a class="btn g" href="?ver=<?= h($r['id']) ?>&amp;mes=<?= h($mes) ?>"><?= $r['estado'] === 'pendiente' ? 'Ver / verificar' : 'Ver' ?></a><?php if (!es_bloqueo($r) && $r['estado'] === 'confirmada') { ?> <a class="btn n" href="admin-renta.php?pdf=<?= h($r['id']) ?>">PDF</a><?php } ?></td></tr>
 <?php } ?>
 </table></div>
+
+<?php
+$logf = dirname(ruta_datos()) . '/avisos-clip.log';
+$logl = is_file($logf) ? array_slice((array) file($logf, FILE_IGNORE_NEW_LINES), -40) : [];
+?>
+<h2>Registro de avisos de Clip</h2>
+<details><summary>Últimos avisos y verificaciones de pago</summary><pre style="white-space:pre-wrap;font-size:12px;margin:10px 0 0"><?= h($logl ? implode("\n", array_reverse($logl)) : 'Todavía no hay avisos.') ?></pre></details>
 </main>
 <script nonce="<?= $nonce ?>">
 document.querySelectorAll("form[data-confirmar]").forEach(function (f) {

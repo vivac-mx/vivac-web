@@ -12,7 +12,7 @@ $r = [
     'nombre' => 'Cliente de Prueba', 'correo' => 'cliente@ejemplo.com', 'telefono' => '+52 9981234567',
 ];
 if (isset($_GET['enviar'])) {
-    enviar_confirmaciones($r, true);
+    enviar_confirmaciones($r, 'staff');
     header('Content-Type: text/plain; charset=utf-8');
     echo 'Correo de prueba enviado a ' . (config()['correo_aviso'] ?? 'info@vivac.mx') . '. Revisa también spam.';
     exit;

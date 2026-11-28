@@ -28,7 +28,7 @@ if ($largo < 6 || $largo > 10 || ($clave === '52' && $largo !== 10)) {
     responder(['ok' => false, 'error' => 'Revisa tu número de teléfono.'], 422);
 }
 if (!fecha_ok($desde) || !fecha_ok($hasta)) { responder(['ok' => false, 'error' => 'Elige fechas válidas.'], 422); }
-if ($desde < date('Y-m-d')) { responder(['ok' => false, 'error' => 'La fecha de recogida no puede ser un día pasado.'], 422); }
+if ($desde <= date('Y-m-d')) { responder(['ok' => false, 'error' => 'La recogida puede ser a partir de mañana. Para rentar el mismo día escríbenos por WhatsApp.'], 422); }
 if ($hasta < $desde) { responder(['ok' => false, 'error' => 'La devolución no puede ser anterior a la recogida.'], 422); }
 
 $dias = max(1, (int) round((strtotime($hasta) - strtotime($desde)) / 86400));
@@ -61,7 +61,7 @@ $res = con_reservas(function (&$lista) use ($desde, $hasta, $nombre, $correo, $c
         'currency' => 'MXN',
         'purchase_description' => 'Garantia renta ' . $auto['nombre'] . ' del ' . $desde . ' al ' . $hasta . ' (primer dia)',
         'redirection_url' => [
-            'success' => $sitio . '/?renta=ok#renta',
+            'success' => $sitio . '/?renta=ok&r=' . $id . '#renta',
             'error' => $sitio . '/?renta=error#renta',
             'default' => $sitio . '/#renta',
         ],

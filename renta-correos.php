@@ -43,8 +43,12 @@ function cuerpo_html($titulo, $intro, $bloques, $pie) {
         . '<p style="font-size:13px;color:#777">WhatsApp +52 998 339 4281 · info@vivac.mx · www.vivac.mx</p></div>';
 }
 
-// Envía la confirmación al cliente y a vivac.mx. Con $soloStaff = true solo se manda a vivac.mx (pruebas).
-function enviar_confirmaciones($r, $soloStaff = false) {
+// Envía la confirmación al cliente y/o a vivac.mx. $a: 'ambos', 'cliente' o 'staff' (true equivale a 'staff').
+// Devuelve qué correos aceptó el servidor de correo (null = no se intentó) y si se pudo generar el PDF.
+function enviar_confirmaciones($r, $a = 'ambos') {
+    if ($a === true) { $a = 'staff'; }
+    if ($a !== 'cliente' && $a !== 'staff') { $a = 'ambos'; }
+    $salida = ['cliente' => null, 'staff' => null, 'pdf' => false];
     $auto = vehiculo();
     $num = numero_reserva($r);
     $staff = (string) (config()['correo_aviso'] ?? 'info@vivac.mx');
@@ -54,24 +58,93 @@ function enviar_confirmaciones($r, $soloStaff = false) {
     } catch (Throwable $e) {
         error_log('PDF de reserva: ' . $e->getMessage());
     }
+    $salida['pdf'] = count($adj) > 0;
     $res = detalle_reserva($r);
     $cli = detalle_cliente($r);
 
-    if (!$soloStaff) {
+    if ($a !== 'staff') {
         $texto = "Hola {$r['nombre']},\n\n¡Tu reserva está confirmada!\n\n" . cuerpo_texto($res) . "\n"
             . ($adj ? "Adjuntamos tu comprobante de reserva en PDF.\n" : '')
             . "Un asesor de vivac.mx te contactará por WhatsApp para coordinar la entrega.\nWhatsApp +52 998 339 4281 · info@vivac.mx\n";
         $html = cuerpo_html('Reserva confirmada', 'Hola ' . $r['nombre'] . ', ¡tu reserva está confirmada!', ['Datos de la reserva' => $res],
             ($adj ? 'Adjuntamos tu comprobante de reserva en PDF. ' : '') . 'Un asesor de vivac.mx te contactará por WhatsApp para coordinar la entrega.');
-        enviar_completo($r['correo'], "Reserva confirmada $num - vivac.mx", $texto, $html, $adj);
+        $salida['cliente'] = enviar_completo($r['correo'], "Reserva confirmada $num - vivac.mx", $texto, $html, $adj);
     }
 
-    $adjStaff = $adj;
-    $adjStaff[] = ['nombre' => "Reserva-$num.ics", 'tipo' => 'text/calendar; charset=UTF-8; method=PUBLISH', 'datos' => ics_calendario([ics_evento($r, $auto)])];
-    $texto = "Se confirmó el pago de la garantía y las fechas quedaron bloqueadas.\n\n" . cuerpo_texto($res) . "\nCLIENTE\n" . cuerpo_texto($cli)
-        . "\nSe adjunta el PDF y un archivo .ics para agregar la reserva a Google Calendar.\n";
-    $html = cuerpo_html("Reserva confirmada $num", 'Se confirmó el pago de la garantía y las fechas quedaron bloqueadas.',
-        ['Datos de la reserva' => $res, 'Datos del cliente' => $cli],
-        'Se adjunta el PDF de la reserva y un archivo .ics para agregarla a Google Calendar.');
-    enviar_completo($staff, "Reserva confirmada $num - {$r['nombre']}", $texto, $html, $adjStaff, $r['correo']);
+    if ($a !== 'cliente') {
+        $adjStaff = $adj;
+        $adjStaff[] = ['nombre' => "Reserva-$num.ics", 'tipo' => 'text/calendar; charset=UTF-8; method=PUBLISH', 'datos' => ics_calendario([ics_evento($r, $auto)])];
+        $texto = "Se confirmó el pago de la garantía y las fechas quedaron bloqueadas.\n\n" . cuerpo_texto($res) . "\nCLIENTE\n" . cuerpo_texto($cli)
+            . "\nSe adjunta el PDF y un archivo .ics para agregar la reserva a Google Calendar.\n";
+        $html = cuerpo_html("Reserva confirmada $num", 'Se confirmó el pago de la garantía y las fechas quedaron bloqueadas.',
+            ['Datos de la reserva' => $res, 'Datos del cliente' => $cli],
+            'Se adjunta el PDF de la reserva y un archivo .ics para agregarla a Google Calendar.');
+        $salida['staff'] = enviar_completo($staff, "Reserva confirmada $num - {$r['nombre']}", $texto, $html, $adjStaff, $r['correo']);
+    }
+    return $salida;
+}
+
+// Registro de avisos y verificaciones de pago (carpeta privada, fuera de public_html).
+function registro_clip($linea) {
+    $f = dirname(ruta_datos()) . '/avisos-clip.log';
+    if (is_file($f) && filesize($f) > 200000) {
+        $t = array_slice((array) file($f), -200);
+        @file_put_contents($f, implode('', $t));
+    }
+    @file_put_contents($f, date('Y-m-d H:i:s') . ' ' . $linea . "\n", FILE_APPEND | LOCK_EX);
+}
+
+// Consulta a Clip el estado REAL del pago y, si está pagado, confirma la reservación, bloquea las fechas
+// y envía los correos. Se usa desde el aviso de Clip, desde el regreso del cliente al sitio y desde el panel.
+// Devuelve ['confirmada' => bool, 'detalle' => texto].
+function procesar_pago($pid, $origen) {
+    list($codigo, $j) = clip('GET', '/v2/checkout/' . $pid);
+    $estado = is_array($j) ? (string) ($j['status'] ?? '') : '';
+    registro_clip("[$origen] pago $pid -> HTTP $codigo, estado '$estado'");
+    $pagado = $codigo === 200 && in_array($estado, ['CHECKOUT_COMPLETED', 'COMPLETED'], true);
+    if (!$pagado) {
+        return ['confirmada' => false, 'detalle' => "Clip respondió HTTP $codigo con estado '" . ($estado !== '' ? $estado : 'sin estado') . "'. Si el cliente ya pagó, revisa el registro de avisos y avísame este mensaje."];
+    }
+    $aviso = con_reservas(function (&$lista) use ($pid) {
+        foreach ($lista as $i => $r) {
+            if (($r['clip_id'] ?? '') !== $pid) { continue; }
+            if ($r['estado'] === 'confirmada') { return ['tipo' => 'ya', 'r' => $r]; }
+            if ($r['estado'] === 'pago_sin_fechas' || $r['estado'] === 'cancelada') { return ['tipo' => 'ya', 'r' => $r]; }
+            if ($r['estado'] === 'expirada') {
+                $otras = $lista;
+                unset($otras[$i]);
+                if (traslapa($otras, $r['desde'], $r['hasta'])) {
+                    $lista[$i]['estado'] = 'pago_sin_fechas';
+                    return ['tipo' => 'conflicto', 'r' => $lista[$i]];
+                }
+            }
+            $max = 0;
+            foreach ($lista as $otro) {
+                if (!empty($otro['seq'])) { $max = max($max, (int) $otro['seq']); }
+            }
+            $lista[$i]['estado'] = 'confirmada';
+            $lista[$i]['pagado'] = time();
+            $lista[$i]['seq'] = $max + 1;
+            return ['tipo' => 'ok', 'r' => $lista[$i]];
+        }
+        return null;
+    });
+    if (!$aviso) {
+        return ['confirmada' => false, 'detalle' => 'Clip confirma el pago, pero no encontré una reservación con ese pago.'];
+    }
+    $r = $aviso['r'];
+    if ($aviso['tipo'] === 'ya') {
+        $ok = $r['estado'] === 'confirmada';
+        return ['confirmada' => $ok, 'detalle' => $ok ? 'La reservación ya estaba confirmada.' : 'La reservación está en estado ' . $r['estado'] . '.'];
+    }
+    if ($aviso['tipo'] === 'ok') {
+        $e = enviar_confirmaciones($r);
+        registro_clip('[' . $origen . '] reserva ' . numero_reserva($r) . ' confirmada; correos cliente=' . var_export($e['cliente'], true) . ' vivac=' . var_export($e['staff'], true) . ' pdf=' . var_export($e['pdf'], true));
+        return ['confirmada' => true, 'detalle' => 'Pago verificado. Reserva ' . numero_reserva($r) . ' confirmada, fechas bloqueadas y correos enviados.'];
+    }
+    $staff = (string) (config()['correo_aviso'] ?? 'info@vivac.mx');
+    enviar($staff, 'URGENTE: pago recibido sin fechas disponibles ' . strtoupper($r['id']),
+        "Clip confirmó un pago, pero las fechas ya fueron tomadas por otra reservación. Hay que contactar al cliente y resolver (otras fechas o reembolso desde Clip).\n\n"
+        . cuerpo_texto(detalle_cliente($r)) . 'Fechas: ' . fecha_larga($r['desde']) . ' al ' . fecha_larga($r['hasta']) . "\nPago Clip: " . $r['clip_id'] . "\n", $r['correo']);
+    return ['confirmada' => false, 'detalle' => 'El pago está hecho, pero las fechas ya las ocupa otra reservación. Se avisó a vivac.mx para resolverlo con el cliente.'];
 }

@@ -739,7 +739,7 @@ function pintarCal() {
       if (ocu) { b.classList.add("ocupado"); }
       if (f === RENTA.desde || f === RENTA.hasta) { b.classList.add("sel"); }
       else if (RENTA.desde && RENTA.hasta && f > RENTA.desde && f < RENTA.hasta) { b.classList.add("rango"); }
-      b.disabled = f < hoy || ocu || (eligiendo && (f < RENTA.desde || f >= lim));
+      b.disabled = f <= hoy || ocu || (eligiendo && (f < RENTA.desde || f >= lim));
       b.setAttribute("aria-label", fechaLarga(f) + (ocu ? " (no disponible)" : ""));
       b.onclick = function () { elegirDia(f); };
       g.appendChild(b);
@@ -752,7 +752,7 @@ function actualizarRenta() {
   var res = document.getElementById("cal-resumen"), card = document.getElementById("renta-form");
   var vacio = document.getElementById("auto-vacio"), borrar = document.getElementById("cal-borrar");
   borrar.hidden = !RENTA.desde;
-  if (!RENTA.desde) { res.textContent = "Elige la fecha de recogida."; }
+  if (!RENTA.desde) { res.textContent = "Elige la fecha de recogida (a partir de mañana)."; }
   else if (!RENTA.hasta) { res.textContent = "Recogida: " + fechaLarga(RENTA.desde) + ". Ahora elige la fecha de devolución."; }
   else { res.textContent = "Recogida: " + fechaLarga(RENTA.desde) + " · Devolución: " + fechaLarga(RENTA.hasta); }
   var listo = !!(RENTA.auto && RENTA.desde && RENTA.hasta);
@@ -812,6 +812,15 @@ document.getElementById("renta-form").addEventListener("submit", function (e) {
   if (q.get("renta") === "ok") {
     a.className = "aviso"; a.hidden = false;
     a.textContent = "¡Gracias! Recibimos tu pago. En unos minutos te enviaremos la confirmación por correo y un asesor te contactará por WhatsApp.";
+    var rid = q.get("r");
+    if (rid) {
+      fetch("renta-verificar.php?r=" + encodeURIComponent(rid), { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.confirmada) { a.textContent = "¡Reserva confirmada! Te enviamos a tu correo la confirmación con tu número de reserva y el PDF."; }
+        })
+        .catch(function () {});
+    }
   } else if (q.get("renta") === "error") {
     a.className = "aviso err"; a.hidden = false;
     a.textContent = "El pago no se completó. Tus fechas se liberan en unos minutos y puedes intentarlo de nuevo o escribirnos por WhatsApp.";
