@@ -63,7 +63,7 @@ function vivac_smtp_send($para, $asunto, $texto, $html = '', $adjuntos = [], $re
         if ($html !== '' || !empty($adjuntos)) {
             $mezcla = 'mix_' . bin2hex(random_bytes(8));
             $alternativa = 'alt_' . bin2hex(random_bytes(8));
-            $mensaje = $cabeceras . 'Content-Type: multipart/mixed; boundary="' . $mezcla . '"\r\n\r\n';
+            $mensaje = $cabeceras . 'Content-Type: multipart/mixed; boundary="' . $mezcla . "\"\r\n\r\n";
             $mensaje .= '--' . $mezcla . "\r\nContent-Type: multipart/alternative; boundary=\"" . $alternativa . "\"\r\n\r\n";
             $mensaje .= '--' . $alternativa . "\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($texto));
             if ($html !== '') {
