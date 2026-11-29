@@ -186,13 +186,14 @@ form{grid-template-columns:1fr}
     <a href="#inicio" aria-label="vivac.mx, inicio"><img src="logo-vivac.png" alt="vivac.mx"></a>
     <nav aria-label="Principal">
       <a href="#paquetes">Paquetes</a>
-      <a href="#destinos">Destinos</a>
-      <a href="#renta">Renta de auto</a>
       <a href="#cotizar">Cotizar</a>
+      <a href="#renta">Renta de auto</a>
+      <a href="#destinos">Más destinos</a>
+      <a href="#valores">Lo que nos mueve</a>
       <a href="#nosotros">Quiénes somos</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a class="btn" href="#cotizar">Cotiza tu viaje</a>
+    <a class="btn" href="#renta">Renta un auto</a>
   </div>
 </header>
 
@@ -203,7 +204,7 @@ form{grid-template-columns:1fr}
       <h1 id="hero-titulo">Tu viaje a Cancún, armado a tu medida.</h1>
       <p class="lead" id="hero-texto">Somos una agencia de viajes online 100% mexicana. Cuéntanos cuándo quieres viajar y te enviamos una cotización clara de vuelo y hotel.</p>
       <div class="acciones">
-        <a class="btn" href="#cotizar">Cotiza tu viaje</a>
+        <a class="btn" href="#renta">Renta un auto</a>
         <a class="btn claro" href="#paquetes">Ver paquetes</a>
       </div>
       <p class="nota" id="hero-nota">Vuelo + hotel con la mejor relación precio-calidad. Comparamos aerolíneas y hoteles por ti.</p>
@@ -265,7 +266,7 @@ form{grid-template-columns:1fr}
         </div>
         <input type="hidden" id="clave" name="clave" value="52">
       </div>
-      <label>Ciudad de salida<input name="origen" required placeholder="Ej. Ciudad de México"></label>
+      <label>Desde dónde viajas<input name="origen" required placeholder="Ej. Ciudad de México"></label>
       <label>Destino
         <select id="destino" name="destino">
           <option>Cancún</option><option>Los Cabos</option><option>Puerto Vallarta</option><option>Huatulco</option>
@@ -273,7 +274,7 @@ form{grid-template-columns:1fr}
           <option>San Miguel de Allende</option><option>Otro destino de México</option><option>Destino internacional</option>
         </select>
       </label>
-      <label>Presupuesto aproximado<input name="presupuesto" placeholder="Ej. $25,000 MXN"></label>
+      <label>Presupuesto aproximado<input id="presupuesto" name="presupuesto" inputmode="numeric" pattern="\$?[0-9,]*" placeholder="$25,000" autocomplete="off"></label>
       <label class="full" id="otro-destino-campo" hidden>¿A qué destino quieres viajar?<input name="otro_destino" maxlength="100" disabled></label>
       <label>Fecha de salida<input type="date" name="salida" required></label>
       <label>Fecha de regreso<input type="date" name="regreso" required></label>
@@ -334,6 +335,7 @@ form{grid-template-columns:1fr}
               <input type="hidden" id="rp-clave" name="clave" value="52">
             </div>
             <label class="chk"><input type="checkbox" required> Entiendo que hoy se cobrará el primer día de renta como garantía de mi reservación.</label>
+            <label class="chk"><input type="checkbox" name="acepta_terminos" value="1" required> He leído y acepto los <a href="terminos-renta.html" target="_blank" rel="noopener">términos y condiciones de renta de auto</a>.</label>
           </div>
           <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn verde" type="submit" id="renta-btn">Reservar y pagar garantía</button>
@@ -345,7 +347,7 @@ form{grid-template-columns:1fr}
   </div>
 </section>
 
-<section class="valores">
+<section class="valores" id="valores">
   <div class="wrap">
     <h2>Lo que nos mueve</h2>
     <p class="sub">Los valores con los que atendemos cada viaje.</p>
@@ -406,6 +408,13 @@ function hoy() {
   return d.toISOString().slice(0, 10);
 }
 function fijarMinimos() { salida.min = hoy(); regreso.min = salida.value || hoy(); }
+var presupuesto = form.elements["presupuesto"];
+function formatearPresupuesto() {
+  var digitos = (presupuesto.value || "").replace(/\D/g, "");
+  presupuesto.value = digitos ? "$" + Number(digitos).toLocaleString("en-US") : "";
+}
+presupuesto.addEventListener("input", formatearPresupuesto);
+presupuesto.addEventListener("blur", formatearPresupuesto);
 fijarMinimos();
 salida.addEventListener("change", function () {
   regreso.min = salida.value || hoy();
@@ -456,6 +465,13 @@ function poner(id, texto) {
 }
 var POSICIONES = ["left bottom", "center 30%", "right top"];
 var COLORES = ["t1", "t2", "t3"];
+var seccionDestinos = document.getElementById("destinos");
+var seccionCotizar = document.getElementById("cotizar");
+var seccionRenta = document.getElementById("renta");
+if (seccionDestinos && seccionCotizar && seccionRenta) {
+  seccionCotizar.before(seccionDestinos);
+  seccionRenta.before(seccionDestinos);
+}
 
 cargar("datos/textos.json").then(function (d) {
   var i = d.inicio || {}, p = d.paquetes || {}, x = d.destinos || {};
