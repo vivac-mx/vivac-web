@@ -1,0 +1,44 @@
+{
+  "titulo": "Términos y condiciones de renta de auto",
+  "introduccion": "Estos términos regulan la renta de vehículos gestionada a través de vivac.mx. Al solicitar y pagar una reservación, la persona arrendataria declara que leyó y acepta estas condiciones.",
+  "actualizado": "29 de noviembre de 2026",
+  "secciones": [
+    {
+      "titulo": "1. Requisitos para rentar",
+      "texto": "La persona que rente el vehículo deberá tener al menos 25 años, presentar licencia de conducir vigente tipo A e identificación oficial vigente. También deberá entregar una garantía de $5,000.00 MXN, que podrá cubrirse en efectivo o con tarjeta de crédito. La garantía se devolverá después de recibir e inspeccionar el vehículo, siempre que no existan daños, multas, cargos pendientes u otros importes a cargo de la persona arrendataria."
+    },
+    {
+      "titulo": "2. Reservación y pago",
+      "texto": "La reservación queda sujeta a disponibilidad y se confirma cuando el pago solicitado se acredita correctamente. El pago del primer día de renta funciona como garantía de la reservación y permite bloquear las fechas seleccionadas."
+    },
+    {
+      "titulo": "3. Cancelaciones y cambios de fecha",
+      "texto": "En caso de cancelación, no se devuelve el pago correspondiente al primer día de renta. Antes de cancelar, la persona arrendataria deberá comunicarse con vivac.mx para consultar la posibilidad de reagendar las fechas. Cualquier cambio de fecha deberá solicitarse por correo electrónico, WhatsApp o teléfono y quedará sujeto a disponibilidad."
+    },
+    {
+      "titulo": "4. Entrega y devolución del vehículo",
+      "texto": "El vehículo se entrega con el tanque lleno de combustible y deberá devolverse con el tanque lleno. La devolución deberá realizarse en la fecha, horario y lugar acordados. Cualquier retraso, costo adicional o condición distinta a la pactada podrá generar cargos adicionales."
+    },
+    {
+      "titulo": "5. Daños, multas y responsabilidades",
+      "texto": "Los daños ocasionados al vehículo durante la renta podrán descontarse de la garantía y, cuando el importe sea mayor, cobrarse adicionalmente. Las multas, infracciones, recargos y gastos derivados de impericia, mal comportamiento, inexperiencia o incumplimiento de las normas de tránsito serán responsabilidad directa de la persona arrendataria y deberán cubrirse antes o al momento de la devolución del vehículo."
+    },
+    {
+      "titulo": "6. Obligaciones de la persona arrendataria",
+      "texto": "La persona arrendataria se obliga a proporcionar información verdadera, conducir con licencia vigente, respetar las leyes de tránsito, utilizar el vehículo de forma cuidadosa y no permitir que personas no autorizadas lo conduzcan. También deberá informar oportunamente cualquier accidente, falla, daño, retención o situación que afecte al vehículo."
+    },
+    {
+      "titulo": "7. Limitación de responsabilidad",
+      "texto": "La persona arrendataria será responsable de los daños, pérdidas, multas y obligaciones que se originen por el uso del vehículo durante el periodo de renta. Cualquier limitación de responsabilidad se aplicará únicamente en la medida permitida por la legislación vigente y no excluye obligaciones que legalmente no puedan excluirse."
+    },
+    {
+      "titulo": "8. Legislación aplicable",
+      "texto": "La relación de renta se interpretará conforme a la Ley de Movilidad del Estado de Quintana Roo, el Reglamento de Tránsito del Estado de Quintana Roo, el Código Civil para el Estado de Quintana Roo, el Código Nacional de Procedimientos Civiles y Familiares y el Código Penal para el Estado Libre y Soberano de Quintana Roo, en lo que resulte aplicable."
+    },
+    {
+      "titulo": "9. Aceptación y contacto",
+      "texto": "La aceptación de estos términos es obligatoria para continuar con una reservación en línea. Para solicitar cambios, reagendar fechas o aclarar algún cargo, la persona arrendataria puede comunicarse con vivac.mx por correo electrónico, WhatsApp o teléfono."
+    }
+  ],
+  "nota_legal": "Este documento debe revisarse y, en su caso, ajustarse con asesoría de una persona abogada que conozca la operación de renta de vehículos y la legislación aplicable en Quintana Roo."
+}
