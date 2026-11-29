@@ -130,3 +130,37 @@ content:
           - name: condiciones
             label: Condiciones de la renta (aparecen en el PDF de la reserva)
             type: text
+
+  - name: terminos_renta
+    label: Términos y condiciones de renta de auto
+    type: file
+    path: datos/terminos-renta.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título de la página
+        type: string
+        required: true
+      - name: introduccion
+        label: Introducción
+        type: text
+      - name: actualizado
+        label: Fecha de actualización
+        type: string
+      - name: secciones
+        label: Secciones
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título de la sección
+            type: string
+            required: true
+          - name: texto
+            label: Texto de la sección
+            type: text
+            required: true
+      - name: nota_legal
+        label: Nota legal
+        type: text
+
