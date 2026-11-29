@@ -5,7 +5,7 @@
  * Las credenciales se leen desde ../renta-config.php y no se guardan aquí.
  */
 function vivac_smtp_send($para, $asunto, $texto, $html = '', $adjuntos = [], $responder = '') {
-    $config = include __DIR__ . '/../renta-config.php';
+    $config = include __DIR__ . '/renta-config.php';
     $usuario = trim((string) ($config['correo_aviso'] ?? 'info@vivac.mx'));
     $contrasena = (string) ($config['smtp_password'] ?? '');
     if ($usuario === '' || $contrasena === '' || !filter_var($para, FILTER_VALIDATE_EMAIL)) {
