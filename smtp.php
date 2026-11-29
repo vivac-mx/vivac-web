@@ -71,7 +71,11 @@ function vivac_smtp_send($para, $asunto, $texto, $html = '', $adjuntos = [], $re
             }
             $mensaje .= '--' . $alternativa . "--\r\n";
             foreach ($adjuntos as $adjunto) {
-                $mensaje .= '--' . $mezcla . "\r\nContent-Type: " . $adjunto['tipo'] . '; name="' . $adjunto['nombre'] . ""\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename="' . $adjunto['nombre'] . "\"\r\n\r\n" . chunk_split(base64_encode($adjunto['datos']));
+                $mensaje .= '--' . $mezcla . "\r\n"
+                    . 'Content-Type: ' . $adjunto['tipo'] . '; name="' . $adjunto['nombre'] . "\"\r\n"
+                    . "Content-Transfer-Encoding: base64\r\n"
+                    . 'Content-Disposition: attachment; filename="' . $adjunto['nombre'] . "\"\r\n\r\n"
+                    . chunk_split(base64_encode($adjunto['datos']));
             }
             $mensaje .= '--' . $mezcla . "--\r\n";
         } else {
