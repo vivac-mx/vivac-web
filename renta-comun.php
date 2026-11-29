@@ -119,8 +119,27 @@ function fecha_larga($f) {
 
 function dinero($n) { return '$' . number_format((float) $n, 2) . ' MXN'; }
 
+function codigo_reserva_usado($lista, $codigo) {
+    foreach ($lista as $reserva) {
+        if (strcasecmp((string) ($reserva['codigo_reserva'] ?? ''), $codigo) === 0) { return true; }
+    }
+    return false;
+}
+
+function nuevo_codigo_reserva($lista) {
+    $alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    do {
+        $codigo = 'VIV';
+        for ($i = 0; $i < 8; $i++) {
+            $codigo .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
+        }
+    } while (codigo_reserva_usado($lista, $codigo));
+    return $codigo;
+}
+
 function numero_reserva($r) {
     if (($r['tipo'] ?? '') === 'bloqueo') { return 'BLOQUEO'; }
+    if (!empty($r['codigo_reserva'])) { return strtoupper((string) $r['codigo_reserva']); }
     return isset($r['seq']) ? sprintf('RES-%04d', (int) $r['seq']) : strtoupper((string) $r['id']);
 }
 
