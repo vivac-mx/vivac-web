@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Términos y condiciones de renta de auto | vivac.mx</title>
+  <style>
+    :root{--azul:#123b5d;--verde:#227c68;--arena:#f7f3ec;--gris:#4d5963;--blanco:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--arena);color:var(--gris);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+    header{background:var(--azul);padding:22px 20px;color:var(--blanco)}
+    header .wrap,main{max-width:920px;margin:0 auto}
+    header a{color:var(--blanco);text-decoration:none;font-weight:700}
+    main{padding:42px 20px 64px}
+    article{background:var(--blanco);border-radius:18px;padding:34px 38px;box-shadow:0 8px 30px rgba(18,59,93,.08)}
+    h1,h2{color:var(--azul);line-height:1.2}
+    h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 12px}
+    h2{font-size:1.35rem;margin:30px 0 8px}
+    .fecha{color:#68747d;font-size:.92rem;margin-bottom:28px}
+    .nota{border-left:4px solid var(--verde);background:#eef7f3;padding:16px 18px;margin-top:34px}
+    .volver{display:inline-block;margin-top:28px;color:var(--verde);font-weight:700}
+    @media(max-width:600px){article{padding:25px 21px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a href="index.html#renta">← Volver a Renta de Auto</a></div></header>
+  <main>
+    <article id="contenido"><p>Cargando términos y condiciones…</p></article>
+  </main>
+  <script>
+    function crear(tag, texto, clase) {
+      var e = document.createElement(tag);
+      if (clase) e.className = clase;
+      if (texto !== undefined) e.textContent = texto;
+      return e;
+    }
+    fetch('datos/terminos-renta.json', {cache:'no-cache'})
+      .then(function(r){ if(!r.ok) throw new Error('No se pudieron cargar los términos'); return r.json(); })
+      .then(function(d){
+        var c = document.getElementById('contenido');
+        c.textContent = '';
+        c.appendChild(crear('h1', d.titulo || 'Términos y condiciones de renta de auto'));
+        if (d.actualizado) c.appendChild(crear('p', 'Última actualización: ' + d.actualizado, 'fecha'));
+        if (d.introduccion) c.appendChild(crear('p', d.introduccion));
+        (d.secciones || []).forEach(function(s){
+          c.appendChild(crear('h2', s.titulo || ''));
+          c.appendChild(crear('p', s.texto || ''));
+        });
+        if (d.nota_legal) c.appendChild(crear('p', d.nota_legal, 'nota'));
+        var volver = crear('a', 'Volver a Renta de Auto', 'volver');
+        volver.href = 'index.html#renta';
+        c.appendChild(volver);
+      })
+      .catch(function(){ document.getElementById('contenido').textContent = 'No fue posible cargar los términos en este momento.'; });
+  </script>
+</body>
+</html>
