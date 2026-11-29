@@ -20,6 +20,10 @@ $correo = campo('correo', 150);
 $clave = preg_replace('/\D/', '', campo('clave', 4));
 $tel = preg_replace('/\D/', '', campo('telefono', 20));
 
+if (($_POST['acepta_terminos'] ?? '') !== '1') {
+    responder(['ok' => false, 'error' => 'Debes aceptar los términos y condiciones de renta para continuar.'], 422);
+}
+
 if ($nombre === '') { responder(['ok' => false, 'error' => 'Escribe tu nombre.'], 422); }
 if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) { responder(['ok' => false, 'error' => 'Escribe un correo electrónico válido.'], 422); }
 if ($clave === '') { $clave = '52'; }
