@@ -123,9 +123,9 @@ function procesar_pago($pid, $origen) {
                 if (!empty($otro['seq'])) { $max = max($max, (int) $otro['seq']); }
             }
             $lista[$i]['estado'] = 'confirmada';
-            $lista[$i]['pagado'] = time();
-            $lista[$i]['seq'] = $max + 1;
-            return ['tipo' => 'ok', 'r' => $lista[$i]];
+            $lista[$i]['codigo_reserva'] = nuevo_codigo_reserva($lista);
+	    unset($lista[$i]['seq']);
+	    return ['tipo' => 'ok', 'r' => $lista[$i]];
         }
         return null;
     });
