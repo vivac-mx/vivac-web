@@ -187,9 +187,8 @@ form{grid-template-columns:1fr}
     <nav aria-label="Principal">
       <a href="#paquetes">Paquetes</a>
       <a href="#cotizar">Cotizar</a>
-      <a href="#renta">Renta de auto</a>
       <a href="#destinos">Más destinos</a>
-      <a href="#valores">Lo que nos mueve</a>
+      <a href="#valores">Valores</a>
       <a href="#nosotros">Quiénes somos</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -228,13 +227,7 @@ form{grid-template-columns:1fr}
   </div>
 </section>
 
-<section class="destinos" id="destinos">
-  <div class="wrap">
-    <h2 id="destinos-titulo">Más destinos de México</h2>
-    <p class="sub" id="destinos-sub">Además de Cancún, armamos viajes a ciudades y pueblos de todo el país.</p>
-    <div class="grid3" id="lista-destinos"><p class="cargando">Cargando destinos…</p></div>
-  </div>
-</section>
+
 
 <section class="cotiza" id="cotizar">
   <div class="wrap">
@@ -344,6 +337,14 @@ form{grid-template-columns:1fr}
         </form>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="destinos" id="destinos">
+  <div class="wrap">
+    <h2 id="destinos-titulo">Más destinos de México</h2>
+    <p class="sub" id="destinos-sub">Además de Cancún, armamos viajes a ciudades y pueblos de todo el país.</p>
+    <div class="grid3" id="lista-destinos"><p class="cargando">Cargando destinos…</p></div>
   </div>
 </section>
 
@@ -465,20 +466,7 @@ function poner(id, texto) {
 }
 var POSICIONES = ["left bottom", "center 30%", "right top"];
 var COLORES = ["t1", "t2", "t3"];
-var seccionDestinos = document.getElementById("destinos");
-var seccionCotizar = document.getElementById("cotizar");
-var seccionRenta = document.getElementById("renta");
-if (seccionDestinos && seccionCotizar && seccionRenta) {
-  seccionCotizar.before(seccionDestinos);
-  seccionRenta.before(seccionDestinos);
-}
-var seccionDestinos = document.getElementById("destinos");
-var seccionCotizar = document.getElementById("cotizar");
-var seccionRenta = document.getElementById("renta");
-if (seccionDestinos && seccionCotizar && seccionRenta) {
-  seccionCotizar.before(seccionDestinos);
-  seccionRenta.before(seccionDestinos);
-}
+
 
 cargar("datos/textos.json").then(function (d) {
   var i = d.inicio || {}, p = d.paquetes || {}, x = d.destinos || {};
