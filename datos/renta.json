@@ -2,7 +2,8 @@
   "vehiculo": {
     "nombre": "Chevrolet Aveo LS o SIMILAR",
     "descripcion": "■ Auto Sedán de Transmisión Estándar ■ Capacidad para 5 Pasajeros ■ 4 puertas ■ Capacidad para 3 Maletas grandes y 2 pequeñas. ■\n\n**Aplican Términos y Condiciones para la Renta de Auto**",
-    "precio_dia": 599,
+    "precio_dia": 1,
+    "deposito_garantia": 5000,
     "imagen": "/img/aveo-ls-2025.webp",
     "condiciones": "**Requisitos para Rentar** \n**Para contratar el servicio de renta, el Cliente deberá cumplir con los siguientes requisitos:**\na) Tener una edad mínima de 25 años cumplidos.\nb) Presentar licencia de conducir vigente y legalmente válida para conducir.\nc) Presentar identificación oficial vigente con fotografía.\nd) Proporcionar información personal y datos de contacto verídicos y comprobables.\ne) Cubrir el importe de la renta conforme a las condiciones de pago establecidas.\nf) Entregar un depósito en garantía de $5,000.00 MXN (cinco mil pesos 00/100 M.N.); El depósito deberá cubrirse en efectivo o mediante tarjeta de débito o crédito. El depósito en garantía será reembolsado una vez que se devuelva el vehículo en las mismas condiciones en que se entrega a el Cliente.\ng) Firmar el contrato de renta y aceptar las condiciones de entrega, uso y devolución del vehículo.\n\nLa Empresa podrá solicitar documentación o información adicional cuando resulte razonablemente necesaria para verificar la identidad del Cliente, su capacidad para conducir o el cumplimiento de los requisitos de contratación.\n\nLa falta de cumplimiento de cualquiera de estos requisitos facultará a la Empresa para no entregar el vehículo, aplicando las condiciones de cancelación y reembolso que correspondan conforme a la contratación y a la legislación vigente."
   }
