@@ -472,6 +472,13 @@ if (seccionDestinos && seccionCotizar && seccionRenta) {
   seccionCotizar.before(seccionDestinos);
   seccionRenta.before(seccionDestinos);
 }
+var seccionDestinos = document.getElementById("destinos");
+var seccionCotizar = document.getElementById("cotizar");
+var seccionRenta = document.getElementById("renta");
+if (seccionDestinos && seccionCotizar && seccionRenta) {
+  seccionCotizar.before(seccionDestinos);
+  seccionRenta.before(seccionDestinos);
+}
 
 cargar("datos/textos.json").then(function (d) {
   var i = d.inicio || {}, p = d.paquetes || {}, x = d.destinos || {};
