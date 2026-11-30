@@ -31,6 +31,10 @@
     article h2:first-of-type{border-top:0;padding-top:0}
     article p{color:var(--gris);margin-bottom:16px}
     .fecha{color:var(--gris);font-size:15px;margin-bottom:28px}
+    .contenido p{margin:0 0 18px;color:var(--gris)}
+    .contenido strong{color:var(--negro);font-weight:800}
+    .contenido .grande{display:inline-block;font-size:1.18em;line-height:1.45}
+    .contenido .pequeno{font-size:.9em}
     .nota{border-left:6px solid var(--verde);background:var(--verde-claro);padding:18px 20px;margin-top:34px;color:var(--gris)}
     .volver{display:inline-block;margin-top:30px;color:var(--granate);font-weight:700;text-decoration:none;border-bottom:2px solid currentColor}
     footer{padding:30px 0;border-top:1px solid var(--linea);font-size:14px;color:var(--gris)}
@@ -70,6 +74,24 @@
     </div>
   </footer>
   <script>
+    function escapar(texto) {
+      return String(texto).replace(/[&<>\"]/g, function(c) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];
+      });
+    }
+    function markdownHtml(texto) {
+      var bloques = String(texto || '').trim().split(/\n\s*\n/);
+      return bloques.filter(Boolean).map(function(bloque) {
+        var html = escapar(bloque).replace(/\n/g, '<br>');
+        html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/\[\[grande\]\](.+?)\[\[\/grande\]\]/g, '<span class="grande">$1</span>');
+        html = html.replace(/\[\[pequeno\]\](.+?)\[\[\/pequeno\]\]/g, '<span class="pequeno">$1</span>');
+        return '<p>' + html + '</p>';
+      }).join('');
+    }
+    function appendMarkdown(contenedor, texto) {
+      contenedor.insertAdjacentHTML('beforeend', markdownHtml(texto));
+    }
     function crear(tag, texto, clase) {
       var e = document.createElement(tag);
       if (clase) e.className = clase;
@@ -83,12 +105,16 @@
         c.textContent = '';
         c.appendChild(crear('h1', d.titulo || 'Términos y condiciones de renta de auto'));
         if (d.actualizado) c.appendChild(crear('p', 'Última actualización: ' + d.actualizado, 'fecha'));
-        if (d.introduccion) c.appendChild(crear('p', d.introduccion));
+        if (d.introduccion) appendMarkdown(c, d.introduccion);
         (d.secciones || []).forEach(function(s){
           c.appendChild(crear('h2', s.titulo || ''));
-          c.appendChild(crear('p', s.texto || ''));
+          appendMarkdown(c, s.texto || '');
         });
-        if (d.nota_legal) c.appendChild(crear('p', d.nota_legal, 'nota'));
+        if (d.nota_legal) {
+          var nota = crear('div', '', 'nota');
+          appendMarkdown(nota, d.nota_legal);
+          c.appendChild(nota);
+        }
         var volver = crear('a', 'Volver a Renta de Auto', 'volver');
         volver.href = 'index.html#renta';
         c.appendChild(volver);
