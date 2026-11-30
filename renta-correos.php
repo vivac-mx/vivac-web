@@ -10,12 +10,18 @@ function detalle_reserva($r) {
     return [
         ['Número de reserva', numero_reserva($r)], ['Vehículo', $r['vehiculo']], ['Sucursal', 'Cancún, Quintana Roo'],
         ['Recogida', fecha_larga($r['desde'])], ['Devolución', fecha_larga($r['hasta'])], ['Días de renta', (string) $r['dias']],
-        ['Total de la renta', dinero($r['total'])], ['Garantía pagada (primer día)', dinero($r['garantia'])],
+        ['Total de la renta', dinero($r['total'])], ['Anticipo Primer Día de Renta (pagado)', dinero($r['garantia'])],
+        ['Saldo de la renta al recoger', dinero(saldo_reserva($r))], ['Depósito en garantía al recoger', dinero(deposito_reserva($r))],
     ];
 }
 
 function detalle_cliente($r) {
-    return [['Nombre', $r['nombre']], ['Correo', $r['correo']], ['Teléfono', $r['telefono']]];
+    $filas = [['Nombre', $r['nombre']], ['Correo', $r['correo']], ['Teléfono', $r['telefono']]];
+    if (!empty($r['terminos']['aceptado'])) {
+        $v = (string) ($r['terminos']['version'] ?? '');
+        $filas[] = ['Términos y condiciones aceptados', date('d/m/Y H:i', (int) $r['terminos']['aceptado']) . ($v !== '' ? ' (versión del ' . $v . ')' : '')];
+    }
+    return $filas;
 }
 
 function cuerpo_texto($filas) {
@@ -65,18 +71,19 @@ function enviar_confirmaciones($r, $a = 'ambos') {
     if ($a !== 'staff') {
         $texto = "Hola {$r['nombre']},\n\n¡Tu reserva está confirmada!\n\n" . cuerpo_texto($res) . "\n"
             . ($adj ? "Adjuntamos tu comprobante de reserva en PDF.\n" : '')
+            . "Al recoger el auto pagas el saldo de la renta y entregas el depósito en garantía, que se devuelve al regresar el auto conforme a los términos y condiciones.\n"
             . "Un asesor de vivac.mx te contactará por WhatsApp para coordinar la entrega.\nWhatsApp +52 998 339 4281 · info@vivac.mx\n";
         $html = cuerpo_html('Reserva confirmada', 'Hola ' . $r['nombre'] . ', ¡tu reserva está confirmada!', ['Datos de la reserva' => $res],
-            ($adj ? 'Adjuntamos tu comprobante de reserva en PDF. ' : '') . 'Un asesor de vivac.mx te contactará por WhatsApp para coordinar la entrega.');
+            ($adj ? 'Adjuntamos tu comprobante de reserva en PDF. ' : '') . 'Al recoger el auto pagas el saldo de la renta y entregas el depósito en garantía, que se devuelve al regresar el auto conforme a los términos y condiciones. Un asesor de vivac.mx te contactará por WhatsApp para coordinar la entrega.');
         $salida['cliente'] = enviar_completo($r['correo'], "Reserva confirmada $num - vivac.mx", $texto, $html, $adj);
     }
 
     if ($a !== 'cliente') {
         $adjStaff = $adj;
         $adjStaff[] = ['nombre' => "Reserva-$num.ics", 'tipo' => 'text/calendar; charset=UTF-8; method=PUBLISH', 'datos' => ics_calendario([ics_evento($r, $auto)])];
-        $texto = "Se confirmó el pago de la garantía y las fechas quedaron bloqueadas.\n\n" . cuerpo_texto($res) . "\nCLIENTE\n" . cuerpo_texto($cli)
+        $texto = "Se confirmó el pago del Anticipo Primer Día de Renta y las fechas quedaron bloqueadas.\n\n" . cuerpo_texto($res) . "\nCLIENTE\n" . cuerpo_texto($cli)
             . "\nSe adjunta el PDF y un archivo .ics para agregar la reserva a Google Calendar.\n";
-        $html = cuerpo_html("Reserva confirmada $num", 'Se confirmó el pago de la garantía y las fechas quedaron bloqueadas.',
+        $html = cuerpo_html("Reserva confirmada $num", 'Se confirmó el pago del Anticipo Primer Día de Renta y las fechas quedaron bloqueadas.',
             ['Datos de la reserva' => $res, 'Datos del cliente' => $cli],
             'Se adjunta el PDF de la reserva y un archivo .ics para agregarla a Google Calendar.');
         $salida['staff'] = enviar_completo($staff, "Reserva confirmada $num - {$r['nombre']}", $texto, $html, $adjStaff, $r['correo']);
@@ -118,14 +125,12 @@ function procesar_pago($pid, $origen) {
                     return ['tipo' => 'conflicto', 'r' => $lista[$i]];
                 }
             }
-            $max = 0;
-            foreach ($lista as $otro) {
-                if (!empty($otro['seq'])) { $max = max($max, (int) $otro['seq']); }
-            }
             $lista[$i]['estado'] = 'confirmada';
-            $lista[$i]['codigo_reserva'] = nuevo_codigo_reserva($lista);
-	    unset($lista[$i]['seq']);
-	    return ['tipo' => 'ok', 'r' => $lista[$i]];
+            $lista[$i]['pagado'] = time();
+            // Código alfanumérico (VIV + 8 caracteres), único entre todas las reservaciones; no cambia una vez asignado.
+            if (empty($lista[$i]['codigo_reserva'])) { $lista[$i]['codigo_reserva'] = nuevo_codigo_reserva($lista); }
+            unset($lista[$i]['seq']);
+            return ['tipo' => 'ok', 'r' => $lista[$i]];
         }
         return null;
     });

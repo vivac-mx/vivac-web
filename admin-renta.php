@@ -145,7 +145,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             if ($nota !== '') { $lista[$i]['nota_cancelacion'] = $nota; }
             return 'ok';
         });
-        aviso($res === 'ok' ? 'Listo: las fechas quedaron libres. Si el cliente pagó, recuerda reembolsar desde tu cuenta de Clip.' : $res, $res === 'ok' ? 'ok' : 'err');
+        aviso($res === 'ok' ? 'Listo: las fechas quedaron libres. Si corresponde reembolsar el anticipo según los términos y condiciones, hazlo desde tu cuenta de Clip.' : $res, $res === 'ok' ? 'ok' : 'err');
         volver($q);
     }
     if ($accion === 'operacion') {
@@ -333,7 +333,10 @@ details{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:12px
 <div><small>Días</small><?= h($det['dias']) ?></div>
 <?php if (!$bl) { ?>
 <div><small>Total de la renta</small><?= h(dinero($det['total'])) ?></div>
-<div><small>Garantía (primer día)</small><?= h(dinero($det['garantia'])) ?></div>
+<div><small>Anticipo Primer Día de Renta</small><?= h(dinero($det['garantia'])) ?></div>
+<div><small>Saldo de la renta al recoger</small><?= h(dinero(saldo_reserva($det))) ?></div>
+<div><small>Depósito en garantía al recoger</small><?= h(dinero(deposito_reserva($det))) ?></div>
+<div><small>Términos y condiciones aceptados</small><?= !empty($det['terminos']['aceptado']) ? h(fh($det['terminos']['aceptado']) . (!empty($det['terminos']['version']) ? ' · versión del ' . $det['terminos']['version'] : '') . (!empty($det['terminos']['huella']) ? ' · huella ' . $det['terminos']['huella'] : '')) : 'Sin registro (reserva anterior al registro de aceptación)' ?></div>
 <div><small>Pago en Clip (para reembolsos)</small><?= h($det['clip_id'] ?? '—') ?></div>
 <?php } ?>
 <div><small>Creada</small><?= h(fh($det['creado'] ?? 0)) ?></div>

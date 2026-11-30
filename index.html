@@ -188,7 +188,6 @@ form{grid-template-columns:1fr}
       <a href="#paquetes">Paquetes</a>
       <a href="#cotizar">Cotizar</a>
       <a href="#destinos">Más destinos</a>
-      <a href="#valores">Valores</a>
       <a href="#nosotros">Quiénes somos</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -285,7 +284,7 @@ form{grid-template-columns:1fr}
 <section class="renta" id="renta">
   <div class="wrap">
     <h2>Renta de auto en Cancún</h2>
-    <p class="sub">Elige tus fechas, mira tu precio y aparta tu auto pagando el primer día de renta como garantía.</p>
+    <p class="sub">Elige tus fechas, mira tu precio y aparta tu auto pagando el Anticipo Primer Día de Renta. El saldo y el depósito en garantía se entregan al recoger el auto.</p>
     <div id="renta-aviso" class="aviso" role="status" hidden></div>
     <div class="renta-grid">
       <div>
@@ -306,7 +305,9 @@ form{grid-template-columns:1fr}
             <div><dt>Días de renta</dt><dd id="d-dias"></dd></div>
             <div><dt>Precio por día</dt><dd id="d-precio"></dd></div>
             <div class="tot"><dt>Total de la renta</dt><dd id="d-total"></dd></div>
-            <div><dt>Pago hoy como garantía (primer día)</dt><dd id="d-garantia"></dd></div>
+            <div><dt>Anticipo Primer Día de Renta (pago hoy)</dt><dd id="d-garantia"></dd></div>
+            <div><dt>Saldo de la renta (al recoger)</dt><dd id="d-saldo"></dd></div>
+            <div><dt>Depósito en garantía (al recoger, reembolsable)</dt><dd id="d-deposito"></dd></div>
           </dl>
           <div class="renta-campos">
             <label>Nombre completo<input name="nombre" required autocomplete="name"></label>
@@ -327,11 +328,11 @@ form{grid-template-columns:1fr}
               </div>
               <input type="hidden" id="rp-clave" name="clave" value="52">
             </div>
-            <label class="chk"><input type="checkbox" required> Entiendo que hoy se cobrará el primer día de renta como garantía de mi reservación.</label>
+            <label class="chk"><input type="checkbox" required> Entiendo que hoy se cobrará el Anticipo Primer Día de Renta para apartar mi reservación, y que al recoger el auto pagaré el saldo de la renta y entregaré el depósito en garantía de <span id="chk-deposito">$5,000.00</span>.</label>
             <label class="chk"><input type="checkbox" name="acepta_terminos" value="1" required> He leído y acepto los <a href="terminos-renta.html" target="_blank" rel="noopener">términos y condiciones de renta de auto</a>.</label>
           </div>
           <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn verde" type="submit" id="renta-btn">Reservar y pagar garantía</button>
+          <button class="btn verde" type="submit" id="renta-btn">Reservar y pagar anticipo</button>
           <p id="renta-estado" role="status"></p>
           <small>El pago se realiza en la página segura de Clip. Tus fechas se bloquean cuando se confirma el pago.</small>
         </form>
@@ -388,8 +389,8 @@ form{grid-template-columns:1fr}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Viajes Vivac S.A.S. de C.V. Todos los derechos reservados.</span>
-    <span>www.vivac.mx</span>
+    <span>© 2026 Viajes Vivac S.A.S de C.V. Todos los derechos reservados.</span>
+    <span><a href="terminos-renta.html">Términos de renta de auto</a> · www.vivac.mx</span>
   </div>
 </footer>
 
@@ -782,7 +783,11 @@ function actualizarRenta() {
   document.getElementById("d-dias").textContent = dias + (dias === 1 ? " día" : " días");
   document.getElementById("d-precio").textContent = dinero(precio);
   document.getElementById("d-total").textContent = dinero(precio * dias);
+  var deposito = (a.deposito_garantia !== undefined && a.deposito_garantia !== "" && !isNaN(Number(a.deposito_garantia))) ? Number(a.deposito_garantia) : 5000;
   document.getElementById("d-garantia").textContent = dinero(precio);
+  document.getElementById("d-saldo").textContent = dinero(Math.max(0, precio * dias - precio));
+  document.getElementById("d-deposito").textContent = dinero(deposito);
+  document.getElementById("chk-deposito").textContent = dinero(deposito);
   var bt = document.getElementById("renta-btn"), st = document.getElementById("renta-estado");
   bt.textContent = "Reservar y pagar " + dinero(precio);
   bt.disabled = !RENTA.pagos;

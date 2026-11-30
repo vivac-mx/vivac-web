@@ -23,6 +23,10 @@ $tel = preg_replace('/\D/', '', campo('telefono', 20));
 if (($_POST['acepta_terminos'] ?? '') !== '1') {
     responder(['ok' => false, 'error' => 'Debes aceptar los términos y condiciones de renta para continuar.'], 422);
 }
+// Evidencia de la aceptación: momento, versión y huella del texto vigente y navegador (la IP ya se guarda como huella en 'ip').
+$terminos = terminos_vigentes();
+$terminos['aceptado'] = time();
+$terminos['agente'] = mb_substr(preg_replace('/[\r\n]+/', ' ', (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')), 0, 200);
 
 if ($nombre === '') { responder(['ok' => false, 'error' => 'Escribe tu nombre.'], 422); }
 if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) { responder(['ok' => false, 'error' => 'Escribe un correo electrónico válido.'], 422); }
@@ -48,7 +52,7 @@ $sitio = rtrim((string) ($cfg['sitio'] ?? 'https://www.vivac.mx'), '/');
 $retencion = max(10, min(120, (int) ($cfg['retencion_min'] ?? 30)));
 $ip = substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . 'vivac'), 0, 12);
 
-$res = con_reservas(function (&$lista) use ($desde, $hasta, $nombre, $correo, $clave, $tel, $dias, $precio, $total, $auto, $sitio, $retencion, $ip) {
+$res = con_reservas(function (&$lista) use ($desde, $hasta, $nombre, $correo, $clave, $tel, $dias, $precio, $total, $auto, $sitio, $retencion, $ip, $terminos) {
     $activas = 0;
     foreach ($lista as $r) {
         if ($r['estado'] === 'pendiente' && ($r['ip'] ?? '') === $ip) { $activas++; }
@@ -63,7 +67,7 @@ $res = con_reservas(function (&$lista) use ($desde, $hasta, $nombre, $correo, $c
     $pago = [
         'amount' => (float) $precio,
         'currency' => 'MXN',
-        'purchase_description' => 'Garantia renta ' . $auto['nombre'] . ' del ' . $desde . ' al ' . $hasta . ' (primer dia)',
+        'purchase_description' => 'Anticipo primer dia de renta ' . $auto['nombre'] . ' del ' . $desde . ' al ' . $hasta,
         'redirection_url' => [
             'success' => $sitio . '/?renta=ok&r=' . $id . '#renta',
             'error' => $sitio . '/?renta=error#renta',
@@ -79,9 +83,11 @@ $res = con_reservas(function (&$lista) use ($desde, $hasta, $nombre, $correo, $c
     }
     $lista[] = [
         'id' => $id, 'estado' => 'pendiente', 'desde' => $desde, 'hasta' => $hasta, 'dias' => $dias,
-        'garantia' => $precio, 'total' => $total, 'vehiculo' => $auto['nombre'],
+        // 'garantia' es el nombre interno del Anticipo Primer Día de Renta (se conserva por compatibilidad con reservas ya guardadas).
+        'garantia' => $precio, 'total' => $total, 'deposito' => $auto['deposito_garantia'], 'vehiculo' => $auto['nombre'],
         'nombre' => $nombre, 'correo' => $correo, 'telefono' => '+' . $clave . ' ' . $tel,
         'clip_id' => $j['payment_request_id'], 'creado' => time(), 'expira' => time() + $retencion * 60, 'ip' => $ip,
+        'terminos' => $terminos,
     ];
     return ['url' => $j['payment_request_url']];
 });

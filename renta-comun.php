@@ -28,7 +28,33 @@ function vehiculo() {
     $v = (is_array($j) && isset($j['vehiculo']) && is_array($j['vehiculo'])) ? $j['vehiculo'] : [];
     $v['precio_dia'] = isset($v['precio_dia']) ? (float) $v['precio_dia'] : 0.0;
     $v['nombre'] = isset($v['nombre']) ? (string) $v['nombre'] : 'Auto';
+    // Depósito en garantía que el cliente entrega al recoger el auto (editable en datos/renta.json).
+    $v['deposito_garantia'] = (isset($v['deposito_garantia']) && is_numeric($v['deposito_garantia'])) ? (float) $v['deposito_garantia'] : 5000.0;
     return $v;
+}
+
+// Versión vigente de los términos y condiciones (fecha de actualización y huella del archivo), para guardar
+// evidencia de qué texto aceptó el cliente.
+function terminos_vigentes() {
+    $ruta = __DIR__ . '/datos/terminos-renta.json';
+    $j = json_decode((string) @file_get_contents($ruta), true);
+    return [
+        'version' => (is_array($j) && !empty($j['actualizado'])) ? (string) $j['actualizado'] : '',
+        'huella' => is_file($ruta) ? substr((string) hash_file('sha256', $ruta), 0, 16) : '',
+    ];
+}
+
+// Depósito en garantía de una reservación (el pactado al reservar; en reservas anteriores, el vigente).
+function deposito_reserva($r) {
+    if (isset($r['deposito']) && is_numeric($r['deposito'])) { return (float) $r['deposito']; }
+    $v = vehiculo();
+    return (float) $v['deposito_garantia'];
+}
+
+// Saldo de la renta que se paga al recoger el auto (total menos el Anticipo Primer Día de Renta).
+// Nota: el campo interno se sigue llamando 'garantia' para no romper reservaciones ya guardadas.
+function saldo_reserva($r) {
+    return max(0.0, (float) $r['total'] - (float) $r['garantia']);
 }
 
 function ruta_datos() {
@@ -126,15 +152,22 @@ function codigo_reserva_usado($lista, $codigo) {
     return false;
 }
 
+// Código de reserva alfanumérico: prefijo VIV + 8 caracteres aleatorios (sin 0, O, 1, I para evitar confusiones).
+// Se verifica contra todas las reservaciones guardadas; si hubiera una coincidencia (casi imposible) se genera otro
+// y, tras muchos intentos fallidos, se alarga el código. Se llama dentro de con_reservas(), con el archivo bloqueado.
 function nuevo_codigo_reserva($lista) {
     $alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    do {
+    $max = strlen($alfabeto) - 1;
+    $largo = 8;
+    $intentos = 0;
+    while (true) {
         $codigo = 'VIV';
-        for ($i = 0; $i < 8; $i++) {
-            $codigo .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
+        for ($i = 0; $i < $largo; $i++) {
+            $codigo .= $alfabeto[random_int(0, $max)];
         }
-    } while (codigo_reserva_usado($lista, $codigo));
-    return $codigo;
+        if (!codigo_reserva_usado($lista, $codigo)) { return $codigo; }
+        if (++$intentos % 25 === 0) { $largo++; }
+    }
 }
 
 function numero_reserva($r) {
@@ -157,7 +190,7 @@ function ics_evento($r, $auto) {
     $ini = date('Ymd', strtotime($r['desde']));
     $fin = date('Ymd', strtotime($r['hasta'] . ' +1 day'));
     $desc = 'Reserva ' . numero_reserva($r) . "\n" . 'Cliente: ' . $r['nombre'] . "\n" . 'Teléfono: ' . $r['telefono'] . "\n"
-        . 'Correo: ' . $r['correo'] . "\n" . 'Total de la renta: ' . dinero($r['total']) . "\n" . 'Garantía pagada: ' . dinero($r['garantia']);
+        . 'Correo: ' . $r['correo'] . "\n" . 'Total de la renta: ' . dinero($r['total']) . "\n" . 'Anticipo Primer Día de Renta pagado: ' . dinero($r['garantia']) . "\n" . 'Saldo al recoger: ' . dinero(saldo_reserva($r)) . "\n" . 'Depósito en garantía al recoger: ' . dinero(deposito_reserva($r));
     return "BEGIN:VEVENT\r\nUID:" . $r['id'] . "@vivac.mx\r\nDTSTAMP:" . gmdate('Ymd\THis\Z') . "\r\n"
         . "DTSTART;VALUE=DATE:$ini\r\nDTEND;VALUE=DATE:$fin\r\n"
         . 'SUMMARY:' . ics_texto((($r['tipo'] ?? '') === 'bloqueo') ? 'Auto no disponible - ' . $r['nombre'] : 'Renta ' . $r['vehiculo'] . ' - ' . $r['nombre'] . ' (' . numero_reserva($r) . ')') . "\r\n"

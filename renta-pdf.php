@@ -124,6 +124,9 @@ function pdf_reserva($r, $auto) {
             ['Nombre', $r['nombre']], ['Correo', $r['correo']], ['Teléfono', $r['telefono']],
         ],
     ];
+    if (!empty($r['terminos']['aceptado'])) {
+        $bloques['Datos del cliente'][] = ['Términos aceptados', 'El ' . fecha_larga(date('Y-m-d', (int) $r['terminos']['aceptado'])) . ' ' . date('H:i', (int) $r['terminos']['aceptado'])];
+    }
     foreach ($bloques as $titulo => $filas) {
         $p->texto(40, $y, mb_strtoupper($titulo, 'UTF-8'), 11, true, $granate);
         $y += 8;
@@ -136,18 +139,22 @@ function pdf_reserva($r, $auto) {
         }
         $y += 14;
     }
-    $p->rect(40, $y, 515, 58, $claro);
-    $p->texto(56, $y + 24, 'Garantía pagada (primer día de renta)', 11, false, $gris);
+    $p->rect(40, $y, 515, 88, $claro);
+    $p->texto(56, $y + 24, 'Anticipo Primer Día de Renta (pagado)', 11, false, $gris);
     $t = dinero($r['garantia']);
     $p->texto(539 - $p->ancho($t, 20, true), $y + 40, $t, 20, true, $verde);
-    $y += 58 + 28;
+    $p->parrafo(56, $y + 58, 483, 'Al recoger el auto: saldo de la renta ' . dinero(saldo_reserva($r)) . ' y depósito en garantía de ' . dinero(deposito_reserva($r)) . ', que se devuelve al regresar el auto conforme a los términos y condiciones.', 9.5);
+    $y += 88 + 24;
     if (!empty($auto['condiciones'])) {
         $p->texto(40, $y, 'CONDICIONES', 11, true, $granate);
         $y += 16;
-        $p->parrafo(40, $y, 515, mb_substr((string) $auto['condiciones'], 0, 1200, 'UTF-8'), 10);
+        // Solo cabe el texto que alcance antes del pie de página.
+        $lineas = (int) floor((772 - $y) / 13.5);
+        if ($lineas > 0) { $p->parrafo(40, $y, 515, mb_substr((string) $auto['condiciones'], 0, $lineas * 95, 'UTF-8'), 10); }
     }
-    $p->linea(40, 790, 555, 790, [217, 217, 217], 1);
-    $p->texto(40, 806, 'Un asesor de vivac.mx te contactará por WhatsApp para coordinar la entrega.', 10, false, $gris);
-    $p->texto(40, 820, 'WhatsApp +52 998 339 4281 · info@vivac.mx · www.vivac.mx', 10, false, $gris);
+    $p->linea(40, 780, 555, 780, [217, 217, 217], 1);
+    $p->texto(40, 796, 'Un asesor de vivac.mx te contactará por WhatsApp para coordinar la entrega.', 10, false, $gris);
+    $p->texto(40, 809, 'WhatsApp +52 998 339 4281 · info@vivac.mx · www.vivac.mx', 10, false, $gris);
+    $p->texto(40, 822, 'Términos y condiciones de renta de auto: www.vivac.mx/terminos-renta.html', 10, false, $gris);
     return $p->salida();
 }
