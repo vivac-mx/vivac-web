@@ -1,0 +1,14 @@
+# VIVAC | Viajes y Vacaciones
+
+VIVAC is a Mexican online travel agency offering customized packages to Cancún and other destinations in Mexico, plus car-rental services. The business is based in Cancún, Quintana Roo, México.
+
+## Key pages
+
+- [Inicio](https://vivac.mx/#inicio): Homepage and overview of VIVAC's travel and vacation services.
+- [Paquetes](https://vivac.mx/#paquetes): Travel packages and vacation options.
+- [Cotizar](https://vivac.mx/#cotizar): Request a personalized quotation.
+- [Renta de auto](https://vivac.mx/#renta): Car-rental information and reservation form.
+- [Destinos](https://vivac.mx/#destinos): Destinations offered by VIVAC.
+- [Quiénes somos](https://vivac.mx/about.html): Company background and values.
+- [Contacto](https://vivac.mx/contact.html): Contact details and channels.
+- [Términos de renta de auto](https://vivac.mx/terminos-renta.html): Car-rental terms and conditions.
