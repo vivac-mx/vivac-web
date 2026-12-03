@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Términos y condiciones de renta de auto | vivac.mx</title>
+<link rel="canonical" href="https://vivac.mx/terminos-renta.html">
 <meta name="description" content="Términos y condiciones de la renta de auto en Cancún con vivac.mx: requisitos, reservación, pagos, depósito en garantía, seguro, cancelaciones y devolución.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +83,8 @@ section{padding:56px 0}
 .indice[open] summary{margin-bottom:10px}
 .btn{padding:12px 20px;font-size:15px}
 }
+footer nav.agent-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:400}
+footer nav.agent-links a:hover{color:var(--granate)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
 .bandera,header,.wa,.indice,.cab .acciones,.volver,footer{display:none!important}
@@ -126,7 +129,7 @@ body{font-size:12pt}
       <summary>Contenido</summary>
       <div id="indice-lista"></div>
     </details>
-    <article class="texto" id="contenido"><p class="cargando">Cargando términos y condiciones…</p></article>
+    <article class="texto" id="contenido"><p class="cargando">Cargando términos y condiciones…</p><noscript><p>Para ver los términos completos activa JavaScript, consulta el texto en <a href="datos/terminos-renta.json">formato JSON</a> o escríbenos a <a href="mailto:info@vivac.mx">info@vivac.mx</a>.</p></noscript></article>
   </div>
 </section>
 </main>
@@ -134,7 +137,12 @@ body{font-size:12pt}
 <footer>
   <div class="wrap">
     <span>© 2026 Viajes Vivac S.A.S de C.V. Todos los derechos reservados.</span>
-    <span><a href="index.html#renta">Renta de auto</a> · www.vivac.mx</span>
+    <nav class="agent-links" aria-label="Información de confianza">
+      <a href="about.html">Quiénes somos</a>
+      <a href="contact.html">Contacto</a>
+      <a href="index.html#renta">Renta de auto</a>
+      <span>www.vivac.mx</span>
+    </nav>
   </div>
 </footer>
 
