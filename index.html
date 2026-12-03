@@ -14,10 +14,20 @@
       "@type": ["Organization", "TravelAgency"],
       "@id": "https://vivac.mx/#organization",
       "name": "VIVAC | Viajes y Vacaciones",
+      "legalName": "Viajes Vivac S.A.S de C.V.",
       "url": "https://vivac.mx/",
+      "logo": "https://vivac.mx/logo-vivac.png",
+      "areaServed": "MX",
       "description": "Agencia de viajes online mexicana con paquetes personalizados a Cancún y otros destinos de México, además de renta de autos en Cancún.",
       "telephone": "+52 998 339 4281",
       "email": "info@vivac.mx",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+52 998 339 4281",
+        "email": "info@vivac.mx",
+        "availableLanguage": "es"
+      },
       "sameAs": [
         "https://www.facebook.com/vivacmx",
         "https://www.instagram.com/viajes.vivac/",
@@ -42,31 +52,87 @@
 }
 </script>
 <script>
+// WebMCP (experimental): permite que un agente pre-llene el formulario de cotización. NO lo envía:
+// la persona revisa los datos y presiona "Enviar cotización".
 (function registerVIVACTools() {
-  function register() {
-    if (!navigator.modelContext || typeof navigator.modelContext.registerTool !== 'function') return false;
-    navigator.modelContext.registerTool({
-      name: 'request_vivac_quote',
-      description: 'Request a personalized travel quotation from VIVAC.',
-      inputSchema: {
-        type: 'object',
-        properties: {
-          destination: {type: 'string', description: 'Requested destination in Mexico or abroad'},
-          origin: {type: 'string', description: 'Departure city'},
-          departureDate: {type: 'string', format: 'date'},
-          returnDate: {type: 'string', format: 'date'},
-          travelers: {type: 'integer', minimum: 1}
-        },
-        required: ['destination', 'origin']
-      },
-      execute: async function (input) {
-        return {status: 'ready', message: 'Use the quotation section on vivac.mx to submit these details.'};
-      }
-    });
+  function norm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
+  function fechaOk(f) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(f || ""));
+    if (!m) { return false; }
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3];
+  }
+  function poner(form, nombre, valor) {
+    var el = form.elements[nombre];
+    if (!el || valor === undefined || valor === null || valor === "") { return false; }
+    el.value = valor;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
   }
-  if (!register() && document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', register, {once: true});
+  function respuesta(texto, error) {
+    var r = { content: [{ type: "text", text: texto }] };
+    if (error) { r.isError = true; }
+    return r;
+  }
+  function prellenar(input) {
+    input = input || {};
+    var form = document.getElementById("form-cotiza");
+    if (!form) { return respuesta("El formulario de cotización no está en esta página. Abre https://vivac.mx/#cotizar.", true); }
+    if (!input.destination || !input.origin) { return respuesta("Faltan datos: se requieren destino (destination) y ciudad de salida (origin).", true); }
+    var sel = form.elements["destino"], destino = norm(input.destination), opcion = null;
+    Array.prototype.forEach.call(sel.options, function (o) {
+      var v = norm(o.value || o.text);
+      if (!opcion && v !== "" && v.indexOf("otro destino") !== 0 && v.indexOf("destino internacional") !== 0 && (v === destino || destino.indexOf(v) !== -1)) { opcion = o; }
+    });
+    if (opcion) {
+      poner(form, "destino", opcion.value || opcion.text);
+    } else {
+      poner(form, "destino", input.internationalDestination ? "Destino internacional" : "Otro destino de México");
+      poner(form, "otro_destino", String(input.destination).slice(0, 100));
+    }
+    poner(form, "origen", String(input.origin).slice(0, 100));
+    if (fechaOk(input.departureDate)) {
+      poner(form, "salida", input.departureDate);
+      if (fechaOk(input.returnDate) && input.returnDate >= input.departureDate) { poner(form, "regreso", input.returnDate); }
+    }
+    if (Number.isInteger(input.travelers) && input.travelers >= 1) { poner(form, "adultos", Math.min(input.travelers, 50)); }
+    if (Number.isInteger(input.children) && input.children >= 0) { poner(form, "menores", Math.min(input.children, 50)); }
+    if (input.budget) { poner(form, "presupuesto", String(input.budget).slice(0, 60)); }
+    if (input.notes) { poner(form, "notas", String(input.notes).slice(0, 1000)); }
+    var zona = document.getElementById("cotizar");
+    if (zona && zona.scrollIntoView) { zona.scrollIntoView({ behavior: "smooth" }); }
+    return respuesta("Formulario de cotización pre-llenado en vivac.mx. Aún NO se envió: la persona debe agregar su nombre, correo y teléfono, revisar los datos y presionar \"Enviar cotización\".");
+  }
+  var registrada = false;
+  function register() {
+    if (registrada) { return true; }
+    if (!navigator.modelContext || typeof navigator.modelContext.registerTool !== "function") { return false; }
+    navigator.modelContext.registerTool({
+      name: "request_vivac_quote",
+      description: "Pre-fills the personalized travel quotation form on vivac.mx (Mexican online travel agency, Cancún) with the trip details. It does not submit the form: the traveler must add their name, email and phone, review and press 'Enviar cotización'.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          destination: { type: "string", description: "Requested destination in Mexico or abroad" },
+          origin: { type: "string", description: "Departure city" },
+          internationalDestination: { type: "boolean", description: "True if the destination is outside Mexico" },
+          departureDate: { type: "string", format: "date", description: "YYYY-MM-DD, today or later" },
+          returnDate: { type: "string", format: "date", description: "YYYY-MM-DD, on or after the departure date" },
+          travelers: { type: "integer", minimum: 1, description: "Number of adults" },
+          children: { type: "integer", minimum: 0, description: "Number of minors" },
+          budget: { type: "string", description: "Approximate budget in MXN, numbers only (e.g. 30000); the field does not accept letters" },
+          notes: { type: "string", description: "Hotel type, activities, preferred airline" }
+        },
+        required: ["destination", "origin"]
+      },
+      execute: async function (input) { return prellenar(input); }
+    });
+    registrada = true;
+    return true;
+  }
+  if (!register() && document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", register, { once: true });
   }
 })();
 </script>
@@ -241,6 +307,8 @@ form{grid-template-columns:1fr}
 #renta-estado{font-weight:500}
 #renta-estado.err{color:var(--granate)}
 @media(max-width:860px){.renta-grid{grid-template-columns:1fr}}
+footer nav.agent-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:400}
+footer nav.agent-links a:hover{color:var(--granate)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
   <!-- Google tag (gtag.js) -->
@@ -403,8 +471,8 @@ form{grid-template-columns:1fr}
               </div>
               <input type="hidden" id="rp-clave" name="clave" value="52">
             </div>
-            <label class="chk"><input type="checkbox" required> Entiendo que hoy se cobrará como Anticipo el Primer Día de Renta para apartar mi reservación, y que al recoger el auto pagaré el saldo pendiente de la renta y entregaré el depósito en garantía de $5,000.00 MXN.</a></label>
-            <label class="chk"><input type="checkbox" name="acepta_terminos" value="1" required> He leído y acepto los<a href="terminos-renta.html" target="_blank" rel="noopener">Términos y Condiciones de Renta de Auto</a></label>
+            <label class="chk"><input type="checkbox" required> Entiendo que hoy se cobrará como Anticipo el Primer Día de Renta para apartar mi reservación, y que al recoger el auto pagaré el saldo pendiente de la renta y entregaré el depósito en garantía de <span id="chk-deposito">$5,000.00</span>.</label>
+            <label class="chk"><input type="checkbox" name="acepta_terminos" value="1" required> He leído y acepto los <a href="terminos-renta.html" target="_blank" rel="noopener">Términos y Condiciones de Renta de Auto</a>.</label>
           </div>
           <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn verde" type="submit" id="renta-btn">Reservar y pagar anticipo</button>
@@ -465,7 +533,12 @@ form{grid-template-columns:1fr}
 <footer>
   <div class="wrap">
     <span>© 2026 Viajes Vivac S.A.S de C.V. Todos los derechos reservados.</span>
-    <span><a href="terminos-renta.html">Términos de renta de auto</a> · www.vivac.mx</span>
+    <nav class="agent-links" aria-label="Información de confianza">
+      <a href="about.html">Quiénes somos</a>
+      <a href="contact.html">Contacto</a>
+      <a href="terminos-renta.html">Términos de renta de auto</a>
+      <span>www.vivac.mx</span>
+    </nav>
   </div>
 </footer>
 
@@ -862,7 +935,8 @@ function actualizarRenta() {
   document.getElementById("d-garantia").textContent = dinero(precio);
   document.getElementById("d-saldo").textContent = dinero(Math.max(0, precio * dias - precio));
   document.getElementById("d-deposito").textContent = dinero(deposito);
-  document.getElementById("chk-deposito").textContent = dinero(deposito);
+  var chkDep = document.getElementById("chk-deposito");
+  if (chkDep) { chkDep.textContent = dinero(deposito); }
   var bt = document.getElementById("renta-btn"), st = document.getElementById("renta-estado");
   bt.textContent = "Reservar y pagar " + dinero(precio);
   bt.disabled = !RENTA.pagos;
@@ -918,10 +992,5 @@ document.getElementById("renta-form").addEventListener("submit", function (e) {
   }
 })();
 </script>
-<nav aria-label="Información de confianza" class="agent-links">
-  <a href="/about.html">Quiénes somos</a>
-  <a href="/contact.html">Contacto</a>
-  <a href="/terminos-renta.html" aria-label="Información legal: términos y condiciones de renta de auto">Términos y condiciones de renta de auto</a>
-</nav>
 </body>
 </html>

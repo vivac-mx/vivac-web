@@ -1,0 +1,21 @@
+RewriteEngine On
+AddType "text/markdown; charset=UTF-8" .md
+
+# Serve the Markdown homepage when an agent requests it.
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^$ index.md [END]
+
+<Files "index.md">
+  ForceType "text/markdown; charset=UTF-8"
+</Files>
+
+# Advertise agent-readable resources from the homepage.
+<IfModule mod_headers.c>
+  Header set Link "<https://vivac.mx/llms.txt>; rel=\"describedby\", <https://vivac.mx/index.md>; rel=\"alternate\"; type=\"text/markdown\""
+</IfModule>
+
+# OPCIONAL: elige UN solo dominio (con o sin www) y redirige el otro con 301.
+# Descomenta solo si en hPanel NO hay ya una redirección contraria (si no, se forma un ciclo).
+# Ejemplo para dejar vivac.mx (sin www) como dominio principal:
+# RewriteCond %{HTTP_HOST} ^www\.vivac\.mx$ [NC]
+# RewriteRule ^(.*)$ https://vivac.mx/$1 [R=301,L]

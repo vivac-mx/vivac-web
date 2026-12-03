@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
@@ -6,17 +6,179 @@
 <title>Contacto | VIVAC</title>
 <meta name="description" content="Contacta a VIVAC para cotizaciones de viajes, paquetes personalizados y renta de autos en Cancún.">
 <link rel="canonical" href="https://vivac.mx/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "url": "https://vivac.mx/contact.html",
+  "name": "Contacto | VIVAC",
+  "inLanguage": "es-MX",
+  "about": {
+    "@id": "https://vivac.mx/#organization"
+  }
+}
+</script>
+<style>
+
+:root{--granate:#880808;--verde:#1E7A02;--verde-claro:#EAF3E6;--negro:#000;--gris:#4a4a4a;--linea:#d9d9d9;--blanco:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Outfit",system-ui,sans-serif;color:var(--negro);background:var(--blanco);line-height:1.55;font-size:18px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.bandera{height:8px;background:linear-gradient(90deg,var(--verde) 0 33.3%,var(--blanco) 33.3% 66.6%,var(--granate) 66.6%);border-bottom:1px solid var(--linea)}
+header{position:sticky;top:0;background:var(--blanco);z-index:5;border-bottom:1px solid var(--linea)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+header img{height:48px;width:auto}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:16px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--granate)}
+.btn{display:inline-block;background:var(--granate);color:var(--blanco);font:600 17px "Outfit",sans-serif;padding:14px 26px;border:0;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#6c0606}
+.btn.verde{background:var(--verde)}
+.btn.verde:hover{background:#176002}
+section{padding:80px 0}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.02em;max-width:18ch}
+h2{font-size:clamp(30px,4.5vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{font-size:20px;color:var(--gris);max-width:52ch;margin:22px 0 0}
+
+/* Encabezado de la página (mismo recurso de banda verde claro que "Paquetes") */
+.cab{background:var(--verde-claro);padding:64px 0 56px}
+.eyebrow{color:var(--verde);font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.fecha{color:var(--gris);font-size:16px;margin-top:18px;font-weight:500}
+.cab .acciones{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+
+footer{padding:30px 0;font-size:14px;color:var(--gris);border-top:1px solid var(--linea)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--granate)}
+.wa{position:fixed;right:20px;bottom:20px;background:var(--verde);color:var(--blanco);font-weight:600;padding:14px 22px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:6}
+
+@media(max-width:860px){
+nav{display:none}
+section{padding:56px 0}
+.cab{padding:44px 0 40px}
+.doc{padding:40px 0 64px}
+.doc .wrap{grid-template-columns:1fr;gap:28px}
+.indice{position:static;max-height:none;border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
+.indice summary{margin-bottom:0}
+.indice[open] summary{margin-bottom:10px}
+.btn{padding:12px 20px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+.bandera,header,.wa,.indice,.cab .acciones,.volver,footer{display:none!important}
+.doc .wrap{display:block}
+.cab{background:none;padding:0 0 12px}
+.clausula{break-inside:avoid-page}
+body{font-size:12pt}
+}
+
+/* Tarjetas y bloques (mismos recursos del index) */
+.sub{color:var(--gris);max-width:55ch;margin-bottom:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.paq{background:var(--blanco);padding:26px 30px 30px;border-top:6px solid var(--granate)}
+.paq:nth-child(3n+2){border-top-color:var(--verde)}
+.paq:nth-child(3n){border-top-color:var(--negro)}
+.paq p{color:var(--gris);font-size:16px;margin-bottom:14px}
+.paq a.link,.dato a{font-weight:600;color:var(--granate);text-decoration:none}
+.paq a.link:hover,.dato a:hover{text-decoration:underline}
+.verde-claro{background:var(--verde-claro)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.dos p{margin-bottom:14px;color:var(--gris)}
+.cita{border-left:6px solid var(--verde);padding-left:20px;font-size:22px;font-weight:500;line-height:1.35}
+.cita cite{display:block;margin-top:10px;font-size:15px;font-style:normal;color:var(--gris)}
+.valores{background:var(--negro);color:var(--blanco)}
+.valores .sub{color:#cfcfcf}
+.valores h3{border-top:4px solid var(--verde);padding-top:14px}
+.valores .grid4>div:nth-child(odd) h3{border-top-color:var(--granate)}
+.valores p{font-size:16px;color:#d6d6d6}
+.dato{background:var(--blanco);padding:26px 30px 30px;border:1px solid var(--linea);border-top:6px solid var(--granate)}
+.dato:nth-child(3n+2){border-top-color:var(--verde)}
+.dato:nth-child(3n){border-top-color:var(--negro)}
+.dato p{color:var(--gris);font-size:17px;margin-bottom:6px}
+.dato .grande{font-size:22px;font-weight:600;color:var(--negro)}
+.acciones{display:flex;gap:14px;flex-wrap:wrap}
+footer nav.agent-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:400}
+footer nav.agent-links a:hover{color:var(--granate)}
+@media(max-width:860px){.grid3,.grid4,.dos{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<div class="bandera" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a href="index.html#inicio" aria-label="vivac.mx, inicio"><img src="logo-vivac.png" alt="vivac.mx"></a>
+    <nav aria-label="Principal">
+      <a href="index.html#paquetes">Paquetes</a>
+      <a href="index.html#cotizar">Cotizar</a>
+      <a href="index.html#destinos">Más destinos</a>
+      <a href="index.html#nosotros">Quiénes somos</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="index.html#renta">Renta un auto</a>
+  </div>
+</header>
 <main>
-<h1>Contacto</h1>
-<p>Comunícate con VIVAC para solicitar una cotización personalizada de viajes o renta de autos en Cancún.</p>
-<ul>
-<li>Teléfono: <a href="tel:+529983394281">+52 998 339 4281</a></li>
-<li>Correo: <a href="mailto:info@vivac.mx">info@vivac.mx</a></li>
-<li>Ubicación: Cancún, Quintana Roo, México</li>
-</ul>
-<p><a href="https://vivac.mx/">Volver a la página principal</a></p>
+<section class="cab">
+  <div class="wrap">
+    <p class="eyebrow">vivac.mx · Escríbenos</p>
+    <h1>Contacto</h1>
+    <p class="lead">Comunícate con VIVAC para solicitar una cotización personalizada de viajes o la renta de un auto en Cancún.</p>
+    <div class="acciones" style="margin-top:28px">
+      <a class="btn verde" id="wa-contacto" href="https://wa.me/529983394281" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <a class="btn" href="index.html#cotizar">Pide tu cotización</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Canales de atención</h2>
+    <p class="sub">Elige el canal que prefieras.</p>
+    <div class="grid3">
+      <div class="dato"><h3>WhatsApp y teléfono</h3><p class="grande"><a href="tel:+529983394281">+52 998 339 4281</a></p><p><a href="https://wa.me/529983394281" target="_blank" rel="noopener">Abrir chat de WhatsApp</a></p></div>
+      <div class="dato"><h3>Correo</h3><p class="grande"><a href="mailto:info@vivac.mx">info@vivac.mx</a></p></div>
+      <div class="dato"><h3>Ubicación</h3><p class="grande">Cancún, Quintana Roo</p><p>México</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="verde-claro">
+  <div class="wrap">
+    <h2>Síguenos</h2>
+    <p class="sub">Ideas de viaje, promociones y novedades de VIVAC.</p>
+    <div class="grid3">
+      <div class="dato"><h3>Instagram</h3><p><a href="https://www.instagram.com/viajes.vivac/" target="_blank" rel="noopener">@viajes.vivac</a></p></div>
+      <div class="dato"><h3>Facebook</h3><p><a href="https://www.facebook.com/vivacmx" target="_blank" rel="noopener">/vivacmx</a></p></div>
+      <div class="dato"><h3>Renta de auto</h3><p>Consulta tarifas y reserva en línea.</p><p><a href="index.html#renta">Ir a Renta de auto</a></p></div>
+    </div>
+  </div>
+</section>
 </main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Viajes Vivac S.A.S de C.V. Todos los derechos reservados.</span>
+    <nav class="agent-links" aria-label="Información de confianza">
+      <a href="about.html">Quiénes somos</a>
+      <a href="contact.html">Contacto</a>
+      <a href="terminos-renta.html">Términos de renta de auto</a>
+      <span>www.vivac.mx</span>
+    </nav>
+  </div>
+</footer>
+<a class="wa" id="wa-flotante" href="index.html#cotizar">Cotizar por WhatsApp</a>
+<script>
+// WhatsApp de vivac.mx en formato internacional, sin + ni espacios.
+var WHATSAPP = "529983394281";
+document.getElementById("wa-flotante").href = "https://wa.me/" + WHATSAPP;
+</script>
 </body>
 </html>
