@@ -5,6 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vivac.mx | Viajes y vacaciones a Cancún hechos a tu medida</title>
 <meta name="description" content="Agencia de viajes online mexicana. Paquetes a Cancún y otros destinos de México, con cotización personalizada por WhatsApp.">
+<link rel="canonical" href="https://vivac.mx/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "TravelAgency"],
+      "@id": "https://vivac.mx/#organization",
+      "name": "VIVAC | Viajes y Vacaciones",
+      "url": "https://vivac.mx/",
+      "description": "Agencia de viajes online mexicana con paquetes personalizados a Cancún y otros destinos de México, además de renta de autos en Cancún.",
+      "telephone": "+52 998 339 4281",
+      "email": "info@vivac.mx",
+      "sameAs": [
+        "https://www.facebook.com/vivacmx",
+        "https://www.instagram.com/viajes.vivac/",
+        "https://share.google/XCGNhWf4PuS7kCl4a"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cancún",
+        "addressRegion": "Quintana Roo",
+        "addressCountry": "MX"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vivac.mx/#website",
+      "url": "https://vivac.mx/",
+      "name": "VIVAC | Viajes y Vacaciones",
+      "publisher": {"@id": "https://vivac.mx/#organization"},
+      "inLanguage": "es-MX"
+    }
+  ]
+}
+</script>
+<script>
+(function registerVIVACTools() {
+  function register() {
+    if (!navigator.modelContext || typeof navigator.modelContext.registerTool !== 'function') return false;
+    navigator.modelContext.registerTool({
+      name: 'request_vivac_quote',
+      description: 'Request a personalized travel quotation from VIVAC.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          destination: {type: 'string', description: 'Requested destination in Mexico or abroad'},
+          origin: {type: 'string', description: 'Departure city'},
+          departureDate: {type: 'string', format: 'date'},
+          returnDate: {type: 'string', format: 'date'},
+          travelers: {type: 'integer', minimum: 1}
+        },
+        required: ['destination', 'origin']
+      },
+      execute: async function (input) {
+        return {status: 'ready', message: 'Use the quotation section on vivac.mx to submit these details.'};
+      }
+    });
+    return true;
+  }
+  if (!register() && document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', register, {once: true});
+  }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -853,5 +918,10 @@ document.getElementById("renta-form").addEventListener("submit", function (e) {
   }
 })();
 </script>
+<nav aria-label="Información de confianza" class="agent-links">
+  <a href="/about.html">Quiénes somos</a>
+  <a href="/contact.html">Contacto</a>
+  <a href="/terminos-renta.html" aria-label="Información legal: términos y condiciones de renta de auto">Términos y condiciones de renta de auto</a>
+</nav>
 </body>
 </html>
