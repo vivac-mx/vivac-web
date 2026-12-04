@@ -11,11 +11,11 @@ RewriteRule ^$ index.md [END]
 
 # Advertise agent-readable resources from the homepage.
 <IfModule mod_headers.c>
-  Header set Link "<https://vivac.mx/llms.txt>; rel=\"describedby\", <https://vivac.mx/index.md>; rel=\"alternate\"; type=\"text/markdown\""
+  Header set Link "<https://www.vivac.mx/llms.txt>; rel=\"describedby\", <https://www.vivac.mx/index.md>; rel=\"alternate\"; type=\"text/markdown\""
 </IfModule>
 
-# OPCIONAL: elige UN solo dominio (con o sin www) y redirige el otro con 301.
-# Descomenta solo si en hPanel NO hay ya una redirección contraria (si no, se forma un ciclo).
-# Ejemplo para dejar vivac.mx (sin www) como dominio principal:
-# RewriteCond %{HTTP_HOST} ^www\.vivac\.mx$ [NC]
-# RewriteRule ^(.*)$ https://vivac.mx/$1 [R=301,L]
+# OPCIONAL: redirigir vivac.mx (sin www) a https://www.vivac.mx con 301.
+# Hazlo en UN solo lugar: o aquí (descomentando estas líneas y colocándolas justo debajo de "RewriteEngine On"),
+# o en hPanel (Dominios). Si hay redirecciones contrarias en ambos sitios se forma un ciclo.
+# RewriteCond %{HTTP_HOST} ^vivac\.mx$ [NC]
+# RewriteRule ^(.*)$ https://www.vivac.mx/$1 [R=301,L]

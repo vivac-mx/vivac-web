@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vivac.mx | Viajes y vacaciones a Cancún hechos a tu medida</title>
 <meta name="description" content="Agencia de viajes online mexicana. Paquetes a Cancún y otros destinos de México, con cotización personalizada por WhatsApp.">
-<link rel="canonical" href="https://vivac.mx/">
+<link rel="canonical" href="https://www.vivac.mx/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": ["Organization", "TravelAgency"],
-      "@id": "https://vivac.mx/#organization",
+      "@id": "https://www.vivac.mx/#organization",
       "name": "VIVAC | Viajes y Vacaciones",
       "legalName": "Viajes Vivac S.A.S de C.V.",
-      "url": "https://vivac.mx/",
-      "logo": "https://vivac.mx/logo-vivac.png",
+      "url": "https://www.vivac.mx/",
+      "logo": "https://www.vivac.mx/logo-vivac.png",
       "areaServed": "MX",
       "description": "Agencia de viajes online mexicana con paquetes personalizados a Cancún y otros destinos de México, además de renta de autos en Cancún.",
       "telephone": "+52 998 339 4281",
@@ -31,7 +31,7 @@
       "sameAs": [
         "https://www.facebook.com/vivacmx",
         "https://www.instagram.com/viajes.vivac/",
-        "https://share.google/XCGNhWf4PuS7kCl4a"
+        "https://share.google/ERhZFuhDCSI7sIzD1"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -42,10 +42,10 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://vivac.mx/#website",
-      "url": "https://vivac.mx/",
+      "@id": "https://www.vivac.mx/#website",
+      "url": "https://www.vivac.mx/",
       "name": "VIVAC | Viajes y Vacaciones",
-      "publisher": {"@id": "https://vivac.mx/#organization"},
+      "publisher": {"@id": "https://www.vivac.mx/#organization"},
       "inLanguage": "es-MX"
     }
   ]
@@ -78,7 +78,7 @@
   function prellenar(input) {
     input = input || {};
     var form = document.getElementById("form-cotiza");
-    if (!form) { return respuesta("El formulario de cotización no está en esta página. Abre https://vivac.mx/#cotizar.", true); }
+    if (!form) { return respuesta("El formulario de cotización no está en esta página. Abre https://www.vivac.mx/#cotizar.", true); }
     if (!input.destination || !input.origin) { return respuesta("Faltan datos: se requieren destino (destination) y ciudad de salida (origin).", true); }
     var sel = form.elements["destino"], destino = norm(input.destination), opcion = null;
     Array.prototype.forEach.call(sel.options, function (o) {

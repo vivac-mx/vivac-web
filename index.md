@@ -29,6 +29,6 @@ VIVAC es una empresa mexicana con sede en Cancún, Quintana Roo.
 
 ## Términos
 
-Consulta los términos de renta de autos en https://vivac.mx/terminos-renta.html.
+Consulta los términos de renta de autos en https://www.vivac.mx/terminos-renta.html (versión en texto: https://www.vivac.mx/terminos-renta.md).
 
-Página principal: https://vivac.mx/
+Página principal: https://www.vivac.mx/
