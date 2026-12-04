@@ -248,10 +248,6 @@ button:disabled{opacity:.6;cursor:wait}
 .valores h3{border-top:4px solid var(--verde);padding-top:14px}
 .valores .grid4>div:nth-child(odd) h3{border-top-color:var(--granate)}
 .valores p{font-size:16px;color:#d6d6d6}
-.nosotros .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.nosotros p{margin-bottom:14px;color:var(--gris)}
-.cita{border-left:6px solid var(--verde);padding-left:20px;font-size:22px;font-weight:500;line-height:1.35}
-.cita cite{display:block;margin-top:10px;font-size:15px;font-style:normal;color:var(--gris)}
 .contacto{background:var(--verde-claro)}
 .contacto .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
 .contacto .datos div{border-top:3px solid var(--granate);padding-top:12px}
@@ -261,7 +257,7 @@ footer{padding:30px 0;font-size:14px;color:var(--gris)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .wa{position:fixed;right:20px;bottom:20px;background:var(--verde);color:var(--blanco);font-weight:600;padding:14px 22px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:6}
 @media(max-width:860px){
-.hero .wrap,.cotiza .wrap,.nosotros .wrap{grid-template-columns:1fr}
+.hero .wrap,.cotiza .wrap{grid-template-columns:1fr}
 .grid3,.valores .grid4,.contacto .datos{grid-template-columns:1fr}
 nav{display:none}
 section{padding:56px 0}
@@ -331,8 +327,8 @@ footer nav.agent-links a:hover{color:var(--granate)}
       <a href="#paquetes">Paquetes</a>
       <a href="#cotizar">Cotizar</a>
       <a href="#destinos">Más destinos</a>
-      <a href="#nosotros">Quiénes somos</a>
-      <a href="#contacto">Contacto</a>
+      <a href="about.html">Quiénes somos</a>
+      <a href="contact.html">Contacto</a>
     </nav>
     <a class="btn" href="#renta">Renta un auto</a>
   </div>
@@ -419,7 +415,7 @@ footer nav.agent-links a:hover{color:var(--granate)}
       <label class="trampa" aria-hidden="true">No llenar<input name="web" tabindex="-1" autocomplete="off"></label>
       <button class="btn verde" type="submit">Enviar cotización</button>
       <p id="estado" role="status" aria-live="polite"></p>
-      <small>Tus datos se envían a vivac.mx solo para preparar tu cotización. No se guardan en este sitio.</small>
+      <small>Tus datos se envían a vivac.mx solo para preparar tu cotización. No se guardan en este sitio. Consulta nuestro <a href="aviso-privacidad.html" style="text-decoration:underline">Aviso de Privacidad</a>.</small>
     </form>
   </div>
 </section>
@@ -477,7 +473,7 @@ footer nav.agent-links a:hover{color:var(--granate)}
           <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn verde" type="submit" id="renta-btn">Reservar y pagar anticipo</button>
           <p id="renta-estado" role="status"></p>
-          <small>El pago se realiza en la página segura de Clip. Tus fechas se bloquean cuando se confirma el pago.</small>
+          <small>El pago se realiza en la página segura de Clip. Tus fechas se bloquean cuando se confirma el pago. Tus datos se tratan conforme a nuestro <a href="aviso-privacidad.html" style="text-decoration:underline">Aviso de Privacidad</a>.</small>
         </form>
       </div>
     </div>
@@ -505,18 +501,6 @@ footer nav.agent-links a:hover{color:var(--granate)}
   </div>
 </section>
 
-<section class="nosotros" id="nosotros">
-  <div class="wrap">
-    <div>
-      <h2>Quiénes somos</h2>
-      <p>Nacimos el 20 de septiembre de 2019 en San Miguel de Allende, Guanajuato, de la idea de los hermanos Jesús Antonio y Jorge Antonio Mozqueda Rivera.</p>
-      <p>Queremos que vivac.mx sea la plataforma de viajes personalizados más completa de México, para que cada viajero encuentre su viaje ideal con la mejor relación precio-calidad.</p>
-      <p>VIVAC significa <b>Viajes y Vacaciones</b>. El tipi de nuestro logotipo recuerda el origen de la palabra: un campamento. El pin de ubicación dice que podemos llegar a cualquier destino.</p>
-    </div>
-    <blockquote class="cita">“Viajar, dormir y enamorarse, son tres formas de irse a lugares que no siempre entendemos.”<cite>Ángeles Mastretta</cite></blockquote>
-  </div>
-</section>
-
 <section class="contacto" id="contacto">
   <div class="wrap">
     <h2>Contacto</h2>
@@ -537,6 +521,7 @@ footer nav.agent-links a:hover{color:var(--granate)}
       <a href="about.html">Quiénes somos</a>
       <a href="contact.html">Contacto</a>
       <a href="terminos-renta.html">Términos de renta de auto</a>
+      <a href="aviso-privacidad.html">Aviso de privacidad</a>
       <span>www.vivac.mx</span>
     </nav>
   </div>
