@@ -18,8 +18,11 @@ function detalle_reserva($r) {
 function detalle_cliente($r) {
     $filas = [['Nombre', $r['nombre']], ['Correo', $r['correo']], ['Teléfono', $r['telefono']]];
     if (!empty($r['terminos']['aceptado'])) {
-        $v = (string) ($r['terminos']['version'] ?? '');
-        $filas[] = ['Términos y condiciones aceptados', date('d/m/Y H:i', (int) $r['terminos']['aceptado']) . ($v !== '' ? ' (versión del ' . $v . ')' : '')];
+        $t = $r['terminos'];
+        $det = [];
+        if (!empty($t['version'])) { $det[] = 'términos del ' . $t['version']; }
+        if (!empty($t['aviso_privacidad'])) { $det[] = 'aviso del ' . $t['aviso_privacidad']; }
+        $filas[] = ['Términos y Aviso de Privacidad aceptados', date('d/m/Y H:i', (int) $t['aceptado']) . ($det ? ' (' . implode('; ', $det) . ')' : '')];
     }
     return $filas;
 }

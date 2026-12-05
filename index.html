@@ -102,7 +102,7 @@
     if (input.notes) { poner(form, "notas", String(input.notes).slice(0, 1000)); }
     var zona = document.getElementById("cotizar");
     if (zona && zona.scrollIntoView) { zona.scrollIntoView({ behavior: "smooth" }); }
-    return respuesta("Formulario de cotización pre-llenado en vivac.mx. Aún NO se envió: la persona debe agregar su nombre, correo y teléfono, revisar los datos y presionar \"Enviar cotización\".");
+    return respuesta("Formulario de cotización pre-llenado en vivac.mx. Aún NO se envió: la persona debe agregar su nombre, correo y teléfono, aceptar el Aviso de Privacidad, revisar los datos y presionar \"Enviar cotización\".");
   }
   var registrada = false;
   function register() {
@@ -110,7 +110,7 @@
     if (!navigator.modelContext || typeof navigator.modelContext.registerTool !== "function") { return false; }
     navigator.modelContext.registerTool({
       name: "request_vivac_quote",
-      description: "Pre-fills the personalized travel quotation form on vivac.mx (Mexican online travel agency, Cancún) with the trip details. It does not submit the form: the traveler must add their name, email and phone, review and press 'Enviar cotización'.",
+      description: "Pre-fills the personalized travel quotation form on vivac.mx (Mexican online travel agency, Cancún) with the trip details. It does not submit the form: the traveler must add their name, email and phone, accept the Privacy Notice themselves, review and press 'Enviar cotización'.",
       inputSchema: {
         type: "object",
         properties: {
@@ -164,24 +164,27 @@ h1{font-size:clamp(40px,7vw,76px);line-height:1.02;font-weight:800;letter-spacin
 h2{font-size:clamp(30px,4.5vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
 h3{font-size:22px;font-weight:600;margin-bottom:6px}
 .lead{font-size:20px;color:var(--gris);max-width:52ch;margin:22px 0 32px}
-.hero{position:relative;overflow:hidden;padding:0;color:var(--blanco);background:#0b3d22 url(img/mar.webp) center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,38,20,.84) 0%,rgba(4,38,20,.5) 42%,rgba(4,38,20,.06) 100%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:end;min-height:640px;padding-top:48px;padding-bottom:0}
-.hero-texto{align-self:center;padding-bottom:48px}
-.hero h1{color:var(--blanco);text-shadow:0 2px 20px rgba(0,0,0,.35)}
-.hero .lead{color:#f1f5ef;margin-bottom:22px}
-.hero .nota{margin-top:22px;font-size:16px;font-weight:600;max-width:40ch}
-.btn.claro{background:var(--blanco);color:var(--granate)}
-.btn.claro:hover{background:#f1f1f1}
-.collage{position:relative;width:100%;aspect-ratio:1/.92;align-self:end}
-.collage img{position:absolute;height:auto;display:block}
-.c-cascada{right:0;top:4%;width:46%;border-radius:28px;z-index:1;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.c-globos{right:2%;top:0;width:34%;z-index:2}
-.c-bellas{right:0;bottom:0;width:52%;z-index:3}
-.c-parroquia{left:4%;bottom:0;width:27%;z-index:3}
-.c-chichen{left:17%;bottom:0;width:62%;z-index:4}
-.c-guacamaya{left:-2%;top:10%;width:40%;z-index:5}
-.acciones{display:flex;gap:14px;flex-wrap:wrap}
+/* Carrusel de promociones (se llena desde datos/banners.json) */
+.promos{background:#0b3d22;padding:0}
+.promos-vp{position:relative;max-width:1600px;margin:0 auto;overflow:hidden;touch-action:pan-y}
+.promos-track{display:flex;list-style:none;padding:0;margin:0;transition:transform .6s ease}
+.promo{flex:0 0 100%;aspect-ratio:8/3;position:relative;background:#0b3d22}
+.promo a{display:block;width:100%;height:100%}
+.promo img{width:100%;height:100%;object-fit:cover;display:block}
+.promos.movil .promo{aspect-ratio:auto}
+.promos-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--negro);font:600 26px/1 "Outfit",sans-serif;cursor:pointer;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.promos-btn:hover{background:var(--blanco)}
+.promos-prev{left:14px}
+.promos-next{right:14px}
+.promos-dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.4);padding:7px 12px;border-radius:999px;z-index:2}
+.promos-dot{width:11px;height:11px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;transition:width .25s}
+.promos-dot[aria-current="true"]{width:26px;background:var(--blanco)}
+.promos-pausa{position:absolute;right:14px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:var(--blanco);font-size:15px;cursor:pointer;z-index:2}
+.promos-pausa:hover{background:rgba(0,0,0,.7)}
+.intro{padding:48px 0 56px}
+.intro h1{font-size:clamp(34px,5vw,56px);max-width:20ch}
+.intro .lead{margin:18px 0 26px}
+.intro .nota{margin-top:20px;font-size:16px;font-weight:600;color:var(--gris);max-width:60ch}
 .paquetes{background:var(--verde-claro)}
 .tile{position:relative;overflow:hidden;min-height:360px;border-radius:22px;padding:26px;color:var(--blanco)}
 .tile.t1{background:var(--granate)}
@@ -257,14 +260,10 @@ footer{padding:30px 0;font-size:14px;color:var(--gris)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .wa{position:fixed;right:20px;bottom:20px;background:var(--verde);color:var(--blanco);font-weight:600;padding:14px 22px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:6}
 @media(max-width:860px){
-.hero .wrap,.cotiza .wrap{grid-template-columns:1fr}
+.cotiza .wrap{grid-template-columns:1fr}
 .grid3,.valores .grid4,.contacto .datos{grid-template-columns:1fr}
 nav{display:none}
 section{padding:56px 0}
-.hero .wrap{min-height:0}
-.hero-texto{padding-bottom:8px}
-.collage{margin-top:8px}
-.hero::before{background:linear-gradient(180deg,rgba(4,38,20,.8) 0%,rgba(4,38,20,.4) 100%)}
 form{grid-template-columns:1fr}
 }
 
@@ -305,7 +304,8 @@ form{grid-template-columns:1fr}
 @media(max-width:860px){.renta-grid{grid-template-columns:1fr}}
 footer nav.agent-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:400}
 footer nav.agent-links a:hover{color:var(--granate)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:700px){.promos-btn{width:38px;height:38px;font-size:22px}.promos-prev{left:8px}.promos-next{right:8px}.intro{padding:36px 0 44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.promos-track{transition:none}}
 </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N911BTKHCQ">
@@ -335,25 +335,18 @@ footer nav.agent-links a:hover{color:var(--granate)}
 </header>
 
 <main id="inicio">
-<section class="hero">
+<section class="promos" id="promos" aria-roledescription="carrusel" aria-label="Promociones de la semana" hidden></section>
+
+<section class="intro">
   <div class="wrap">
-    <div class="hero-texto">
-      <h1 id="hero-titulo">Tu viaje a Cancún, armado a tu medida.</h1>
-      <p class="lead" id="hero-texto">Somos una agencia de viajes online 100% mexicana. Cuéntanos cuándo quieres viajar y te enviamos una cotización clara de vuelo y hotel.</p>
-      <div class="acciones">
-        <a class="btn" href="#renta">Renta un auto</a>
-        <a class="btn claro" href="#paquetes">Ver paquetes</a>
-      </div>
-      <p class="nota" id="hero-nota">Vuelo + hotel con la mejor relación precio-calidad. Comparamos aerolíneas y hoteles por ti.</p>
+    <h1 id="hero-titulo">Tu viaje a Cancún, armado a tu medida.</h1>
+    <p class="lead" id="hero-texto">Somos una agencia de viajes online 100% mexicana. Cuéntanos cuándo quieres viajar y te enviamos una cotización clara de vuelo y hotel.</p>
+    <div class="acciones">
+      <a class="btn" href="#cotizar">Cotiza tu viaje</a>
+      <a class="btn verde" href="#paquetes">Ver paquetes</a>
+      <a class="btn verde" href="#renta">Renta un auto</a>
     </div>
-    <div class="collage" role="img" aria-label="Collage de México: pirámide de Chichén Itzá, Parroquia de San Miguel Arcángel, Palacio de Bellas Artes, globos aerostáticos, una cascada y una guacamaya">
-      <img class="c-cascada" src="img/cascada.webp" alt="" width="1000" height="920" fetchpriority="high">
-      <img class="c-globos" src="img/globos.webp" alt="" width="700" height="630">
-      <img class="c-bellas" src="img/bellas-artes.webp" alt="" width="900" height="541">
-      <img class="c-parroquia" src="img/parroquia.webp" alt="" width="520" height="899">
-      <img class="c-chichen" src="img/chichen-itza.webp" alt="" width="1100" height="470">
-      <img class="c-guacamaya" src="img/guacamaya.webp" alt="" width="760" height="344">
-    </div>
+    <p class="nota" id="hero-nota">Vuelo + hotel con la mejor relación precio-calidad. Comparamos aerolíneas y hoteles por ti.</p>
   </div>
 </section>
 
@@ -412,10 +405,11 @@ footer nav.agent-links a:hover{color:var(--granate)}
       <label>Adultos<input type="number" name="adultos" min="1" value="2" required></label>
       <label>Menores<input type="number" name="menores" min="0" value="0"></label>
       <label class="full">Comentarios<textarea name="notas" placeholder="Tipo de hotel, actividades, aerolínea preferida…"></textarea></label>
+      <label class="chk full"><input type="checkbox" name="acepta_privacidad" value="1" required> He leído y acepto el <a href="aviso-privacidad.html" target="_blank" rel="noopener" style="text-decoration:underline">Aviso de Privacidad</a>.</label>
       <label class="trampa" aria-hidden="true">No llenar<input name="web" tabindex="-1" autocomplete="off"></label>
       <button class="btn verde" type="submit">Enviar cotización</button>
       <p id="estado" role="status" aria-live="polite"></p>
-      <small>Tus datos se envían a vivac.mx solo para preparar tu cotización. No se guardan en este sitio. Consulta nuestro <a href="aviso-privacidad.html" style="text-decoration:underline">Aviso de Privacidad</a>.</small>
+      <small>Tus datos se envían a vivac.mx solo para preparar tu cotización. No se guardan en este sitio.</small>
     </form>
   </div>
 </section>
@@ -468,12 +462,12 @@ footer nav.agent-links a:hover{color:var(--granate)}
               <input type="hidden" id="rp-clave" name="clave" value="52">
             </div>
             <label class="chk"><input type="checkbox" required> Entiendo que hoy se cobrará como Anticipo el Primer Día de Renta para apartar mi reservación, y que al recoger el auto pagaré el saldo pendiente de la renta y entregaré el depósito en garantía de <span id="chk-deposito">$5,000.00</span>.</label>
-            <label class="chk"><input type="checkbox" name="acepta_terminos" value="1" required> He leído y acepto los <a href="terminos-renta.html" target="_blank" rel="noopener">Términos y Condiciones de Renta de Auto</a>.</label>
+            <label class="chk"><input type="checkbox" name="acepta_terminos" value="1" required> He leído y acepto los <a href="terminos-renta.html" target="_blank" rel="noopener" style="text-decoration:underline">Términos y Condiciones de Renta de Auto</a> y el <a href="aviso-privacidad.html" target="_blank" rel="noopener" style="text-decoration:underline">Aviso de Privacidad</a>.</label>
           </div>
           <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn verde" type="submit" id="renta-btn">Reservar y pagar anticipo</button>
           <p id="renta-estado" role="status"></p>
-          <small>El pago se realiza en la página segura de Clip. Tus fechas se bloquean cuando se confirma el pago. Tus datos se tratan conforme a nuestro <a href="aviso-privacidad.html" style="text-decoration:underline">Aviso de Privacidad</a>.</small>
+          <small>El pago se realiza en la página segura de Clip. Tus fechas se bloquean cuando se confirma el pago.</small>
         </form>
       </div>
     </div>
@@ -600,6 +594,114 @@ function poner(id, texto) {
 }
 var POSICIONES = ["left bottom", "center 30%", "right top"];
 var COLORES = ["t1", "t2", "t3"];
+
+
+/* ---- Carrusel de promociones: banners editables en datos/banners.json (Pages CMS) ---- */
+function fechaISO(v) { var m = /^\d{4}-\d{2}-\d{2}/.exec(String(v || "").trim()); return m ? m[0] : ""; }
+function enlaceSeguro(u) {
+  u = String(u || "").trim();
+  if (!u) { return "#cotizar"; }
+  return /^(https?:\/\/|mailto:|tel:|#|\/(?!\/)|[\w.\-\/]+\.(html|php)(#.*)?$)/i.test(u) ? u : "#cotizar";
+}
+function iniciarPromos() {
+  cargar("datos/banners.json").then(function (d) {
+    var hoy = hoyISO(), seg = Number(d.segundos);
+    if (!(seg >= 3 && seg <= 30)) { seg = 6; }
+    var lista = (d.banners || []).filter(function (b) {
+      if (!b || !b.imagen || b.ocultar === true) { return false; }
+      var desde = fechaISO(b.desde), hasta = fechaISO(b.hasta);
+      return !(desde && hoy < desde) && !(hasta && hoy > hasta);
+    });
+    var n = lista.length;
+    if (!n) { return; }
+    var sec = document.getElementById("promos");
+    var vp = el("div", "promos-vp"), track = el("ul", "promos-track");
+    var movil = lista.every(function (b) { return !!b.imagen_movil; });
+    var slides = [], dots = [], actual = 0, timer = null, usuarioPausa = false, hoverPausa = false, movido = false;
+    var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    usuarioPausa = reducido || n < 2;
+    if (movil) { sec.classList.add("movil"); }
+
+    lista.forEach(function (b, i) {
+      var li = el("li", "promo");
+      li.setAttribute("role", "group");
+      li.setAttribute("aria-roledescription", "diapositiva");
+      li.setAttribute("aria-label", (i + 1) + " de " + n);
+      var a = el("a"); a.href = enlaceSeguro(b.enlace);
+      if (/^https?:\/\//i.test(a.getAttribute("href")) && a.hostname !== location.hostname) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      var pic = el("picture");
+      if (b.imagen_movil) { var so = el("source"); so.media = "(max-width:700px)"; so.srcset = b.imagen_movil; pic.appendChild(so); }
+      var im = el("img"); im.src = b.imagen; im.alt = b.alt || "Promoción vivac.mx"; im.draggable = false;
+      if (movil) { im.style.aspectRatio = "auto"; }
+      im.width = 1600; im.height = 600;
+      if (i === 0) { im.fetchPriority = "high"; } else if (i > 2) { im.loading = "lazy"; }
+      pic.appendChild(im); a.appendChild(pic); li.appendChild(a);
+      track.appendChild(li); slides.push(li);
+    });
+    vp.appendChild(track);
+
+    function programar() {
+      clearTimeout(timer);
+      if (n > 1 && !usuarioPausa && !hoverPausa && !document.hidden) { timer = setTimeout(function () { ir(actual + 1); }, seg * 1000); }
+    }
+    function ir(k) {
+      actual = (k + n) % n;
+      track.style.transform = "translateX(" + (-actual * 100) + "%)";
+      slides.forEach(function (li, i) {
+        var on = i === actual;
+        li.setAttribute("aria-hidden", on ? "false" : "true");
+        if ("inert" in li) { li.inert = !on; }
+      });
+      dots.forEach(function (bt, i) { if (i === actual) { bt.setAttribute("aria-current", "true"); } else { bt.removeAttribute("aria-current"); } });
+      programar();
+    }
+
+    if (n > 1) {
+      var prev = el("button", "promos-btn promos-prev", "‹"), next = el("button", "promos-btn promos-next", "›");
+      prev.type = next.type = "button";
+      prev.setAttribute("aria-label", "Promoción anterior"); next.setAttribute("aria-label", "Promoción siguiente");
+      prev.onclick = function () { ir(actual - 1); }; next.onclick = function () { ir(actual + 1); };
+      var dd = el("div", "promos-dots");
+      lista.forEach(function (b, i) {
+        var bt = el("button", "promos-dot"); bt.type = "button";
+        bt.setAttribute("aria-label", "Ir a la promoción " + (i + 1));
+        bt.onclick = function () { ir(i); };
+        dots.push(bt); dd.appendChild(bt);
+      });
+      var pausa = el("button", "promos-pausa"); pausa.type = "button";
+      function pintarPausa() {
+        pausa.textContent = usuarioPausa ? "▶" : "❚❚";
+        pausa.setAttribute("aria-label", usuarioPausa ? "Reanudar el cambio automático" : "Pausar el cambio automático");
+        track.setAttribute("aria-live", usuarioPausa ? "polite" : "off");
+      }
+      pausa.onclick = function () { usuarioPausa = !usuarioPausa; pintarPausa(); programar(); };
+      pintarPausa();
+      vp.appendChild(prev); vp.appendChild(next); vp.appendChild(dd); vp.appendChild(pausa);
+
+      vp.addEventListener("mouseenter", function () { hoverPausa = true; programar(); });
+      vp.addEventListener("mouseleave", function () { hoverPausa = false; programar(); });
+      vp.addEventListener("focusin", function () { hoverPausa = true; programar(); });
+      vp.addEventListener("focusout", function () { hoverPausa = false; programar(); });
+      vp.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { ir(actual - 1); } else if (e.key === "ArrowRight") { ir(actual + 1); }
+      });
+      var x0 = null;
+      vp.addEventListener("pointerdown", function (e) { x0 = e.clientX; movido = false; });
+      vp.addEventListener("pointerup", function (e) {
+        if (x0 === null) { return; }
+        var dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) { movido = true; ir(dx < 0 ? actual + 1 : actual - 1); }
+      });
+      vp.addEventListener("pointercancel", function () { x0 = null; });
+      vp.addEventListener("click", function (e) { if (movido) { e.preventDefault(); movido = false; } }, true);
+      document.addEventListener("visibilitychange", programar);
+    }
+    sec.appendChild(vp);
+    sec.hidden = false;
+    ir(0);
+  }).catch(function () {});
+}
+iniciarPromos();
 
 
 cargar("datos/textos.json").then(function (d) {

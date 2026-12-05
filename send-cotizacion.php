@@ -17,6 +17,12 @@ function linea($clave, $max = 200) {
     return mb_substr($valor, 0, $max);
 }
 
+// Versión del Aviso de Privacidad vigente (se lee de la fecha publicada en aviso-privacidad.html).
+function aviso_version() {
+    $html = (string) @file_get_contents(__DIR__ . '/aviso-privacidad.html');
+    return preg_match('/Última actualización:\s*([^<]+)</u', $html, $m) ? ' (versión del ' . trim($m[1]) . ')' : '';
+}
+
 function fecha_valida($texto) {
     $fecha = DateTime::createFromFormat('!Y-m-d', $texto);
     return $fecha && $fecha->format('Y-m-d') === $texto ? $fecha : null;
@@ -29,6 +35,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 if (!empty($_POST['web'])) {
     responder(true);
+}
+
+if (($_POST['acepta_privacidad'] ?? '') !== '1') {
+    responder(false, 'Debes aceptar el Aviso de Privacidad para enviar tu solicitud.');
 }
 
 $nombre = linea('nombre', 100);
@@ -88,7 +98,8 @@ $cuerpo = "Nueva solicitud de cotización desde vivac.mx\n\n"
     . "Fechas: $salida al $regreso\n"
     . "Viajeros: $adultos adultos, $menores menores\n"
     . "Presupuesto aproximado: " . ($presupuesto !== '' ? $presupuesto : 'por definir') . "\n"
-    . "Comentarios: " . ($notas !== '' ? $notas : 'ninguno') . "\n";
+    . "Comentarios: " . ($notas !== '' ? $notas : 'ninguno') . "\n"
+    . "Aviso de privacidad: aceptado el " . date('d/m/Y H:i') . aviso_version() . "\n";
 
 $asunto = 'Nueva cotización de ' . $nombre;
 if (!vivac_smtp_send(DESTINO, $asunto, $cuerpo, '', [], $correo)) {

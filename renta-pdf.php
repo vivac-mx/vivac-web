@@ -125,7 +125,7 @@ function pdf_reserva($r, $auto) {
         ],
     ];
     if (!empty($r['terminos']['aceptado'])) {
-        $bloques['Datos del cliente'][] = ['Términos aceptados', 'El ' . fecha_larga(date('Y-m-d', (int) $r['terminos']['aceptado'])) . ' ' . date('H:i', (int) $r['terminos']['aceptado'])];
+        $bloques['Datos del cliente'][] = ['Términos y aviso de privacidad', 'Aceptados el ' . fecha_larga(date('Y-m-d', (int) $r['terminos']['aceptado'])) . ' ' . date('H:i', (int) $r['terminos']['aceptado'])];
     }
     foreach ($bloques as $titulo => $filas) {
         $p->texto(40, $y, mb_strtoupper($titulo, 'UTF-8'), 11, true, $granate);

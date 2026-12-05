@@ -21,11 +21,12 @@ $clave = preg_replace('/\D/', '', campo('clave', 4));
 $tel = preg_replace('/\D/', '', campo('telefono', 20));
 
 if (($_POST['acepta_terminos'] ?? '') !== '1') {
-    responder(['ok' => false, 'error' => 'Debes aceptar los términos y condiciones de renta para continuar.'], 422);
+    responder(['ok' => false, 'error' => 'Debes aceptar los términos y condiciones de renta y el aviso de privacidad para continuar.'], 422);
 }
 // Evidencia de la aceptación: momento, versión y huella del texto vigente y navegador (la IP ya se guarda como huella en 'ip').
 $terminos = terminos_vigentes();
 $terminos['aceptado'] = time();
+$terminos['aviso_privacidad'] = aviso_privacidad_version(); // la misma casilla acepta términos y aviso de privacidad
 $terminos['agente'] = mb_substr(preg_replace('/[\r\n]+/', ' ', (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')), 0, 200);
 
 if ($nombre === '') { responder(['ok' => false, 'error' => 'Escribe tu nombre.'], 422); }
