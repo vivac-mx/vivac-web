@@ -109,6 +109,12 @@ body{font-size:12pt}
 footer nav.agent-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:400}
 footer nav.agent-links a:hover{color:var(--granate)}
 @media(max-width:860px){.grid3,.grid4,.dos{grid-template-columns:1fr}}
+/* Redes sociales en el encabezado */
+.header-acciones{display:flex;align-items:center;gap:10px}
+.social{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--linea);color:var(--granate);background:var(--blanco);transition:background .15s,color .15s,border-color .15s}
+.social svg{width:21px;height:21px;display:block}
+.social:hover{background:var(--granate);border-color:var(--granate);color:var(--blanco)}
+@media(max-width:600px){.header-acciones{gap:6px}.social{width:36px;height:36px}.social svg{width:18px;height:18px}header .btn{padding:10px 14px;font-size:14px}header img{height:40px}}
 </style>
 </head>
 <body>
@@ -123,7 +129,11 @@ footer nav.agent-links a:hover{color:var(--granate)}
       <a href="about.html">Quiénes somos</a>
       <a href="contact.html">Contacto</a>
     </nav>
-    <a class="btn" href="index.html#renta">Renta un auto</a>
+    <div class="header-acciones">
+      <a class="social" href="https://www.facebook.com/vivacmx/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de vivac.mx (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.6V3.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.5H7.8V13h2.7v8h3z"/></svg></a>
+      <a class="social" href="https://www.instagram.com/viajes.vivac/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de vivac.mx (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
+      <a class="btn" href="index.html#renta">Renta un auto</a>
+    </div>
   </div>
 </header>
 <main>

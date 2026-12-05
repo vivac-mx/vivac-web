@@ -164,27 +164,31 @@ h1{font-size:clamp(40px,7vw,76px);line-height:1.02;font-weight:800;letter-spacin
 h2{font-size:clamp(30px,4.5vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
 h3{font-size:22px;font-weight:600;margin-bottom:6px}
 .lead{font-size:20px;color:var(--gris);max-width:52ch;margin:22px 0 32px}
-/* Carrusel de promociones (se llena desde datos/banners.json) */
-.promos{background:#0b3d22;padding:0}
-.promos-vp{position:relative;max-width:1600px;margin:0 auto;overflow:hidden;touch-action:pan-y}
-.promos-track{display:flex;list-style:none;padding:0;margin:0;transition:transform .6s ease}
-.promo{flex:0 0 100%;aspect-ratio:8/3;position:relative;background:#0b3d22}
+/* Inicio: el carrusel de banners (datos/banners.json) va detrás del título, como un solo bloque */
+.hero-promos{position:relative;isolation:isolate;overflow:hidden;padding:0;color:var(--blanco);background:#0b3d22 url(img/mar.webp) center/cover no-repeat}
+.hero-promos.tiene-promos{background-image:none}
+.hero-promos::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(4,38,20,.86) 0%,rgba(4,38,20,.55) 42%,rgba(4,38,20,.05) 100%)}
+.hero-promos .wrap{position:relative;z-index:3;min-height:clamp(440px,37.5vw,620px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:44px;padding-bottom:70px;pointer-events:none}
+.hero-promos .wrap a{pointer-events:auto}
+.hero-promos h1{color:var(--blanco);text-shadow:0 2px 20px rgba(0,0,0,.35);font-size:clamp(34px,4.4vw,58px);max-width:20ch}
+.hero-promos .lead{color:#f1f5ef;margin:16px 0 22px;max-width:48ch;font-size:19px}
+.hero-promos .nota{margin-top:18px;font-size:16px;font-weight:600;max-width:42ch}
+.btn.claro{background:var(--blanco);color:var(--granate)}
+.btn.claro:hover{background:#f1f1f1}
+.promos{position:absolute;inset:0}
+.promos-vp{position:relative;height:100%;overflow:hidden;touch-action:pan-y}
+.promos-track{display:flex;height:100%;list-style:none;padding:0;margin:0;transition:transform .6s ease}
+.promo{flex:0 0 100%;height:100%;position:relative}
 .promo a{display:block;width:100%;height:100%}
 .promo img{width:100%;height:100%;object-fit:cover;display:block}
-.promos.movil .promo{aspect-ratio:auto}
-.promos-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--negro);font:600 26px/1 "Outfit",sans-serif;cursor:pointer;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.promos-barra{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;z-index:5}
+.promos-btn{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--negro);font:600 22px/1 "Outfit",sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .promos-btn:hover{background:var(--blanco)}
-.promos-prev{left:14px}
-.promos-next{right:14px}
-.promos-dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.4);padding:7px 12px;border-radius:999px;z-index:2}
+.promos-dots{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.4);padding:9px 12px;border-radius:999px}
 .promos-dot{width:11px;height:11px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;transition:width .25s}
 .promos-dot[aria-current="true"]{width:26px;background:var(--blanco)}
-.promos-pausa{position:absolute;right:14px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:var(--blanco);font-size:15px;cursor:pointer;z-index:2}
+.promos-pausa{position:absolute;right:14px;bottom:10px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:var(--blanco);font-size:15px;cursor:pointer}
 .promos-pausa:hover{background:rgba(0,0,0,.7)}
-.intro{padding:48px 0 56px}
-.intro h1{font-size:clamp(34px,5vw,56px);max-width:20ch}
-.intro .lead{margin:18px 0 26px}
-.intro .nota{margin-top:20px;font-size:16px;font-weight:600;color:var(--gris);max-width:60ch}
 .paquetes{background:var(--verde-claro)}
 .tile{position:relative;overflow:hidden;min-height:360px;border-radius:22px;padding:26px;color:var(--blanco)}
 .tile.t1{background:var(--granate)}
@@ -227,7 +231,8 @@ h3{font-size:22px;font-weight:600;margin-bottom:6px}
 .paq .precio{font-weight:600;font-size:15px;margin-bottom:14px}
 .paq a.link{font-weight:600;text-decoration:none;color:var(--granate)}
 .cotiza .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cotiza .wrap>*{min-width:0}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 label{display:flex;flex-direction:column;font-size:15px;font-weight:500;gap:6px}
 label.full,form .btn,form small{grid-column:1/-1}
 input,select,textarea{font:400 17px "Outfit",sans-serif;padding:12px 14px;border:1.5px solid #9a9a9a;border-radius:10px;background:var(--blanco)}
@@ -264,7 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .grid3,.valores .grid4,.contacto .datos{grid-template-columns:1fr}
 nav{display:none}
 section{padding:56px 0}
-form{grid-template-columns:1fr}
+form{grid-template-columns:minmax(0,1fr)}
 }
 
 .renta{background:var(--verde-claro)}
@@ -304,8 +309,25 @@ form{grid-template-columns:1fr}
 @media(max-width:860px){.renta-grid{grid-template-columns:1fr}}
 footer nav.agent-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:400}
 footer nav.agent-links a:hover{color:var(--granate)}
-@media(max-width:700px){.promos-btn{width:38px;height:38px;font-size:22px}.promos-prev{left:8px}.promos-next{right:8px}.intro{padding:36px 0 44px}}
+@media(max-width:700px){
+.hero-promos .wrap{min-height:0;padding-top:40px;padding-bottom:68px}
+.hero-promos.movil .wrap{min-height:125vw;padding-top:64vw;justify-content:flex-end}
+.hero-promos.movil .nota{display:none}
+.hero-promos h1{font-size:32px}
+.hero-promos .lead{font-size:17px;margin:12px 0 18px}
+.hero-promos.movil::before{background:linear-gradient(180deg,rgba(4,38,20,.05) 0%,rgba(4,38,20,.2) 30%,rgba(4,38,20,.9) 100%)}
+.hero-promos.tiene-promos:not(.movil){background:#0b3d22}
+.hero-promos.tiene-promos:not(.movil)::before{display:none}
+.hero-promos.tiene-promos:not(.movil) .promos{position:relative;height:auto;aspect-ratio:8/3}
+.hero-promos.tiene-promos:not(.movil) .wrap{padding-top:28px;padding-bottom:40px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.promos-track{transition:none}}
+/* Redes sociales en el encabezado */
+.header-acciones{display:flex;align-items:center;gap:10px}
+.social{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--linea);color:var(--granate);background:var(--blanco);transition:background .15s,color .15s,border-color .15s}
+.social svg{width:21px;height:21px;display:block}
+.social:hover{background:var(--granate);border-color:var(--granate);color:var(--blanco)}
+@media(max-width:600px){.header-acciones{gap:6px}.social{width:36px;height:36px}.social svg{width:18px;height:18px}header .btn{padding:10px 14px;font-size:14px}header img{height:40px}}
 </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N911BTKHCQ">
@@ -330,20 +352,23 @@ footer nav.agent-links a:hover{color:var(--granate)}
       <a href="about.html">Quiénes somos</a>
       <a href="contact.html">Contacto</a>
     </nav>
-    <a class="btn" href="#renta">Renta un auto</a>
+    <div class="header-acciones">
+      <a class="social" href="https://www.facebook.com/vivacmx/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de vivac.mx (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.6V3.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.5H7.8V13h2.7v8h3z"/></svg></a>
+      <a class="social" href="https://www.instagram.com/viajes.vivac/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de vivac.mx (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
+      <a class="btn" href="#renta">Renta un auto</a>
+    </div>
   </div>
 </header>
 
 <main id="inicio">
-<section class="promos" id="promos" aria-roledescription="carrusel" aria-label="Promociones de la semana" hidden></section>
-
-<section class="intro">
+<section class="hero-promos" id="inicio-hero">
+  <div class="promos" id="promos" aria-roledescription="carrusel" aria-label="Promociones de la semana" hidden></div>
   <div class="wrap">
     <h1 id="hero-titulo">Tu viaje a Cancún, armado a tu medida.</h1>
     <p class="lead" id="hero-texto">Somos una agencia de viajes online 100% mexicana. Cuéntanos cuándo quieres viajar y te enviamos una cotización clara de vuelo y hotel.</p>
     <div class="acciones">
       <a class="btn" href="#cotizar">Cotiza tu viaje</a>
-      <a class="btn verde" href="#paquetes">Ver paquetes</a>
+      <a class="btn claro" href="#paquetes">Ver paquetes</a>
       <a class="btn verde" href="#renta">Renta un auto</a>
     </div>
     <p class="nota" id="hero-nota">Vuelo + hotel con la mejor relación precio-calidad. Comparamos aerolíneas y hoteles por ti.</p>
@@ -614,13 +639,14 @@ function iniciarPromos() {
     });
     var n = lista.length;
     if (!n) { return; }
-    var sec = document.getElementById("promos");
+    var hero = document.getElementById("inicio-hero"), sec = document.getElementById("promos");
     var vp = el("div", "promos-vp"), track = el("ul", "promos-track");
     var movil = lista.every(function (b) { return !!b.imagen_movil; });
     var slides = [], dots = [], actual = 0, timer = null, usuarioPausa = false, hoverPausa = false, movido = false;
     var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     usuarioPausa = reducido || n < 2;
-    if (movil) { sec.classList.add("movil"); }
+    hero.classList.add("tiene-promos");
+    if (movil) { hero.classList.add("movil"); }
 
     lista.forEach(function (b, i) {
       var li = el("li", "promo");
@@ -632,7 +658,6 @@ function iniciarPromos() {
       var pic = el("picture");
       if (b.imagen_movil) { var so = el("source"); so.media = "(max-width:700px)"; so.srcset = b.imagen_movil; pic.appendChild(so); }
       var im = el("img"); im.src = b.imagen; im.alt = b.alt || "Promoción vivac.mx"; im.draggable = false;
-      if (movil) { im.style.aspectRatio = "auto"; }
       im.width = 1600; im.height = 600;
       if (i === 0) { im.fetchPriority = "high"; } else if (i > 2) { im.loading = "lazy"; }
       pic.appendChild(im); a.appendChild(pic); li.appendChild(a);
@@ -657,6 +682,7 @@ function iniciarPromos() {
     }
 
     if (n > 1) {
+      var barra = el("div", "promos-barra");
       var prev = el("button", "promos-btn promos-prev", "‹"), next = el("button", "promos-btn promos-next", "›");
       prev.type = next.type = "button";
       prev.setAttribute("aria-label", "Promoción anterior"); next.setAttribute("aria-label", "Promoción siguiente");
@@ -668,6 +694,7 @@ function iniciarPromos() {
         bt.onclick = function () { ir(i); };
         dots.push(bt); dd.appendChild(bt);
       });
+      barra.appendChild(prev); barra.appendChild(dd); barra.appendChild(next);
       var pausa = el("button", "promos-pausa"); pausa.type = "button";
       function pintarPausa() {
         pausa.textContent = usuarioPausa ? "▶" : "❚❚";
@@ -676,7 +703,7 @@ function iniciarPromos() {
       }
       pausa.onclick = function () { usuarioPausa = !usuarioPausa; pintarPausa(); programar(); };
       pintarPausa();
-      vp.appendChild(prev); vp.appendChild(next); vp.appendChild(dd); vp.appendChild(pausa);
+      vp.appendChild(barra); vp.appendChild(pausa);
 
       vp.addEventListener("mouseenter", function () { hoverPausa = true; programar(); });
       vp.addEventListener("mouseleave", function () { hoverPausa = false; programar(); });
