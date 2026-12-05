@@ -44,6 +44,13 @@ function terminos_vigentes() {
     ];
 }
 
+// Fecha de actualización del Aviso de Privacidad vigente, leída de la propia página (aviso-privacidad.html),
+// para guardar qué versión aceptó la persona sin tener que actualizarla a mano en otro lado.
+function aviso_privacidad_version() {
+    $html = (string) @file_get_contents(__DIR__ . '/aviso-privacidad.html');
+    return preg_match('/Última actualización:\s*([^<]+)</u', $html, $m) ? trim($m[1]) : '';
+}
+
 // Depósito en garantía de una reservación (el pactado al reservar; en reservas anteriores, el vigente).
 function deposito_reserva($r) {
     if (isset($r['deposito']) && is_numeric($r['deposito'])) { return (float) $r['deposito']; }

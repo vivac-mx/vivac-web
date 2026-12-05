@@ -5,6 +5,44 @@ media:
   output: /img
 
 content:
+  - name: banners
+    label: Banners del carrusel de inicio
+    type: file
+    path: datos/banners.json
+    format: json
+    fields:
+      - name: segundos
+        label: Segundos que se muestra cada banner (entre 3 y 30; si se deja vacío, 6)
+        type: number
+      - name: banners
+        label: Banners (el orden de esta lista es el orden del carrusel)
+        type: object
+        list: true
+        fields:
+          - name: imagen
+            label: Imagen del banner para computadora (1600 × 600 px, WebP o JPG de menos de 300 KB)
+            type: image
+            required: true
+          - name: imagen_movil
+            label: Imagen para celular (900 × 1125 px, opcional). Si usas una, ponla en TODOS los banners
+            type: image
+          - name: alt
+            label: Texto que describe el banner (accesibilidad y buscadores)
+            type: string
+            required: true
+          - name: enlace
+            label: A dónde lleva al dar clic (opcional; por defecto, el formulario de cotización). Ej. #cotizar, #renta, https://wa.me/529983394281
+            type: string
+          - name: desde
+            label: Mostrar desde (AAAA-MM-DD, opcional)
+            type: string
+          - name: hasta
+            label: Mostrar hasta (AAAA-MM-DD, opcional; después se oculta solo)
+            type: string
+          - name: ocultar
+            label: Ocultar temporalmente este banner
+            type: boolean
+
   - name: paquetes
     label: Paquetes a Cancún
     type: file

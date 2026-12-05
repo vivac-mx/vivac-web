@@ -336,7 +336,7 @@ details{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:12px
 <div><small>Anticipo Primer Día de Renta</small><?= h(dinero($det['garantia'])) ?></div>
 <div><small>Saldo de la renta al recoger</small><?= h(dinero(saldo_reserva($det))) ?></div>
 <div><small>Depósito en garantía al recoger</small><?= h(dinero(deposito_reserva($det))) ?></div>
-<div><small>Términos y condiciones aceptados</small><?= !empty($det['terminos']['aceptado']) ? h(fh($det['terminos']['aceptado']) . (!empty($det['terminos']['version']) ? ' · versión del ' . $det['terminos']['version'] : '') . (!empty($det['terminos']['huella']) ? ' · huella ' . $det['terminos']['huella'] : '')) : 'Sin registro (reserva anterior al registro de aceptación)' ?></div>
+<div><small>Términos y Aviso de Privacidad aceptados</small><?= !empty($det['terminos']['aceptado']) ? h(fh($det['terminos']['aceptado']) . (!empty($det['terminos']['version']) ? ' · términos del ' . $det['terminos']['version'] : '') . (!empty($det['terminos']['aviso_privacidad']) ? ' · aviso del ' . $det['terminos']['aviso_privacidad'] : '') . (!empty($det['terminos']['huella']) ? ' · huella ' . $det['terminos']['huella'] : '')) : 'Sin registro (reserva anterior al registro de aceptación)' ?></div>
 <div><small>Pago en Clip (para reembolsos)</small><?= h($det['clip_id'] ?? '—') ?></div>
 <?php } ?>
 <div><small>Creada</small><?= h(fh($det['creado'] ?? 0)) ?></div>
