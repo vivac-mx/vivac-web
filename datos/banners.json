@@ -1,12 +1,3 @@
 {
-  "segundos": 6,
-  "banners": [
-    {
-      "imagen": "/img/vivac.mx-know-yourself.jpg",
-      "alt": "San Miguel de Allende",
-      "desde": "2026-12-05",
-      "hasta": "20206-12-27",
-      "ocultar": true
-    }
-  ]
+  "segundos": 6
 }
