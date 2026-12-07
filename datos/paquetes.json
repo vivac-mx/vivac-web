@@ -51,7 +51,7 @@
       ],
       "video": "https://www.youtube.com/watch?v=xKMDRoYWdms",
       "notas": "Precio por persona en habitación doble. Sujeto a disponibilidad.",
-      "ocultar": false
+      "ocultar": true
     }
   ]
 }
