@@ -44,13 +44,13 @@ content:
             type: boolean
 
   - name: paquetes
-    label: Paquetes a Cancún
+    label: Paquetes en oferta
     type: file
     path: datos/paquetes.json
     format: json
     fields:
       - name: paquetes
-        label: Paquetes
+        label: Paquetes (el orden de esta lista es el orden en el sitio)
         type: object
         list: true
         fields:
@@ -58,24 +58,68 @@ content:
             label: Nombre del paquete
             type: string
             required: true
+          - name: id
+            label: Identificador para la dirección de su página (sin espacios ni acentos, ej. cancun-pareja). Si lo dejas vacío se crea del nombre. No lo cambies después de compartir el enlace
+            type: string
           - name: precio
             label: Precio (ej. Desde $18,500 MXN por persona)
             type: string
           - name: vigencia
             label: Vigencia (ej. Vigente hasta el 31 de enero)
             type: string
-          - name: incluye
-            label: Qué incluye (uno por renglón)
-            type: string
-            list: true
           - name: foto
-            label: Foto principal
+            label: Foto principal (tarjeta y portada de la página del paquete)
             type: image
           - name: foto_detalle
-            label: Imagen decorativa encima (opcional)
+            label: Imagen decorativa encima (opcional, PNG o WebP con fondo transparente)
             type: image
+          - name: incluye
+            label: Qué incluye (uno por renglón; aparece en la tarjeta y en la página)
+            type: string
+            list: true
+          - name: resumen
+            label: PÁGINA DEL PAQUETE - Resumen llamativo (1 o 2 líneas bajo el título)
+            type: text
+          - name: duracion
+            label: PÁGINA DEL PAQUETE - Duración (ej. 4 días / 3 noches)
+            type: string
+          - name: descripcion
+            label: PÁGINA DEL PAQUETE - Descripción (separa párrafos con una línea en blanco; **así** pones negritas)
+            type: text
+          - name: fechas
+            label: PÁGINA DEL PAQUETE - Fechas de salida (una por renglón, ej. 15 al 18 de enero)
+            type: string
+            list: true
+          - name: itinerario
+            label: PÁGINA DEL PAQUETE - Itinerario (un renglón por día)
+            type: object
+            list: true
+            fields:
+              - name: dia
+                label: Día (ej. Día 1)
+                type: string
+              - name: titulo
+                label: Título del día
+                type: string
+              - name: descripcion
+                label: Qué se hace ese día
+                type: text
+          - name: no_incluye
+            label: PÁGINA DEL PAQUETE - Qué NO incluye (uno por renglón)
+            type: string
+            list: true
+          - name: galeria
+            label: PÁGINA DEL PAQUETE - Galería de fotos
+            type: image
+            list: true
+          - name: video
+            label: PÁGINA DEL PAQUETE - Video (enlace de YouTube o Vimeo; también sirve un .mp4 ligero)
+            type: string
+          - name: notas
+            label: PÁGINA DEL PAQUETE - Notas y condiciones (si lo dejas vacío se muestra la nota general de precios)
+            type: text
           - name: ocultar
-            label: Ocultar temporalmente este paquete
+            label: Ocultar temporalmente este paquete (también oculta su página)
             type: boolean
 
   - name: destinos
