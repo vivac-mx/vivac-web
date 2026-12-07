@@ -1,0 +1,44 @@
+# Colócalo en el repositorio como  .github/workflows/paquetes-estaticos.yml
+# Cada vez que cambie datos/paquetes.json (por ejemplo, al guardar un paquete en Pages CMS) o la plantilla paquete.html,
+# genera de nuevo la página fija de cada paquete (paquetes/<identificador>.html), el sitemap.xml y el llms.txt,
+# y los guarda en la misma rama. Si un paquete se oculta o se borra, su página fija se elimina.
+name: Generar páginas de paquetes
+
+on:
+  push:
+    branches: [main]            # cambia "main" si tu rama de producción tiene otro nombre
+    paths:
+      - datos/paquetes.json
+      - paquete.html
+      - tools/generar-paquetes.py
+  workflow_dispatch:            # también se puede ejecutar a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generar-paginas-estaticas
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generar páginas de paquetes
+        run: python3 tools/generar-paquetes.py
+      - name: Guardar cambios
+        run: |
+          git add -A paquetes sitemap.xml llms.txt
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+          else
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git commit -m "Actualizar páginas fijas de paquetes"
+            git pull --rebase
+            git push
+          fi
