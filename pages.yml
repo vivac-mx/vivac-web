@@ -1,0 +1,250 @@
+# Configuración del panel de edición (Pages CMS) de vivac.mx
+# En GitHub este archivo debe llamarse ".pages.yml" (con punto) y estar en la raíz del repositorio.
+media:
+  input: img
+  output: /img
+
+content:
+  - name: banners
+    label: Banners del carrusel de inicio
+    type: file
+    path: datos/banners.json
+    format: json
+    fields:
+      - name: segundos
+        label: Segundos que se muestra cada banner (entre 3 y 30; si se deja vacío, 6)
+        type: number
+      - name: banners
+        label: Banners (el orden de esta lista es el orden del carrusel)
+        type: object
+        list: true
+        fields:
+          - name: imagen
+            label: Imagen del banner para computadora (1600 × 600 px, WebP o JPG de menos de 300 KB)
+            type: image
+            required: true
+          - name: imagen_movil
+            label: Imagen para celular (900 × 1125 px, opcional). Si usas una, ponla en TODOS los banners
+            type: image
+          - name: alt
+            label: Texto que describe el banner (accesibilidad y buscadores)
+            type: string
+            required: true
+          - name: enlace
+            label: A dónde lleva al dar clic (opcional; por defecto, el formulario de cotización). Ej. #cotizar, #renta, https://wa.me/529983394281
+            type: string
+          - name: desde
+            label: Mostrar desde (AAAA-MM-DD, opcional)
+            type: string
+          - name: hasta
+            label: Mostrar hasta (AAAA-MM-DD, opcional; después se oculta solo)
+            type: string
+          - name: ocultar
+            label: Ocultar temporalmente este banner
+            type: boolean
+
+  - name: paquetes
+    label: Paquetes en oferta
+    type: file
+    path: datos/paquetes.json
+    format: json
+    fields:
+      - name: paquetes
+        label: Paquetes (el orden de esta lista es el orden en el sitio)
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre del paquete
+            type: string
+            required: true
+          - name: id
+            label: Identificador para la dirección de su página (sin espacios ni acentos, ej. cancun-pareja). Si lo dejas vacío se crea del nombre. No lo cambies después de compartir el enlace
+            type: string
+          - name: precio
+            label: Precio (ej. Desde $18,500 MXN por persona)
+            type: string
+          - name: vigencia
+            label: Vigencia (ej. Vigente hasta el 31 de enero)
+            type: string
+          - name: foto
+            label: Foto principal (tarjeta y portada de la página del paquete)
+            type: image
+          - name: foto_detalle
+            label: Imagen decorativa encima (opcional, PNG o WebP con fondo transparente)
+            type: image
+          - name: incluye
+            label: Qué incluye (uno por renglón; aparece en la tarjeta y en la página)
+            type: string
+            list: true
+          - name: resumen
+            label: PÁGINA DEL PAQUETE - Resumen llamativo (1 o 2 líneas bajo el título)
+            type: text
+          - name: duracion
+            label: PÁGINA DEL PAQUETE - Duración (ej. 4 días / 3 noches)
+            type: string
+          - name: descripcion
+            label: PÁGINA DEL PAQUETE - Descripción (separa párrafos con una línea en blanco; **así** pones negritas)
+            type: text
+          - name: fechas
+            label: PÁGINA DEL PAQUETE - Fechas de salida (una por renglón, ej. 15 al 18 de enero)
+            type: string
+            list: true
+          - name: itinerario
+            label: PÁGINA DEL PAQUETE - Itinerario (un renglón por día)
+            type: object
+            list: true
+            fields:
+              - name: dia
+                label: Día (ej. Día 1)
+                type: string
+              - name: titulo
+                label: Título del día
+                type: string
+              - name: descripcion
+                label: Qué se hace ese día
+                type: text
+          - name: no_incluye
+            label: PÁGINA DEL PAQUETE - Qué NO incluye (uno por renglón)
+            type: string
+            list: true
+          - name: galeria
+            label: PÁGINA DEL PAQUETE - Galería de fotos
+            type: image
+            list: true
+          - name: video
+            label: PÁGINA DEL PAQUETE - Video (enlace de YouTube o Vimeo; también sirve un .mp4 ligero)
+            type: string
+          - name: notas
+            label: PÁGINA DEL PAQUETE - Notas y condiciones (si lo dejas vacío se muestra la nota general de precios)
+            type: text
+          - name: ocultar
+            label: Ocultar temporalmente este paquete (también oculta su página)
+            type: boolean
+
+  - name: destinos
+    label: Más destinos de México
+    type: file
+    path: datos/destinos.json
+    format: json
+    fields:
+      - name: destinos
+        label: Destinos
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre del destino
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción corta
+            type: string
+          - name: imagen
+            label: Imagen (de preferencia PNG o WebP con fondo transparente)
+            type: image
+          - name: ocultar
+            label: Ocultar temporalmente este destino
+            type: boolean
+
+  - name: textos
+    label: Textos del sitio
+    type: file
+    path: datos/textos.json
+    format: json
+    fields:
+      - name: inicio
+        label: Sección de inicio
+        type: object
+        fields:
+          - name: titulo
+            label: Título principal
+            type: string
+          - name: texto
+            label: Texto de apoyo
+            type: text
+          - name: nota
+            label: Nota debajo de los botones
+            type: text
+      - name: paquetes
+        label: Encabezado de paquetes
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: subtitulo
+            label: Subtítulo
+            type: text
+      - name: destinos
+        label: Encabezado de destinos
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: subtitulo
+            label: Subtítulo
+            type: text
+
+  - name: renta
+    label: Renta de auto
+    type: file
+    path: datos/renta.json
+    format: json
+    fields:
+      - name: vehiculo
+        label: Vehículo
+        type: object
+        fields:
+          - name: nombre
+            label: Nombre del vehículo
+            type: string
+          - name: descripcion
+            label: Descripción corta
+            type: text
+          - name: precio_dia
+            label: Precio por día (MXN)
+            type: number
+          - name: deposito_garantia
+            label: Depósito en garantía que se entrega al recoger el auto (MXN)
+            type: number
+          - name: imagen
+            label: Foto del vehículo
+            type: image
+          - name: condiciones
+            label: Condiciones de la renta (aparecen en el PDF de la reserva)
+            type: text
+
+  - name: terminos_renta
+    label: Términos y condiciones de renta de auto
+    type: file
+    path: datos/terminos-renta.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título de la página
+        type: string
+        required: true
+      - name: introduccion
+        label: Introducción
+        type: text
+      - name: actualizado
+        label: Fecha de actualización
+        type: string
+      - name: secciones
+        label: Secciones
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título de la sección
+            type: string
+            required: true
+          - name: texto
+            label: Texto de la sección (Markdown)
+            type: text
+            required: true
+      - name: nota_legal
+        label: Nota legal
+        type: text
