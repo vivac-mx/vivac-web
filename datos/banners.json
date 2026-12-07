@@ -1,3 +1,13 @@
 {
-  "segundos": 6
+  "segundos": 6,
+  "banners": [
+    {
+      "imagen": "/img/Navidad en Cancún.png",
+      "imagen_movil": "/img/Navidad en Cancún - celular.png",
+      "alt": "Navidad en Cancún",
+      "desde": "2026-12-07",
+      "hasta": "2026-12-15",
+      "ocultar": false
+    }
+  ]
 }
