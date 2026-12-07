@@ -170,9 +170,9 @@ h3{font-size:22px;font-weight:600;margin-bottom:6px}
 .hero-promos::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(4,38,20,.86) 0%,rgba(4,38,20,.55) 42%,rgba(4,38,20,.05) 100%)}
 .hero-promos .wrap{position:relative;z-index:3;min-height:clamp(440px,37.5vw,620px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:44px;padding-bottom:70px;pointer-events:none}
 .hero-promos .wrap a{pointer-events:auto}
-.hero-promos h1{color:var(--blanco);text-shadow:0 2px 20px rgba(0,0,0,.35);font-size:clamp(34px,4.4vw,58px);max-width:20ch}
-.hero-promos .lead{color:#f1f5ef;margin:16px 0 22px;max-width:48ch;font-size:19px}
-.hero-promos .nota{margin-top:18px;font-size:16px;font-weight:600;max-width:42ch}
+.hero-promos h1{color:var(--blanco);text-shadow:0 2px 20px rgba(0,0,0,.35);font-size:clamp(38px,5vw,68px);max-width:22ch}
+.hero-promos .lead{color:#f1f5ef;margin:16px 0 22px;max-width:52ch;font-size:clamp(19px,1.75vw,23px)}
+.hero-promos .nota{margin-top:18px;font-size:clamp(16px,1.45vw,19px);font-weight:600;max-width:46ch}
 .btn.claro{background:var(--blanco);color:var(--granate)}
 .btn.claro:hover{background:#f1f1f1}
 .promos{position:absolute;inset:0}
@@ -230,6 +230,9 @@ h3{font-size:22px;font-weight:600;margin-bottom:6px}
 .paq ul{margin:14px 0 22px 18px;color:var(--gris);font-size:16px}
 .paq .precio{font-weight:600;font-size:15px;margin-bottom:14px}
 .paq a.link{font-weight:600;text-decoration:none;color:var(--granate)}
+.paq .acciones-paq{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.paq .acciones-paq .btn{padding:12px 24px;font-size:16px}
+.paq h3 a{text-decoration:none}
 .cotiza .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
 .cotiza .wrap>*{min-width:0}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -313,8 +316,9 @@ footer nav.agent-links a:hover{color:var(--granate)}
 .hero-promos .wrap{min-height:0;padding-top:40px;padding-bottom:68px}
 .hero-promos.movil .wrap{min-height:125vw;padding-top:64vw;justify-content:flex-end}
 .hero-promos.movil .nota{display:none}
-.hero-promos h1{font-size:32px}
-.hero-promos .lead{font-size:17px;margin:12px 0 18px}
+.hero-promos h1{font-size:36px}
+.hero-promos .lead{font-size:18px;margin:12px 0 18px}
+.hero-promos .nota{font-size:16px}
 .hero-promos.movil::before{background:linear-gradient(180deg,rgba(4,38,20,.05) 0%,rgba(4,38,20,.2) 30%,rgba(4,38,20,.9) 100%)}
 .hero-promos.tiene-promos:not(.movil){background:#0b3d22}
 .hero-promos.tiene-promos:not(.movil)::before{display:none}
@@ -369,7 +373,6 @@ footer nav.agent-links a:hover{color:var(--granate)}
     <div class="acciones">
       <a class="btn" href="#cotizar">Cotiza tu viaje</a>
       <a class="btn claro" href="#paquetes">Ver paquetes</a>
-      <a class="btn verde" href="#renta">Renta un auto</a>
     </div>
     <p class="nota" id="hero-nota">Vuelo + hotel con la mejor relación precio-calidad. Comparamos aerolíneas y hoteles por ti.</p>
   </div>
@@ -377,7 +380,7 @@ footer nav.agent-links a:hover{color:var(--granate)}
 
 <section class="paquetes" id="paquetes">
   <div class="wrap">
-    <h2 id="paquetes-titulo">Paquetes a Cancún</h2>
+    <h2 id="paquetes-titulo">Paquetes en Oferta</h2>
     <p class="sub" id="paquetes-sub">Tres formas de empezar. Todos se ajustan a tus fechas, tu ciudad de salida y tu presupuesto.</p>
     <div class="grid3" id="lista-paquetes"><p class="cargando">Cargando paquetes…</p></div>
   </div>
@@ -738,6 +741,22 @@ cargar("datos/textos.json").then(function (d) {
   poner("destinos-titulo", x.titulo); poner("destinos-sub", x.subtitulo);
 }).catch(function () {});
 
+/* ---- Paquetes: identificador de la página de cada paquete y pre-llenado del formulario ---- */
+function slugificar(t) {
+  return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function idPaquete(p) { return slugificar(p.id) || slugificar(p.nombre); }
+function prellenarPaquete(nombre) {
+  var notas = form.elements["notas"];
+  if (!notas || !nombre) { return; }
+  var linea = "Me interesa el paquete: " + String(nombre).slice(0, 120) + ".";
+  if (notas.value.indexOf(linea) === -1) { notas.value = notas.value ? linea + "\n" + notas.value : linea; }
+}
+(function () {
+  var q = new URLSearchParams(window.location.search).get("paquete");
+  if (q) { prellenarPaquete(q); }
+})();
+
 cargar("datos/paquetes.json").then(function (d) {
   var cont = document.getElementById("lista-paquetes");
   var lista = (d.paquetes || []).filter(function (p) { return p.nombre && p.ocultar !== true; });
@@ -762,7 +781,14 @@ cargar("datos/paquetes.json").then(function (d) {
     var ul = el("ul");
     (p.incluye || []).forEach(function (t) { if (t) { ul.appendChild(el("li", null, t)); } });
     c.appendChild(ul);
-    var a = el("a", "link", "Cotizar este paquete"); a.href = "#cotizar"; c.appendChild(a);
+    var acc = el("div", "acciones-paq");
+    var mas = el("a", "btn", "Saber más"); mas.href = "paquetes/" + encodeURIComponent(idPaquete(p)) + ".html";
+    mas.setAttribute("aria-label", "Saber más del paquete " + p.nombre);
+    acc.appendChild(mas);
+    var a = el("a", "link", "Cotizar este paquete"); a.href = "#cotizar";
+    a.addEventListener("click", function () { prellenarPaquete(p.nombre); });
+    acc.appendChild(a);
+    c.appendChild(acc);
     art.appendChild(c);
     cont.appendChild(art);
   });

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paquete en oferta | vivac.mx</title>
+<meta name="description" content="Paquetes de viaje en oferta de vivac.mx: itinerario, fechas, qué incluye y qué no incluye.">
+<link rel="canonical" href="https://www.vivac.mx/paquetes.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+
+:root{--granate:#880808;--verde:#1E7A02;--verde-claro:#EAF3E6;--negro:#000;--gris:#4a4a4a;--linea:#d9d9d9;--blanco:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Outfit",system-ui,sans-serif;color:var(--negro);background:var(--blanco);line-height:1.55;font-size:18px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.bandera{height:8px;background:linear-gradient(90deg,var(--verde) 0 33.3%,var(--blanco) 33.3% 66.6%,var(--granate) 66.6%);border-bottom:1px solid var(--linea)}
+header{position:sticky;top:0;background:var(--blanco);z-index:5;border-bottom:1px solid var(--linea)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+header img{height:48px;width:auto}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:16px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--granate)}
+.btn{display:inline-block;background:var(--granate);color:var(--blanco);font:600 17px "Outfit",sans-serif;padding:14px 26px;border:0;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#6c0606}
+.btn.verde{background:var(--verde)}
+.btn.verde:hover{background:#176002}
+section{padding:80px 0}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.02em;max-width:18ch}
+h2{font-size:clamp(30px,4.5vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{font-size:20px;color:var(--gris);max-width:52ch;margin:22px 0 0}
+
+/* Encabezado de la página (mismo recurso de banda verde claro que "Paquetes") */
+.cab{background:var(--verde-claro);padding:64px 0 56px}
+.eyebrow{color:var(--verde);font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.fecha{color:var(--gris);font-size:16px;margin-top:18px;font-weight:500}
+.cab .acciones{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+
+footer{padding:30px 0;font-size:14px;color:var(--gris);border-top:1px solid var(--linea)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--granate)}
+.wa{position:fixed;right:20px;bottom:20px;background:var(--verde);color:var(--blanco);font-weight:600;padding:14px 22px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:6}
+
+@media(max-width:860px){
+nav{display:none}
+section{padding:56px 0}
+.cab{padding:44px 0 40px}
+.doc{padding:40px 0 64px}
+.doc .wrap{grid-template-columns:1fr;gap:28px}
+.indice{position:static;max-height:none;border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
+.indice summary{margin-bottom:0}
+.indice[open] summary{margin-bottom:10px}
+.btn{padding:12px 20px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+.bandera,header,.wa,.indice,.cab .acciones,.volver,footer{display:none!important}
+.doc .wrap{display:block}
+.cab{background:none;padding:0 0 12px}
+.clausula{break-inside:avoid-page}
+body{font-size:12pt}
+}
+
+/* Tarjetas y bloques (mismos recursos del index) */
+.sub{color:var(--gris);max-width:55ch;margin-bottom:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.paq{background:var(--blanco);padding:26px 30px 30px;border-top:6px solid var(--granate)}
+.paq:nth-child(3n+2){border-top-color:var(--verde)}
+.paq:nth-child(3n){border-top-color:var(--negro)}
+.paq p{color:var(--gris);font-size:16px;margin-bottom:14px}
+.paq a.link,.dato a{font-weight:600;color:var(--granate);text-decoration:none}
+.paq a.link:hover,.dato a:hover{text-decoration:underline}
+.verde-claro{background:var(--verde-claro)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.dos p{margin-bottom:14px;color:var(--gris)}
+.cita{border-left:6px solid var(--verde);padding-left:20px;font-size:22px;font-weight:500;line-height:1.35}
+.cita cite{display:block;margin-top:10px;font-size:15px;font-style:normal;color:var(--gris)}
+.valores{background:var(--negro);color:var(--blanco)}
+.valores .sub{color:#cfcfcf}
+.valores h3{border-top:4px solid var(--verde);padding-top:14px}
+.valores .grid4>div:nth-child(odd) h3{border-top-color:var(--granate)}
+.valores p{font-size:16px;color:#d6d6d6}
+.dato{background:var(--blanco);padding:26px 30px 30px;border:1px solid var(--linea);border-top:6px solid var(--granate)}
+.dato:nth-child(3n+2){border-top-color:var(--verde)}
+.dato:nth-child(3n){border-top-color:var(--negro)}
+.dato p{color:var(--gris);font-size:17px;margin-bottom:6px}
+.dato .grande{font-size:22px;font-weight:600;color:var(--negro)}
+.acciones{display:flex;gap:14px;flex-wrap:wrap}
+footer nav.agent-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:400}
+footer nav.agent-links a:hover{color:var(--granate)}
+@media(max-width:860px){.grid3,.grid4,.dos{grid-template-columns:1fr}}
+/* Redes sociales en el encabezado */
+.header-acciones{display:flex;align-items:center;gap:10px}
+.social{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--linea);color:var(--granate);background:var(--blanco);transition:background .15s,color .15s,border-color .15s}
+.social svg{width:21px;height:21px;display:block}
+.social:hover{background:var(--granate);border-color:var(--granate);color:var(--blanco)}
+@media(max-width:600px){.header-acciones{gap:6px}.social{width:36px;height:36px}.social svg{width:18px;height:18px}header .btn{padding:10px 14px;font-size:14px}header img{height:40px}}
+
+/* ---------- Página de paquete ---------- */
+.p-hero{position:relative;isolation:isolate;overflow:hidden;padding:0;color:var(--blanco);background:#0b3d22 center/cover no-repeat}
+.p-hero::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(4,38,20,.9) 0%,rgba(4,38,20,.62) 52%,rgba(4,38,20,.12) 100%)}
+.p-hero .wrap{position:relative;z-index:2;min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:56px;padding-bottom:56px}
+.p-hero .detalle{position:absolute;right:3%;bottom:0;width:min(30%,380px);height:auto;z-index:1;pointer-events:none}
+.etiqueta{display:inline-block;background:var(--granate);color:var(--blanco);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:999px;margin-bottom:18px}
+.p-hero h1{color:var(--blanco);font-size:clamp(38px,6vw,72px);max-width:16ch;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.p-hero .lead{color:#f1f5ef;font-size:clamp(19px,1.9vw,24px);max-width:50ch;margin:18px 0 22px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:8px 16px;border-radius:999px;font-weight:600;font-size:16px}
+.p-precio{font-size:clamp(28px,3.6vw,46px);font-weight:800;line-height:1.1;margin-bottom:22px;max-width:26ch}
+.p-precio small{display:block;font-size:15px;font-weight:500;opacity:.92;margin-top:4px}
+.sec-eyebrow{color:var(--verde);font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.p-sec{padding:72px 0}
+.p-sec.alt{background:var(--verde-claro)}
+.descr{max-width:70ch}
+.descr p{color:var(--gris);margin-bottom:16px;font-size:19px}
+.descr strong{color:var(--negro)}
+.video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.video img,.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.video button,.video .video-enlace{text-decoration:none;position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(0,0,0,.28);cursor:pointer;display:grid;place-items:center;color:var(--blanco);font:600 18px "Outfit",sans-serif}
+.video button:hover,.video .video-enlace:hover{background:rgba(0,0,0,.16)}
+.video .play{width:88px;height:88px;border-radius:50%;background:var(--granate);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.video .play svg{width:34px;height:34px;margin-left:5px}
+.video .rotulo{position:absolute;left:0;right:0;bottom:16px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.galeria button,.galeria a{display:block;padding:0;border:0;background:#ddd;border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.galeria button:hover img,.galeria a:hover img{transform:scale(1.05)}
+.dia{border:1.5px solid var(--linea);border-radius:16px;background:var(--blanco);margin-bottom:14px;overflow:hidden}
+.dia summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 22px}
+.dia summary::-webkit-details-marker{display:none}
+.dia .num{min-width:72px;height:44px;border-radius:999px;display:grid;place-items:center;background:var(--granate);color:var(--blanco);font-weight:700;font-size:15px;padding:0 14px;white-space:nowrap}
+.dia:nth-of-type(3n+2) .num{background:var(--verde)}
+.dia:nth-of-type(3n) .num{background:var(--negro)}
+.dia .t{font-size:clamp(18px,2vw,21px);font-weight:600}
+.dia summary::after{content:"+";font-size:30px;font-weight:500;color:var(--granate);line-height:1}
+.dia[open] summary::after{content:"–"}
+.dia[open]{border-color:var(--granate)}
+.dia .cont{padding:0 22px 22px 22px;color:var(--gris);font-size:17px}
+.dia .cont p{margin-bottom:10px}
+.barra-dias{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.enlace{background:none;border:0;color:var(--granate);font:600 16px "Outfit",sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
+.fechas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.fecha-card{background:var(--blanco);border-top:6px solid var(--granate);padding:22px 24px;font-weight:600;font-size:20px;display:flex;gap:14px;align-items:center}
+.fecha-card:nth-child(3n+2){border-top-color:var(--verde)}
+.fecha-card:nth-child(3n){border-top-color:var(--negro)}
+.fecha-card svg{flex:none;width:30px;height:30px;color:var(--granate)}
+.ie{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ie .col{background:var(--blanco);border:1px solid var(--linea);border-top:6px solid var(--verde);padding:28px 30px 30px}
+.ie .col.no{border-top-color:var(--granate)}
+.ie h3{font-size:24px;margin-bottom:12px}
+.ie ul{list-style:none;padding:0;margin:0}
+.ie li{display:grid;grid-template-columns:30px 1fr;gap:8px;margin:12px 0;font-size:17px;color:var(--gris)}
+.ie li::before{content:"✓";color:var(--verde);font-weight:800;font-size:20px;line-height:1.3}
+.ie .no li::before{content:"✕";color:var(--granate)}
+.notas{margin-top:24px;color:var(--gris);font-size:15px;max-width:80ch}
+.cta-final{background:var(--negro);color:var(--blanco);padding:72px 0;text-align:left}
+.cta-final h2{color:var(--blanco)}
+.cta-final p{color:#d6d6d6;max-width:56ch;margin-bottom:26px}
+.paq{background:var(--blanco);padding:0;border-top:6px solid var(--granate);overflow:hidden}
+.paq:nth-child(3n+2){border-top-color:var(--verde)}
+.paq:nth-child(3n){border-top-color:var(--negro)}
+.paq .foto{height:170px;background-size:cover;background-position:center;background-color:#cfd8cc}
+.paq .cuerpo{padding:22px 26px 26px}
+.paq .cuerpo .precio{font-weight:600;font-size:15px;margin:6px 0 14px;color:var(--gris)}
+.estado{padding:120px 0;text-align:left}
+.estado p{color:var(--gris);margin:14px 0 26px;max-width:52ch}
+dialog.visor{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh;overflow:visible}
+dialog.visor::backdrop{background:rgba(0,0,0,.88)}
+.visor img{display:block;max-width:100%;max-height:82vh;margin:0 auto;border-radius:12px}
+.visor .v-cerrar,.visor .v-nav{position:absolute;border:0;border-radius:50%;width:46px;height:46px;background:rgba(255,255,255,.94);color:var(--negro);font:600 26px/1 "Outfit",sans-serif;cursor:pointer}
+.visor .v-cerrar{top:-56px;right:0}
+.visor .v-nav{top:50%;transform:translateY(-50%)}
+.visor .v-prev{left:-10px}
+.visor .v-next{right:-10px}
+.visor .v-pie{color:#fff;text-align:center;margin-top:12px;font-size:15px}
+@media(max-width:860px){
+.p-hero .wrap{min-height:0;padding-top:44px;padding-bottom:44px}
+.p-hero .detalle{display:none}
+.p-sec{padding:52px 0}
+.ie{grid-template-columns:1fr}
+.galeria{grid-template-columns:repeat(2,1fr)}
+.dia summary{grid-template-columns:auto 1fr auto;gap:12px;padding:16px}
+.visor .v-prev{left:6px}.visor .v-next{right:6px}
+}
+@media print{.p-hero::before{display:none}.p-hero{background:none!important;color:#000}.p-hero h1,.p-hero .lead{color:#000;text-shadow:none}.cta-final,.wa,.galeria,.video{display:none!important}}
+.btn.claro{background:var(--blanco);color:var(--granate)}
+.btn.claro:hover{background:#f1f1f1}
+</style>
+</head>
+<body>
+<div class="bandera" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a href="index.html#inicio" aria-label="vivac.mx, inicio"><img src="logo-vivac.png" alt="vivac.mx"></a>
+    <nav aria-label="Principal">
+      <a href="index.html#paquetes">Paquetes</a>
+      <a href="index.html#cotizar">Cotizar</a>
+      <a href="index.html#destinos">Más destinos</a>
+      <a href="about.html">Quiénes somos</a>
+      <a href="contact.html">Contacto</a>
+    </nav>
+    <div class="header-acciones">
+      <a class="social" href="https://www.facebook.com/vivacmx/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de vivac.mx (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.6V3.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.5H7.8V13h2.7v8h3z"/></svg></a>
+      <a class="social" href="https://www.instagram.com/viajes.vivac/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de vivac.mx (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
+      <a class="btn" href="index.html#renta">Renta un auto</a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="p-hero" id="p-hero" hidden>
+  <div class="wrap">
+    <span class="etiqueta">Paquete en oferta</span>
+    <h1 id="p-nombre"></h1>
+    <p class="lead" id="p-resumen"></p>
+    <div class="chips" id="p-chips"></div>
+    <div class="p-precio" id="p-precio"></div>
+    <div class="acciones">
+      <a class="btn" id="p-cotizar" href="index.html#cotizar">Cotizar este paquete</a>
+      <a class="btn claro" id="p-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+<div id="p-contenido"></div>
+<section class="estado" id="p-estado"><div class="wrap"><p class="cargando">Cargando paquete…</p>
+<noscript><h2>Necesitas activar JavaScript para ver el detalle del paquete</h2><p>Escríbenos por WhatsApp o revisa los <a href="index.html#paquetes">paquetes en oferta</a>.</p></noscript></div></section>
+</main>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Viajes Vivac S.A.S de C.V. Todos los derechos reservados.</span>
+    <nav class="agent-links" aria-label="Información de confianza">
+      <a href="about.html">Quiénes somos</a>
+      <a href="contact.html">Contacto</a>
+      <a href="terminos-renta.html">Términos de renta de auto</a>
+      <a href="aviso-privacidad.html">Aviso de privacidad</a>
+      <span>www.vivac.mx</span>
+    </nav>
+  </div>
+</footer>
+<a class="wa" id="wa-flotante" href="index.html#cotizar">Cotizar por WhatsApp</a>
+<script>
+// WhatsApp de vivac.mx en formato internacional, sin + ni espacios.
+var WHATSAPP = "529983394281";
+document.getElementById("wa-flotante").href = "https://wa.me/" + WHATSAPP;
+var SITIO = "https://www.vivac.mx";
+
+function el(tag, cls, texto) {
+  var e = document.createElement(tag);
+  if (cls) { e.className = cls; }
+  if (texto !== undefined && texto !== null) { e.textContent = texto; }
+  return e;
+}
+function slugificar(t) {
+  return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function idPaquete(p) { return slugificar(p.id) || slugificar(p.nombre); }
+// Texto con **negritas** y párrafos separados por línea en blanco, siempre como texto (sin HTML).
+function parrafos(contenedor, texto, clase) {
+  String(texto || "").replace(/\r/g, "").trim().split(/\n\s*\n/).filter(Boolean).forEach(function (bloque) {
+    var p = el("p", clase || null);
+    bloque.split("\n").forEach(function (linea, i) {
+      if (i) { p.appendChild(document.createElement("br")); }
+      linea.split(/\*\*(.+?)\*\*/).forEach(function (trozo, k) {
+        if (!trozo) { return; }
+        if (k % 2) { p.appendChild(el("strong", null, trozo)); } else { p.appendChild(document.createTextNode(trozo)); }
+      });
+    });
+    contenedor.appendChild(p);
+  });
+}
+function lista(v) { return (Array.isArray(v) ? v : []).map(function (t) { return typeof t === "string" ? t.trim() : ""; }).filter(Boolean); }
+function absoluta(u) { try { return new URL(u, SITIO + "/").href; } catch (e) { return ""; } }
+function meta(sel, attr, valor) {
+  var m = document.head.querySelector(sel);
+  if (!m) { return; }
+  m.setAttribute(attr, valor);
+}
+function svgCalendario() {
+  var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
+  s.innerHTML = '<rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+  return s;
+}
+
+/* ---- Video: se carga solo al dar clic (evita contactar a YouTube/Vimeo sin que la persona lo pida) ---- */
+function infoVideo(url) {
+  url = String(url || "").trim();
+  var m;
+  if ((m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,20})/i.exec(url))) { return { tipo: "iframe", src: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0" }; }
+  if ((m = /vimeo\.com\/(?:video\/)?(\d{5,12})/i.exec(url))) { return { tipo: "iframe", src: "https://player.vimeo.com/video/" + m[1] + "?autoplay=1" }; }
+  if (/\.(mp4|webm)(\?.*)?$/i.test(url) && /^(https?:\/\/|\/|[\w.\-\/]+)/i.test(url) && !/^javascript:/i.test(url)) { return { tipo: "archivo", src: url }; }
+  return null;
+}
+function crearVideo(url, poster, nombre) {
+  var v = infoVideo(url);
+  if (!v) { return null; }
+  var caja = el("div", "video");
+  var btn = el("button");
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Reproducir video de " + nombre);
+  if (poster) { var im = el("img"); im.src = poster; im.alt = ""; im.loading = "lazy"; caja.appendChild(im); }
+  var play = el("span", "play");
+  play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M7 4.5v15l13-7.5z"/></svg>';
+  btn.appendChild(play);
+  btn.appendChild(el("span", "rotulo", "Ver video"));
+  btn.addEventListener("click", function () {
+    var nodo;
+    if (v.tipo === "iframe") {
+      nodo = el("iframe"); nodo.src = v.src; nodo.title = "Video de " + nombre;
+      nodo.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; nodo.setAttribute("allowfullscreen", "");
+    } else {
+      nodo = el("video"); nodo.src = v.src; nodo.controls = true; nodo.autoplay = true; nodo.playsInline = true;
+      if (poster) { nodo.poster = poster; }
+    }
+    caja.textContent = ""; caja.appendChild(nodo);
+  });
+  caja.appendChild(btn);
+  return caja;
+}
+
+/* ---- Visor de fotos ---- */
+function crearVisor(fotos, nombre) {
+  var dlg = el("dialog", "visor");
+  dlg.setAttribute("aria-label", "Galería de fotos de " + nombre);
+  var img = el("img"), pie = el("p", "v-pie");
+  var cer = el("button", "v-cerrar", "×"), ant = el("button", "v-nav v-prev", "‹"), sig = el("button", "v-nav v-next", "›");
+  [cer, ant, sig].forEach(function (b) { b.type = "button"; });
+  cer.setAttribute("aria-label", "Cerrar"); ant.setAttribute("aria-label", "Foto anterior"); sig.setAttribute("aria-label", "Foto siguiente");
+  var i = 0;
+  function mostrar(k) { i = (k + fotos.length) % fotos.length; img.src = fotos[i]; img.alt = nombre + ", foto " + (i + 1); pie.textContent = (i + 1) + " de " + fotos.length; }
+  cer.onclick = function () { dlg.close(); };
+  ant.onclick = function () { mostrar(i - 1); };
+  sig.onclick = function () { mostrar(i + 1); };
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) { dlg.close(); } });
+  dlg.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { mostrar(i - 1); } else if (e.key === "ArrowRight") { mostrar(i + 1); } });
+  [cer, img, pie].forEach(function (n) { dlg.appendChild(n); });
+  if (fotos.length > 1) { dlg.appendChild(ant); dlg.appendChild(sig); }
+  document.body.appendChild(dlg);
+  return { abrir: function (k) { mostrar(k); if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute("open", ""); } } };
+}
+
+function seccion(clase, eyebrow, titulo) {
+  var s = el("section", "p-sec " + (clase || ""));
+  var w = el("div", "wrap");
+  if (eyebrow) { w.appendChild(el("p", "sec-eyebrow", eyebrow)); }
+  w.appendChild(el("h2", null, titulo));
+  s.appendChild(w);
+  return { sec: s, wrap: w };
+}
+
+function mostrarNoDisponible() {
+  document.title = "Paquete no disponible | vivac.mx";
+  var r = document.head.querySelector('meta[name="robots"]') || document.head.appendChild(el("meta"));
+  r.setAttribute("name", "robots"); r.setAttribute("content", "noindex");
+  var est = document.getElementById("p-estado");
+  est.textContent = "";
+  var w = el("div", "wrap");
+  w.appendChild(el("h1", null, "Este paquete ya no está disponible"));
+  w.appendChild(el("p", null, "Puede que la oferta haya terminado o que el enlace esté incompleto. Mira los paquetes en oferta o cuéntanos qué viaje buscas y te cotizamos."));
+  var ac = el("div", "acciones");
+  var a1 = el("a", "btn", "Ver paquetes en oferta"); a1.href = "index.html#paquetes";
+  var a2 = el("a", "btn verde", "Pedir una cotización"); a2.href = "index.html#cotizar";
+  ac.appendChild(a1); ac.appendChild(a2); w.appendChild(ac); est.appendChild(w);
+}
+
+function pintar(p, todos) {
+  var id = idPaquete(p), nombre = p.nombre;
+  var url = SITIO + "/paquetes/" + encodeURIComponent(id) + ".html";
+  var resumen = (p.resumen || "").trim(), descr = (p.descripcion || "").trim();
+  var desc = (resumen || descr.replace(/\*\*/g, "").split(/\n/)[0] || "Paquete en oferta de vivac.mx").slice(0, 300);
+
+  // título, descripción y datos estructurados
+  document.title = nombre + " | Paquete en oferta | vivac.mx";
+  meta('meta[name="description"]', "content", desc);
+  meta('link[rel="canonical"]', "href", url);
+  var fotos = lista(p.galeria);
+  var imgs = [p.foto].concat(fotos).filter(Boolean).map(absoluta).filter(Boolean);
+  var it = (Array.isArray(p.itinerario) ? p.itinerario : []).filter(function (d) { return d && (d.titulo || d.descripcion); });
+  var ld = { "@context": "https://schema.org", "@type": "TouristTrip", "name": nombre, "description": desc, "url": url, "provider": { "@id": SITIO + "/#organization" } };
+  if (imgs.length) { ld.image = imgs; }
+  if (it.length) { ld.itinerary = { "@type": "ItemList", "itemListElement": it.map(function (d, i) { return { "@type": "ListItem", "position": i + 1, "name": d.titulo || d.dia || ("Día " + (i + 1)), "description": d.descripcion || "" }; }) }; }
+  var sc = el("script"); sc.type = "application/ld+json"; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
+
+  // encabezado del paquete
+  var hero = document.getElementById("p-hero");
+  if (p.foto) { hero.style.backgroundImage = "url('" + String(p.foto).replace(/['"\\()]/g, encodeURIComponent) + "')"; }
+  document.getElementById("p-nombre").textContent = nombre;
+  var r = document.getElementById("p-resumen"); if (resumen) { r.textContent = resumen; } else { r.hidden = true; }
+  var chips = document.getElementById("p-chips");
+  [p.duracion, p.vigencia].forEach(function (t) { if (t && String(t).trim()) { chips.appendChild(el("span", "chip", String(t).trim())); } });
+  if (!chips.children.length) { chips.hidden = true; }
+  var pr = document.getElementById("p-precio");
+  if (p.precio && String(p.precio).trim()) { pr.textContent = String(p.precio).trim(); } else { pr.hidden = true; }
+  document.getElementById("p-cotizar").href = "index.html?paquete=" + encodeURIComponent(nombre) + "#cotizar";
+  document.getElementById("p-wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola, me interesa el paquete \"" + nombre + "\" que vi en vivac.mx. " + url);
+  if (p.foto_detalle) { var de = el("img", "detalle"); de.src = p.foto_detalle; de.alt = ""; hero.appendChild(de); }
+  hero.hidden = false;
+
+  var cont = document.getElementById("p-contenido");
+
+  // sobre el paquete
+  if (descr) {
+    var s0 = seccion("", "Sobre este paquete", "Lo que vas a vivir");
+    var d0 = el("div", "descr"); parrafos(d0, descr); s0.wrap.appendChild(d0); cont.appendChild(s0.sec);
+  }
+
+  // video y fotos
+  var video = crearVideo(p.video, p.foto || fotos[0], nombre);
+  if (video || fotos.length) {
+    var s1 = seccion("alt", "Conoce el viaje", "Mira y conoce");
+    if (video) { s1.wrap.appendChild(video); }
+    if (fotos.length) {
+      var visor = crearVisor(fotos, nombre), g = el("div", "galeria");
+      fotos.forEach(function (f, i) {
+        var b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Ampliar foto " + (i + 1) + " de " + fotos.length);
+        var im = el("img"); im.src = f; im.alt = nombre + ", foto " + (i + 1); im.loading = i > 2 ? "lazy" : "eager";
+        b.appendChild(im); b.addEventListener("click", function () { visor.abrir(i); }); g.appendChild(b);
+      });
+      s1.wrap.appendChild(g);
+    }
+    cont.appendChild(s1.sec);
+  }
+
+  // itinerario
+  if (it.length) {
+    var s2 = seccion("", "Día por día", "Itinerario");
+    var barra = el("div", "barra-dias");
+    barra.appendChild(el("p", null, it.length + (it.length === 1 ? " día de viaje" : " días de viaje")));
+    var tog = el("button", "enlace", "Abrir todos los días"); tog.type = "button";
+    barra.appendChild(tog); s2.wrap.appendChild(barra);
+    var dets = [];
+    it.forEach(function (d, i) {
+      var det = el("details", "dia"); if (i === 0) { det.open = true; }
+      var sum = el("summary");
+      sum.appendChild(el("span", "num", d.dia || ("Día " + (i + 1))));
+      sum.appendChild(el("span", "t", d.titulo || ""));
+      det.appendChild(sum);
+      var c = el("div", "cont"); parrafos(c, d.descripcion); det.appendChild(c);
+      dets.push(det); s2.wrap.appendChild(det);
+    });
+    tog.addEventListener("click", function () {
+      var abrir = dets.some(function (x) { return !x.open; });
+      dets.forEach(function (x) { x.open = abrir; });
+      tog.textContent = abrir ? "Cerrar todos los días" : "Abrir todos los días";
+    });
+    cont.appendChild(s2.sec);
+  }
+
+  // fechas
+  var fechas = lista(p.fechas);
+  if (fechas.length) {
+    var s3 = seccion("alt", "Cuándo viajar", "Fechas de salida");
+    var fg = el("div", "fechas");
+    fechas.forEach(function (f) { var c = el("div", "fecha-card"); c.appendChild(svgCalendario()); c.appendChild(el("span", null, f)); fg.appendChild(c); });
+    s3.wrap.appendChild(fg); cont.appendChild(s3.sec);
+  }
+
+  // incluye / no incluye
+  var inc = lista(p.incluye), noi = lista(p.no_incluye), notas = (p.notas || "").trim();
+  var s4 = seccion("", "Antes de reservar", "Qué incluye y qué no");
+  if (inc.length || noi.length) {
+    var ie = el("div", "ie");
+    [[inc, "Incluye", ""], [noi, "No incluye", "no"]].forEach(function (par) {
+      if (!par[0].length) { return; }
+      var col = el("div", "col " + par[2]); col.appendChild(el("h3", null, par[1]));
+      var ul = el("ul"); par[0].forEach(function (t) { ul.appendChild(el("li", null, t)); }); col.appendChild(ul); ie.appendChild(col);
+    });
+    if (ie.children.length === 1) { ie.style.gridTemplateColumns = "minmax(0,1fr)"; }
+    s4.wrap.appendChild(ie);
+  }
+  var pie = el("div", "notas");
+  parrafos(pie, notas || "Precios en pesos mexicanos (MXN), sujetos a disponibilidad y a cambios de tarifa hasta confirmar el pago. Esta información es informativa y no garantiza lugares hasta realizar el pago.");
+  s4.wrap.appendChild(pie);
+  cont.appendChild(s4.sec);
+
+  // cierre
+  var cta = el("section", "cta-final"), cw = el("div", "wrap");
+  cw.appendChild(el("h2", null, "¿Te interesa este paquete?"));
+  cw.appendChild(el("p", null, "Cuéntanos tus fechas y cuántas personas viajan; te enviamos una cotización clara de vuelo y hotel."));
+  var ca = el("div", "acciones");
+  var c1 = el("a", "btn", "Cotizar este paquete"); c1.href = document.getElementById("p-cotizar").href;
+  var c2 = el("a", "btn claro", "Escribir por WhatsApp"); c2.href = document.getElementById("p-wa").href; c2.target = "_blank"; c2.rel = "noopener";
+  ca.appendChild(c1); ca.appendChild(c2); cw.appendChild(ca); cta.appendChild(cw); cont.appendChild(cta);
+
+  // otros paquetes
+  var otros = todos.filter(function (x) { return idPaquete(x) !== id; });
+  if (otros.length) {
+    var s5 = seccion("", "También te puede gustar", "Otros paquetes en oferta");
+    var gr = el("div", "grid3");
+    otros.slice(0, 3).forEach(function (x) {
+      var art = el("article", "paq"), ft = el("div", "foto");
+      if (x.foto) { ft.style.backgroundImage = "url('" + String(x.foto).replace(/['"\\()]/g, encodeURIComponent) + "')"; }
+      art.appendChild(ft);
+      var cu = el("div", "cuerpo"); cu.appendChild(el("h3", null, x.nombre)); cu.appendChild(el("p", "precio", x.precio || ""));
+      var b = el("a", "btn", "Saber más"); b.href = "paquetes/" + encodeURIComponent(idPaquete(x)) + ".html";
+      b.setAttribute("aria-label", "Saber más del paquete " + x.nombre);
+      cu.appendChild(b); art.appendChild(cu); gr.appendChild(art);
+    });
+    s5.wrap.appendChild(gr); cont.appendChild(s5.sec);
+  }
+  document.getElementById("p-estado").hidden = true;
+}
+
+(function () {
+  var desdeRuta = /^\/paquetes\/([^\/]+)\.html$/i.exec(window.location.pathname);
+  var pedido = slugificar(new URLSearchParams(window.location.search).get("id") || (desdeRuta ? decodeURIComponent(desdeRuta[1]) : ""));
+  fetch("datos/paquetes.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) { throw new Error("json"); } return r.json(); })
+    .then(function (d) {
+      var todos = (d.paquetes || []).filter(function (p) { return p && p.nombre && p.ocultar !== true; });
+      var p = pedido ? todos.filter(function (x) { return idPaquete(x) === pedido; })[0] : null;
+      if (!p) { mostrarNoDisponible(); return; }
+      pintar(p, todos);
+    })
+    .catch(function () { mostrarNoDisponible(); });
+})();
+</script>
+</body>
+</html>

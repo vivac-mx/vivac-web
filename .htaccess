@@ -1,4 +1,9 @@
 RewriteEngine On
+
+# Páginas fijas de paquetes (paquetes/<identificador>.html): si el archivo todavía no existe
+# (por ejemplo, justo después de guardar un paquete), se muestra la versión dinámica.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^paquetes/([a-z0-9-]+)\.html$ paquete.html [L]
 AddType "text/markdown; charset=UTF-8" .md
 
 # Serve the Markdown homepage when an agent requests it.

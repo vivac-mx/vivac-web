@@ -14,3 +14,5 @@ VIVAC is a Mexican online travel agency offering customized packages to Cancún 
 - [Términos de renta de auto](https://www.vivac.mx/terminos-renta.html): Car-rental terms and conditions.
 - [Términos de renta de auto (Markdown)](https://www.vivac.mx/terminos-renta.md): Same terms and conditions as plain Markdown text.
 - [Aviso de privacidad](https://www.vivac.mx/aviso-privacidad.html): How VIVAC handles personal data and how to exercise ARCO rights.
+<!-- paquetes:inicio -->
+<!-- paquetes:fin -->
