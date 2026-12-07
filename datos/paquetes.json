@@ -1,38 +1,58 @@
 {
   "paquetes": [
     {
-      "nombre": "Cancún en pareja",
-      "precio": "Precio: por definir",
+      "nombre": "EJEMPLO - Cancún Todo Incluido 4 días",
+      "id": "ejemplo-cancun-todo-incluido",
+      "precio": "Desde $14,900 MXN por persona",
+      "vigencia": "Vigente hasta el 31 de enero",
+      "foto": "/img/mar.webp",
+      "foto_detalle": "",
       "incluye": [
         "Vuelo redondo desde tu ciudad",
-        "Hotel con playa",
-        "Traslados y actividades opcionales"
+        "3 noches de hotel todo incluido",
+        "Traslados aeropuerto-hotel-aeropuerto"
       ],
-      "foto": "/img/mar.webp",
-      "ocultar": false
-    },
-    {
-      "nombre": "Cancún en familia",
-      "precio": "Precio: por definir",
-      "incluye": [
-        "Vuelo para todos los viajeros",
-        "Hotel con opciones para niños",
-        "Parques y excursiones opcionales"
+      "resumen": "Playa, vuelo redondo y hotel todo incluido para desconectarte cuatro días.",
+      "duracion": "4 días / 3 noches",
+      "descripcion": "Un viaje pensado para **descansar sin preocuparte por nada**.\n\nDisfruta de la playa, las albercas y la gastronomía las 24 horas.",
+      "fechas": [
+        "15 al 18 de enero",
+        "22 al 25 de enero"
       ],
-      "foto": "/img/cascada.webp",
-      "ocultar": false
-    },
-    {
-      "nombre": "Cancún con amigos",
-      "precio": "Precio: por definir",
-      "incluye": [
-        "Vuelo en grupo",
-        "Hotel todo incluido",
-        "Vida nocturna e islas cercanas"
+      "itinerario": [
+        {
+          "dia": "Día 1",
+          "titulo": "Llegada y bienvenida",
+          "descripcion": "Traslado del aeropuerto al hotel.\nCheck-in y cena de bienvenida."
+        },
+        {
+          "dia": "Día 2",
+          "titulo": "Isla Mujeres",
+          "descripcion": "Paseo en catamarán con **snorkel** y comida a bordo."
+        },
+        {
+          "dia": "Día 3",
+          "titulo": "Día libre",
+          "descripcion": "Playa, spa o compras en la zona hotelera."
+        },
+        {
+          "dia": "Día 4",
+          "titulo": "Regreso",
+          "descripcion": "Traslado al aeropuerto."
+        }
       ],
-      "foto": "/img/mar.webp",
-      "foto_detalle": "/img/globos.webp",
-      "ocultar": false
+      "no_incluye": [
+        "Gastos personales",
+        "Excursiones no mencionadas",
+        "Propinas"
+      ],
+      "galeria": [
+        "/img/mar.webp",
+        "/img/cascada.webp"
+      ],
+      "video": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+      "notas": "Precio por persona en habitación doble. Sujeto a disponibilidad.",
+      "ocultar": true
     }
   ]
 }
