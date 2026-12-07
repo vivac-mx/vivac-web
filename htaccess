@@ -1,0 +1,26 @@
+RewriteEngine On
+
+# Páginas fijas de paquetes (paquetes/<identificador>.html): si el archivo todavía no existe
+# (por ejemplo, justo después de guardar un paquete), se muestra la versión dinámica.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^paquetes/([a-z0-9-]+)\.html$ paquete.html [L]
+AddType "text/markdown; charset=UTF-8" .md
+
+# Serve the Markdown homepage when an agent requests it.
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^$ index.md [END]
+
+<Files "index.md">
+  ForceType "text/markdown; charset=UTF-8"
+</Files>
+
+# Advertise agent-readable resources from the homepage.
+<IfModule mod_headers.c>
+  Header set Link "<https://www.vivac.mx/llms.txt>; rel=\"describedby\", <https://www.vivac.mx/index.md>; rel=\"alternate\"; type=\"text/markdown\""
+</IfModule>
+
+# OPCIONAL: redirigir vivac.mx (sin www) a https://www.vivac.mx con 301.
+# Hazlo en UN solo lugar: o aquí (descomentando estas líneas y colocándolas justo debajo de "RewriteEngine On"),
+# o en hPanel (Dominios). Si hay redirecciones contrarias en ambos sitios se forma un ciclo.
+# RewriteCond %{HTTP_HOST} ^vivac\.mx$ [NC]
+# RewriteRule ^(.*)$ https://www.vivac.mx/$1 [R=301,L]
