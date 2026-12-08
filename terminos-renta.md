@@ -350,8 +350,11 @@ Ninguna disposición de este documento se interpretará como renuncia del Client
 
 Al realizar una reservación, efectuar el pago correspondiente o firmar el contrato de renta, el Cliente reconoce que ha tenido acceso a estos Términos y Condiciones, que conoce su contenido y que acepta las obligaciones que legalmente le resulten aplicables.
 
-La aceptación electrónica, cuando se utilice, deberá realizarse mediante un mecanismo que permita identificar la manifestación de voluntad del Cliente y conservar evidencia de dicha aceptación. Para cualquier duda, aclaración, solicitud o reclamación, el Cliente podrá comunicarse con Viajes Vivac S.A.S de C.V., a través de su denominación comercial vivac.mx, mediante los siguientes medios:
+La aceptación electrónica, cuando se utilice, deberá realizarse mediante un mecanismo que permita identificar la manifestación de voluntad del Cliente y conservar evidencia de dicha aceptación.
+
+Para cualquier duda, aclaración, solicitud o reclamación, el Cliente podrá comunicarse con Viajes Vivac S.A.S de C.V., a través de su denominación comercial vivac.mx, mediante los siguientes medios:
 
 Sitio web: www.vivac.mx  
 Correo electrónico: info@vivac.mx  
-WhatsApp: +529983394281
+WhatsApp: +529983394281  
+© 2026 Viajes Vivac S.A.S de C.V. Todos los derechos reservados.

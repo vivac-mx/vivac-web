@@ -6,7 +6,6 @@
       "precio": "Desde $14,900 MXN por persona",
       "vigencia": "Vigente hasta el 31 de enero",
       "foto": "/img/mar.webp",
-      "foto_detalle": "",
       "incluye": [
         "Vuelo redondo desde tu ciudad",
         "3 noches de hotel todo incluido",
@@ -50,7 +49,7 @@
         "/img/mar.webp",
         "/img/cascada.webp"
       ],
-      "video": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+      "video": "https://www.youtube.com/watch?v=xKMDRoYWdms",
       "notas": "Precio por persona en habitación doble. Sujeto a disponibilidad.",
       "ocultar": true
     }
