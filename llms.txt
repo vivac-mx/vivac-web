@@ -15,4 +15,12 @@ VIVAC is a Mexican online travel agency offering customized packages to Cancún 
 - [Términos de renta de auto (Markdown)](https://www.vivac.mx/terminos-renta.md): Same terms and conditions as plain Markdown text.
 - [Aviso de privacidad](https://www.vivac.mx/aviso-privacidad.html): How VIVAC handles personal data and how to exercise ARCO rights.
 <!-- paquetes:inicio -->
+
+## Paquetes en oferta
+
+- [Navidad en Cancún · Playa](https://www.vivac.mx/paquetes/navidad-cancun-playa.html): Navidad en la playa: vuela directo desde Querétaro, quédate en la Zona Hotelera y conoce Chichén Itzá en familia.
+- [Año Nuevo en Cancún · Playa](https://www.vivac.mx/paquetes/ano-nuevo-cancun-playa.html): Recibe el Año Nuevo en Cancún: playa, un día completo en Xcaret y catamarán a Isla Mujeres.
+- [Navidad en Cancún · Todo Incluido](https://www.vivac.mx/paquetes/navidad-cancun-todo-incluido.html): Navidad sin preocupaciones: resort todo incluido en Cancún, vuelos directos desde Querétaro y tour a Tulum.
+- [Año Nuevo en Puerto Vallarta · Playa](https://www.vivac.mx/paquetes/ano-nuevo-puerto-vallarta-playa.html): Año Nuevo en el Pacífico: Malecón, playa Los Muertos y snorkel en Los Arcos, con vuelo directo desde Querétaro.
+- [Año Nuevo en Puerto Vallarta · Todo Incluido](https://www.vivac.mx/paquetes/ano-nuevo-puerto-vallarta-todo-incluido.html): Año Nuevo todo incluido en Puerto Vallarta: ballenas en plena temporada, Sayulita y resort frente a la playa.
 <!-- paquetes:fin -->
