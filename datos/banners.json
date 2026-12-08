@@ -1,5 +1,5 @@
 {
-  "segundos": 6,
+  "segundos": 5,
   "banners": [
     {
       "imagen": "/img/banner-navidad-cancun.jpg",
@@ -7,7 +7,8 @@
       "alt": "Navidad en Cancún, paquetes con hasta 40% de descuento",
       "enlace": "#paquetes",
       "desde": "2026-12-08",
-      "hasta": "2026-12-25"
+      "hasta": "2026-12-25",
+      "ocultar": false
     },
     {
       "imagen": "/img/banner-renta-auto-cancun.jpg",
@@ -15,7 +16,8 @@
       "alt": "Renta de auto en Cancún desde $599 MXN por día",
       "enlace": "#renta",
       "desde": "2026-12-08",
-      "hasta": "2027-01-31"
+      "hasta": "2027-01-31",
+      "ocultar": false
     },
     {
       "imagen": "/img/banner-fin-ano.jpg",
@@ -23,7 +25,8 @@
       "alt": "Paquetes para Fin de Año en el destino de tus sueños",
       "enlace": "#paquetes",
       "desde": "2026-12-08",
-      "hasta": "2027-01-05"
+      "hasta": "2027-01-05",
+      "ocultar": false
     }
   ]
 }
