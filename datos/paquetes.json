@@ -52,6 +52,286 @@
       "video": "https://www.youtube.com/watch?v=xKMDRoYWdms",
       "notas": "Precio por persona en habitación doble. Sujeto a disponibilidad.",
       "ocultar": true
+    },
+    {
+      "nombre": "Navidad en Cancún · Playa",
+      "id": "navidad-cancun-playa",
+      "precio": "Desde $12,456 MXN por persona",
+      "vigencia": "Reserva antes del 20 de diciembre de 2026",
+      "foto": "/img/banner-navidad-cancun.jpg",
+      "incluye": [
+        "Vuelos directos Querétaro–Cancún con Volaris (Y43515 / Y43518)",
+        "3 noches en Emporio Cancun, Zona Hotelera (habitación Deluxe Double)",
+        "Traslados privados aeropuerto–hotel–aeropuerto",
+        "Tour día completo a Chichén Itzá (tarifa de los niños se confirma al cotizar)"
+      ],
+      "resumen": "Navidad en la playa: vuela directo desde Querétaro, quédate en la Zona Hotelera y conoce Chichén Itzá en familia.",
+      "duracion": "4 días / 3 noches",
+      "descripcion": "Pasa la **Navidad frente al mar**: sal de Querétaro por la mañana y llega a Cancún antes del mediodía, con la tarde libre para estrenar la playa.\n\nTe hospedas 3 noches en el **Emporio Cancun, en la Zona Hotelera**, y el segundo día visitas **Chichén Itzá** en un tour de día completo, una de las maravillas del mundo que los niños no olvidan. El día de Navidad es libre: playa, alberca y tiempo en familia.\n\nLos traslados entre el aeropuerto y el hotel van incluidos, así que solo preocúpate por hacer la maleta.",
+      "fechas": [
+        "23 al 26 de diciembre de 2026"
+      ],
+      "itinerario": [
+        {
+          "dia": "Día 1",
+          "titulo": "Llegada a Cancún",
+          "descripcion": "Vuelo directo Querétaro–Cancún, Volaris Y43515, 07:36–10:53. Traslado privado a la Zona Hotelera. Tarde libre en la playa. Noche en Cancún."
+        },
+        {
+          "dia": "Día 2",
+          "titulo": "Chichén Itzá",
+          "descripcion": "Tour día completo a Chichén Itzá, con cenote y Valladolid (aprox. 13 h). Nochebuena en Cancún. Noche en Cancún."
+        },
+        {
+          "dia": "Día 3",
+          "titulo": "Navidad en la playa",
+          "descripcion": "Tour de cenotes por la mañana (se cotiza aparte) y tarde libre en la playa. Noche en Cancún."
+        },
+        {
+          "dia": "Día 4",
+          "titulo": "Regreso",
+          "descripcion": "Mañana libre en la playa. Traslado privado al aeropuerto. Vuelo directo Cancún–Querétaro, Volaris Y43518, 17:49–19:20."
+        }
+      ],
+      "no_incluye": [
+        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
+        "Tarifa del tour Chichén Itzá para los niños",
+        "Tour de cenotes (se cotiza aparte)",
+        "Cena de gala de Navidad (suplemento según el hotel)",
+        "Comidas no indicadas",
+        "Gastos personales",
+        "Seguro de viaje"
+      ],
+      "galeria": [
+        "/img/banner-navidad-cancun.jpg",
+        "/img/chichen-itza.webp",
+        "/img/mar.webp"
+      ],
+      "video": "https://www.youtube.com/watch?v=SoEvdq_t1nw",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026. Plan de alimentos del hotel y ocupación de la habitación por confirmar al cotizar.",
+      "ocultar": false
+    },
+    {
+      "nombre": "Año Nuevo en Cancún · Playa",
+      "id": "ano-nuevo-cancun-playa",
+      "precio": "Desde $23,223 MXN por persona",
+      "vigencia": "Reserva antes del 20 de diciembre de 2026",
+      "foto": "/img/banner-fin-ano.jpg",
+      "incluye": [
+        "Vuelos directos Querétaro–Cancún con Viva Aerobus (VB2061 / VB2062)",
+        "3 noches en Beachscape Kin Ha Villas & Suites, frente a la playa (One Bedroom Suite)",
+        "Traslados privados aeropuerto–hotel–aeropuerto",
+        "Entrada Básica a Xcaret Park (3 adultos + 1 niño)"
+      ],
+      "resumen": "Recibe el Año Nuevo en Cancún: playa, un día completo en Xcaret y catamarán a Isla Mujeres.",
+      "duracion": "4 días / 3 noches",
+      "descripcion": "Despide el año en el Caribe mexicano. Vuela directo desde Querétaro y hospédate 3 noches en el **Beachscape Kin Ha Villas & Suites, con acceso directo a la playa**.\n\nEl 31 de diciembre lo pasas en **Xcaret Park**: ríos subterráneos, espectáculos y naturaleza para toda la familia. El 1 de enero, catamarán a **Isla Mujeres** para empezar el año con snorkel y playa (se cotiza aparte).\n\nLos traslados entre el aeropuerto y el hotel van incluidos. Reserva antes del 20 de diciembre de 2026.",
+      "fechas": [
+        "30 de diciembre de 2026 al 2 de enero de 2027"
+      ],
+      "itinerario": [
+        {
+          "dia": "Día 1",
+          "titulo": "Llegada a Cancún",
+          "descripcion": "Vuelo directo Querétaro–Cancún, Viva Aerobus VB2061, 08:03–11:25. Traslado privado a la Zona Hotelera. Tarde libre en la playa. Noche en Cancún."
+        },
+        {
+          "dia": "Día 2",
+          "titulo": "Xcaret y Año Nuevo",
+          "descripcion": "Día completo en Xcaret Park (entrada Básica incluida). Año Nuevo en Cancún. Noche en Cancún."
+        },
+        {
+          "dia": "Día 3",
+          "titulo": "Isla Mujeres",
+          "descripcion": "Catamarán a Isla Mujeres, día completo con snorkel y playa (se cotiza aparte). Noche en Cancún."
+        },
+        {
+          "dia": "Día 4",
+          "titulo": "Regreso",
+          "descripcion": "Mañana libre. Traslado privado al aeropuerto. Vuelo directo Cancún–Querétaro, Viva Aerobus VB2062, 12:05–13:39."
+        }
+      ],
+      "no_incluye": [
+        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
+        "Catamarán a Isla Mujeres (se cotiza aparte)",
+        "Cena de gala de Año Nuevo (suplemento según el hotel)",
+        "Comidas no indicadas",
+        "Gastos personales",
+        "Seguro de viaje"
+      ],
+      "galeria": [
+        "/img/banner-fin-ano.jpg",
+        "/img/mar.webp"
+      ],
+      "video": "https://www.youtube.com/watch?v=xw-cUKGQxaY",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026.",
+      "ocultar": false
+    },
+    {
+      "nombre": "Navidad en Cancún · Todo Incluido",
+      "id": "navidad-cancun-todo-incluido",
+      "precio": "Desde $16,860 MXN por persona",
+      "vigencia": "Reserva antes del 20 de diciembre de 2026",
+      "foto": "/img/banner-navidad-cancun.jpg",
+      "incluye": [
+        "Vuelos directos Querétaro–Cancún con Volaris (Y43515 / Y43518)",
+        "3 noches en Sunscape Cancun, todo incluido (alimentos y bebidas del plan del hotel)",
+        "Traslados privados aeropuerto–hotel–aeropuerto"
+      ],
+      "resumen": "Navidad sin preocupaciones: resort todo incluido en Cancún, vuelos directos desde Querétaro y tour a Tulum.",
+      "duracion": "4 días / 3 noches",
+      "descripcion": "Una Navidad en la que **nadie cocina ni lava trastes**: 3 noches en el **Sunscape Cancun, resort todo incluido** frente a la playa, con alimentos y bebidas del plan del hotel.\n\nVuela directo desde Querétaro y, el segundo día, visita las **ruinas de Tulum** frente al mar (se cotiza aparte). El día de Navidad es libre en el resort: playa, albercas y actividades familiares.\n\nLos traslados entre el aeropuerto y el resort van incluidos. Reserva antes del 20 de diciembre de 2026.",
+      "fechas": [
+        "23 al 26 de diciembre de 2026"
+      ],
+      "itinerario": [
+        {
+          "dia": "Día 1",
+          "titulo": "Llegada al resort",
+          "descripcion": "Vuelo directo Querétaro–Cancún, Volaris Y43515, 07:36–10:53. Traslado privado al resort. Tarde libre en la playa y actividades del hotel. Noche en Cancún."
+        },
+        {
+          "dia": "Día 2",
+          "titulo": "Tulum y Nochebuena",
+          "descripcion": "Tour a las ruinas de Tulum, día completo (se cotiza aparte). Nochebuena en el resort. Noche en Cancún."
+        },
+        {
+          "dia": "Día 3",
+          "titulo": "Navidad en el resort",
+          "descripcion": "Día libre en el resort todo incluido: playa, albercas y actividades familiares. Noche en Cancún."
+        },
+        {
+          "dia": "Día 4",
+          "titulo": "Regreso",
+          "descripcion": "Mañana libre. Traslado privado al aeropuerto. Vuelo directo Cancún–Querétaro, Volaris Y43518, 17:49–19:20."
+        }
+      ],
+      "no_incluye": [
+        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
+        "Tour a las ruinas de Tulum (se cotiza aparte)",
+        "Cena de gala de Navidad (suplemento según el hotel)",
+        "Gastos personales",
+        "Seguro de viaje"
+      ],
+      "galeria": [
+        "/img/banner-navidad-cancun.jpg",
+        "/img/mar.webp"
+      ],
+      "video": "https://www.youtube.com/watch?v=VkaU4vSOy-o",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026. Tipo de habitación del hotel por confirmar al cotizar.",
+      "ocultar": false
+    },
+    {
+      "nombre": "Año Nuevo en Puerto Vallarta · Playa",
+      "id": "ano-nuevo-puerto-vallarta-playa",
+      "precio": "Desde $18,309 MXN por persona",
+      "vigencia": "Reserva antes del 20 de diciembre de 2026",
+      "foto": "/img/mar.webp",
+      "incluye": [
+        "Vuelos directos Querétaro–Puerto Vallarta con Volaris (Y47506 / Y47507)",
+        "3 noches en Hotel El Pescador, Zona Romántica (Ocean View Double)",
+        "Traslados privados aeropuerto–hotel–aeropuerto",
+        "Snorkel en Los Arcos con Pegaso Chartering (admite niños; incluye desayuno, almuerzo y equipo)",
+        "Paseo libre por el Malecón y la Zona Romántica"
+      ],
+      "resumen": "Año Nuevo en el Pacífico: Malecón, playa Los Muertos y snorkel en Los Arcos, con vuelo directo desde Querétaro.",
+      "duracion": "4 días / 3 noches",
+      "descripcion": "Recibe el Año Nuevo en **Puerto Vallarta**, entre el Malecón, la Zona Romántica y la playa Los Muertos. Vuela directo desde Querétaro y hospédate 3 noches en el **Hotel El Pescador**, a pasos de la playa.\n\nEl 31 de diciembre, **snorkel en Los Arcos** con Pegaso Chartering, un operador que admite niños de todas las edades y que incluye desayuno, almuerzo y equipo. El 1 de enero, día de playa y paseo por el Malecón.\n\nLos traslados entre el aeropuerto y el hotel van incluidos. Reserva antes del 20 de diciembre de 2026.",
+      "fechas": [
+        "30 de diciembre de 2026 al 2 de enero de 2027"
+      ],
+      "itinerario": [
+        {
+          "dia": "Día 1",
+          "titulo": "Llegada a Puerto Vallarta",
+          "descripcion": "Vuelo directo Querétaro–Puerto Vallarta, Volaris Y47506, 10:05–11:30. Traslado privado al hotel en Zona Romántica. Tarde libre en playa Los Muertos y el Malecón. Noche en Puerto Vallarta."
+        },
+        {
+          "dia": "Día 2",
+          "titulo": "Los Arcos y Año Nuevo",
+          "descripcion": "Snorkel en Los Arcos por la mañana (5.5 h). Tarde libre en el Malecón. Año Nuevo en Puerto Vallarta. Noche en Puerto Vallarta."
+        },
+        {
+          "dia": "Día 3",
+          "titulo": "Playa y Zona Romántica",
+          "descripcion": "Día de playa en Los Muertos y paseo por la Zona Romántica. Noche en Puerto Vallarta."
+        },
+        {
+          "dia": "Día 4",
+          "titulo": "Regreso",
+          "descripcion": "Mañana libre. Traslado privado al aeropuerto. Vuelo directo Puerto Vallarta–Querétaro, Volaris Y47507, 12:05–13:22."
+        }
+      ],
+      "no_incluye": [
+        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
+        "Cena de gala de Año Nuevo (suplemento según el hotel)",
+        "Comidas no indicadas",
+        "Gastos personales",
+        "Seguro de viaje"
+      ],
+      "galeria": [
+        "/img/mar.webp",
+        "/img/banner-fin-ano.jpg"
+      ],
+      "video": "https://www.youtube.com/watch?v=8AScWLhviy0",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026. Ocupación de la habitación (2 adultos y 2 niños) por confirmar al cotizar.",
+      "ocultar": false
+    },
+    {
+      "nombre": "Año Nuevo en Puerto Vallarta · Todo Incluido",
+      "id": "ano-nuevo-puerto-vallarta-todo-incluido",
+      "precio": "Desde $26,621 MXN por persona",
+      "vigencia": "Reserva antes del 20 de diciembre de 2026",
+      "foto": "/img/mar.webp",
+      "incluye": [
+        "Vuelos directos Querétaro–Puerto Vallarta con Volaris (Y47506 / Y47507)",
+        "3 noches en Delfin Beachfront Resort, todo incluido (alimentos y bebidas del plan del hotel)",
+        "Traslados privados aeropuerto–hotel–aeropuerto",
+        "Avistamiento de ballenas con Explora Vallarta (en temporada)",
+        "Día completo en Sayulita y San Pancho (3 adultos; tarifa del niño de 5 años se confirma al cotizar)"
+      ],
+      "resumen": "Año Nuevo todo incluido en Puerto Vallarta: ballenas en plena temporada, Sayulita y resort frente a la playa.",
+      "duracion": "4 días / 3 noches",
+      "descripcion": "Un Año Nuevo con todo resuelto: 3 noches en el **Delfin Beachfront Resort, todo incluido**, frente a la playa, con alimentos y bebidas del plan del hotel.\n\nEl 31 de diciembre, **avistamiento de ballenas jorobadas** en plena temporada oficial, con guías biólogos marinos. El 1 de enero, día completo en **Sayulita y San Pancho**, dos pueblos con playa, surf y ambiente relajado.\n\nVuelos directos desde Querétaro y traslados incluidos. Reserva antes del 20 de diciembre de 2026.",
+      "fechas": [
+        "30 de diciembre de 2026 al 2 de enero de 2027"
+      ],
+      "itinerario": [
+        {
+          "dia": "Día 1",
+          "titulo": "Llegada al resort",
+          "descripcion": "Vuelo directo Querétaro–Puerto Vallarta, Volaris Y47506, 10:05–11:30. Traslado privado al resort. Tarde libre en la playa y actividades del hotel. Noche en Puerto Vallarta."
+        },
+        {
+          "dia": "Día 2",
+          "titulo": "Ballenas y Año Nuevo",
+          "descripcion": "Avistamiento de ballenas por la mañana (3 h, en plena temporada). Tarde libre en el resort. Año Nuevo en Puerto Vallarta. Noche en Puerto Vallarta."
+        },
+        {
+          "dia": "Día 3",
+          "titulo": "Sayulita y San Pancho",
+          "descripcion": "Día completo en Sayulita y San Pancho (pueblos mágicos, playa y surf). Noche en Puerto Vallarta."
+        },
+        {
+          "dia": "Día 4",
+          "titulo": "Regreso",
+          "descripcion": "Mañana libre en el resort. Traslado privado al aeropuerto. Vuelo directo Puerto Vallarta–Querétaro, Volaris Y47507, 12:05–13:22."
+        }
+      ],
+      "no_incluye": [
+        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
+        "Tarifa del tour Sayulita para el niño de 5 años",
+        "Cena de gala de Año Nuevo (suplemento según el hotel)",
+        "Gastos personales",
+        "Seguro de viaje"
+      ],
+      "galeria": [
+        "/img/mar.webp",
+        "/img/banner-fin-ano.jpg"
+      ],
+      "video": "https://www.youtube.com/watch?v=cqyOZYKLdIw",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026. Tarifa todo incluido del hotel y ocupación de la habitación por confirmar al cotizar.",
+      "ocultar": false
     }
   ]
 }
