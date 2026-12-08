@@ -117,8 +117,11 @@ function pdf_reserva($r, $auto) {
         'Datos de la reserva' => [
             ['Número de reserva', $num], ['Vehículo', $r['vehiculo']],
             ['Recogida', fecha_larga($r['desde'])], ['Devolución', fecha_larga($r['hasta'])],
-            ['Días de renta', (string) $r['dias']], ['Precio por día', dinero($r['garantia'])],
+            ['Días de renta', (string) $r['dias']], ['Precio por día', dinero($r['dias'] > 0 ? (float) $r['total'] / (int) $r['dias'] : (float) $r['total'])],
             ['Total de la renta', dinero($r['total'])],
+            ['Anticipo Primer Día de Renta (pagado)', dinero($r['garantia'])],
+            ['Saldo de la renta al recoger', dinero(saldo_reserva($r))],
+            ['Depósito en garantía al recoger', dinero(deposito_reserva($r))],
         ],
         'Datos del cliente' => [
             ['Nombre', $r['nombre']], ['Correo', $r['correo']], ['Teléfono', $r['telefono']],
