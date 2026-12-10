@@ -56,10 +56,11 @@
     {
       "nombre": "Navidad en Cancún · Playa",
       "id": "navidad-cancun-playa",
-      "precio": "Desde $12,456 MXN por persona",
+      "precio": "Desde $14,220 MXN por persona",
       "vigencia": "Reserva antes del 20 de diciembre de 2026",
       "foto": "/img/banner-navidad-cancun.jpg",
       "incluye": [
+        "Equipaje documentado incluido: 2 maletas de 25 kg compartidas por la familia (ida y vuelta)",
         "Vuelos directos Querétaro–Cancún con Volaris (Y43515 / Y43518)",
         "3 noches en Emporio Cancun, Zona Hotelera (habitación Deluxe Double)",
         "Traslados privados aeropuerto–hotel–aeropuerto",
@@ -94,7 +95,6 @@
         }
       ],
       "no_incluye": [
-        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
         "Tarifa del tour Chichén Itzá para los niños",
         "Tour de cenotes (se cotiza aparte)",
         "Cena de gala de Navidad (suplemento según el hotel)",
@@ -108,16 +108,17 @@
         "/img/mar.webp"
       ],
       "video": "https://www.youtube.com/watch?v=SoEvdq_t1nw",
-      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026. Plan de alimentos del hotel y ocupación de la habitación por confirmar al cotizar.",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil. Reserva antes del 20 de diciembre de 2026. Plan de alimentos del hotel y ocupación de la habitación por confirmar al cotizar.",
       "ocultar": false
     },
     {
       "nombre": "Año Nuevo en Cancún · Playa",
       "id": "ano-nuevo-cancun-playa",
-      "precio": "Desde $23,223 MXN por persona",
+      "precio": "Desde $25,673 MXN por persona",
       "vigencia": "Reserva antes del 20 de diciembre de 2026",
       "foto": "/img/banner-fin-ano.jpg",
       "incluye": [
+        "Equipaje documentado incluido: 2 maletas de 25 kg compartidas por la familia (ida y vuelta)",
         "Vuelos directos Querétaro–Cancún con Viva Aerobus (VB2061 / VB2062)",
         "3 noches en Beachscape Kin Ha Villas & Suites, frente a la playa (One Bedroom Suite)",
         "Traslados privados aeropuerto–hotel–aeropuerto",
@@ -152,7 +153,6 @@
         }
       ],
       "no_incluye": [
-        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
         "Catamarán a Isla Mujeres (se cotiza aparte)",
         "Cena de gala de Año Nuevo (suplemento según el hotel)",
         "Comidas no indicadas",
@@ -164,16 +164,17 @@
         "/img/mar.webp"
       ],
       "video": "https://www.youtube.com/watch?v=xw-cUKGQxaY",
-      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026.",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil. Reserva antes del 20 de diciembre de 2026.",
       "ocultar": false
     },
     {
       "nombre": "Navidad en Cancún · Todo Incluido",
       "id": "navidad-cancun-todo-incluido",
-      "precio": "Desde $16,860 MXN por persona",
+      "precio": "Desde $18,624 MXN por persona",
       "vigencia": "Reserva antes del 20 de diciembre de 2026",
       "foto": "/img/banner-navidad-cancun.jpg",
       "incluye": [
+        "Equipaje documentado incluido: 2 maletas de 25 kg compartidas por la familia (ida y vuelta)",
         "Vuelos directos Querétaro–Cancún con Volaris (Y43515 / Y43518)",
         "3 noches en Sunscape Cancun, todo incluido (alimentos y bebidas del plan del hotel)",
         "Traslados privados aeropuerto–hotel–aeropuerto"
@@ -207,7 +208,6 @@
         }
       ],
       "no_incluye": [
-        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
         "Tour a las ruinas de Tulum (se cotiza aparte)",
         "Cena de gala de Navidad (suplemento según el hotel)",
         "Gastos personales",
@@ -218,16 +218,17 @@
         "/img/mar.webp"
       ],
       "video": "https://www.youtube.com/watch?v=VkaU4vSOy-o",
-      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026. Tipo de habitación del hotel por confirmar al cotizar.",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil. Reserva antes del 20 de diciembre de 2026. Tipo de habitación del hotel por confirmar al cotizar.",
       "ocultar": false
     },
     {
       "nombre": "Año Nuevo en Puerto Vallarta · Playa",
       "id": "ano-nuevo-puerto-vallarta-playa",
-      "precio": "Desde $18,309 MXN por persona",
+      "precio": "Desde $20,073 MXN por persona",
       "vigencia": "Reserva antes del 20 de diciembre de 2026",
       "foto": "/img/mar.webp",
       "incluye": [
+        "Equipaje documentado incluido: 2 maletas de 25 kg compartidas por la familia (ida y vuelta)",
         "Vuelos directos Querétaro–Puerto Vallarta con Volaris (Y47506 / Y47507)",
         "3 noches en Hotel El Pescador, Zona Romántica (Ocean View Double)",
         "Traslados privados aeropuerto–hotel–aeropuerto",
@@ -263,7 +264,6 @@
         }
       ],
       "no_incluye": [
-        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
         "Cena de gala de Año Nuevo (suplemento según el hotel)",
         "Comidas no indicadas",
         "Gastos personales",
@@ -274,16 +274,17 @@
         "/img/banner-fin-ano.jpg"
       ],
       "video": "https://www.youtube.com/watch?v=8AScWLhviy0",
-      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026. Ocupación de la habitación (2 adultos y 2 niños) por confirmar al cotizar.",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil. Reserva antes del 20 de diciembre de 2026. Ocupación de la habitación (2 adultos y 2 niños) por confirmar al cotizar.",
       "ocultar": false
     },
     {
       "nombre": "Año Nuevo en Puerto Vallarta · Todo Incluido",
       "id": "ano-nuevo-puerto-vallarta-todo-incluido",
-      "precio": "Desde $26,621 MXN por persona",
+      "precio": "Desde $28,385 MXN por persona",
       "vigencia": "Reserva antes del 20 de diciembre de 2026",
       "foto": "/img/mar.webp",
       "incluye": [
+        "Equipaje documentado incluido: 2 maletas de 25 kg compartidas por la familia (ida y vuelta)",
         "Vuelos directos Querétaro–Puerto Vallarta con Volaris (Y47506 / Y47507)",
         "3 noches en Delfin Beachfront Resort, todo incluido (alimentos y bebidas del plan del hotel)",
         "Traslados privados aeropuerto–hotel–aeropuerto",
@@ -319,7 +320,6 @@
         }
       ],
       "no_incluye": [
-        "Equipaje documentado (se cotiza aparte según la tarifa aérea)",
         "Tarifa del tour Sayulita para el niño de 5 años",
         "Cena de gala de Año Nuevo (suplemento según el hotel)",
         "Gastos personales",
@@ -330,7 +330,7 @@
         "/img/banner-fin-ano.jpg"
       ],
       "video": "https://www.youtube.com/watch?v=cqyOZYKLdIw",
-      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil y equipaje. Reserva antes del 20 de diciembre de 2026. Tarifa todo incluido del hotel y ocupación de la habitación por confirmar al cotizar.",
+      "notas": "Precio por persona en base a familia de 4 (2 adultos y 2 niños de 5 y 12 años). Precios desde, sujetos a disponibilidad y a confirmación de tarifa infantil. Reserva antes del 20 de diciembre de 2026. Tarifa todo incluido del hotel y ocupación de la habitación por confirmar al cotizar.",
       "ocultar": false
     }
   ]
