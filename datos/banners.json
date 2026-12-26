@@ -1,3 +1,12 @@
 {
-  "segundos": 5
+  "segundos": 5,
+  "banners": [
+    {
+      "imagen": "/img/tyler-nix-V3dHmb1MOXM-unsplash-vivac.mx.jpg",
+      "alt": "Family-vivac",
+      "desde": "2026-12-25",
+      "hasta": "2027-12-25",
+      "ocultar": false
+    }
+  ]
 }
