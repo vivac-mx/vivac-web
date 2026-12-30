@@ -191,6 +191,10 @@ h3{font-size:22px;font-weight:600;margin-bottom:6px}
 .promos-pausa{position:absolute;right:14px;bottom:10px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:var(--blanco);font-size:15px;cursor:pointer}
 .promos-pausa:hover{background:rgba(0,0,0,.7)}
 .paquetes{background:var(--verde-claro)}
+.paquetes-megatravel{margin-top:36px;min-width:0;overflow:hidden;padding:14px;background:var(--blanco);border-top:5px solid var(--verde);border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.paquetes-megatravel iframe{display:block;width:100%;height:min(82vh,1160px);min-height:680px;border:0;border-radius:10px;background:var(--blanco)}
+.destinos-slider{margin-top:36px;min-width:0;overflow:hidden}
+.destinos-slider iframe{display:block;width:100%;max-width:790px;margin:0 auto;border:0;border-radius:16px;background:var(--blanco);aspect-ratio:790/270}
 .tile{position:relative;overflow:hidden;min-height:360px;border-radius:22px;padding:26px;color:var(--blanco)}
 .tile.t1{background:var(--granate)}
 .tile.t2{background:var(--verde)}
@@ -274,6 +278,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 nav{display:none}
 section{padding:56px 0}
 form{grid-template-columns:minmax(0,1fr)}
+.paquetes-megatravel{margin-top:28px;padding:8px;border-radius:14px}
+.paquetes-megatravel iframe{height:82vh;min-height:680px}
+.destinos-slider{margin-top:28px}
+.destinos-slider iframe{border-radius:12px}
 }
 
 .renta{background:var(--verde-claro)}
@@ -384,6 +392,14 @@ footer nav.agent-links a:hover{color:var(--granate)}
     <h2 id="paquetes-titulo">Paquetes en Oferta</h2>
     <p class="sub" id="paquetes-sub">Tres formas de empezar. Todos se ajustan a tus fechas, tu ciudad de salida y tu presupuesto.</p>
     <div class="grid3" id="lista-paquetes"><p class="cargando">Cargando paquetes…</p></div>
+    <div class="paquetes-megatravel">
+      <iframe
+        title="Paquetes disponibles de Mega Travel: Colombia y otros destinos"
+        src="https://www.megatravel.com.mx/tools/vi.php?Dest=7&amp;txtColor=333333&amp;aColor=333333&amp;ahColor=FF6600&amp;thBG=28B1DF&amp;thTxColor=333333&amp;ff=9"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </div>
   </div>
 </section>
 
@@ -505,9 +521,16 @@ footer nav.agent-links a:hover{color:var(--granate)}
 
 <section class="destinos" id="destinos">
   <div class="wrap">
-    <h2 id="destinos-titulo">Más destinos de México</h2>
+    <h2 id="destinos-titulo">Más destinos</h2>
     <p class="sub" id="destinos-sub">Además de Cancún, armamos viajes a ciudades y pueblos de todo el país.</p>
     <div class="grid3" id="lista-destinos"><p class="cargando">Cargando destinos…</p></div>
+    <div class="destinos-slider">
+      <iframe
+        title="Más destinos: banners de Mega Travel"
+        src="slider-mega.php"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
   </div>
 </section>
 
