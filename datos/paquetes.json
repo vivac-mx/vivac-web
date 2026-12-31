@@ -102,7 +102,7 @@
       "id": "con-sabor-a-colombia-cancun",
       "precio": "Desde $1,397 USD por persona (impuestos incluidos)",
       "vigencia": "Salidas 2027 de febrero a agosto, sujetas a disponibilidad",
-      "foto": "https://one.cdnmega.com/images/viajes/covers/52318-con-sabor-colombia-cancun-1024-575_6a1de4045f9f5.webp",
+      "foto": "/img/52318-con-sabor-colombia-cancun-1024-575_6a1de4045f9f5.webp",
       "incluye": [
         "Boleto de avión Cancún – Medellín – Cartagena – Bogotá – Cancún.",
         "Traslados aeropuerto – hotel – aeropuerto en cada ciudad.",
@@ -179,9 +179,7 @@
         "Exceso de equipaje: se contempla una maleta de 23 kg por persona en los traslados.",
         "Ningún servicio no especificado."
       ],
-      "galeria": [
-        "https://one.cdnmega.com/images/viajes/covers/52318-con-sabor-colombia-cancun-1024-575_6a1de4045f9f5.webp"
-      ],
+      "video": "https://www.youtube.com/watch?v=F9S7dQOBJYk",
       "notas": "Precio por persona en ocupación doble, con impuestos aéreos incluidos. El precio varía según la fecha de salida (desde $1,397 USD; algunas fechas $1,497 o $1,597 USD). El pago en México se realiza en pesos mexicanos al tipo de cambio vigente el día del pago. Precios sujetos a disponibilidad y a cambios hasta confirmar la reservación; te confirmamos el precio total por escrito antes de pagar. Hoteles previstos o similares 4 estrellas: Medellín (Poblado Alejandría / Faranda Collection), Cartagena (Holiday Inn Express / Caribe by Faranda / Capilla del Mar) y Bogotá (Best Western / Faranda Velverede / Morrison 114). Para ingresar a Colombia es obligatorio el registro Check-Mig entre 72 y 2 horas antes del vuelo. Pasaporte con vigencia mínima de 6 meses a partir del fin del viaje.",
       "ocultar": false
     }
