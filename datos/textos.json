@@ -1,15 +1,15 @@
 {
   "inicio": {
-    "titulo": "Tu próximo Viaje inicia aquí",
-    "texto": "Somos una agencia de viajes online 100% mexicana.\nCuéntanos cuándo quieres viajar y te enviamos \nuna cotización clara de vuelo y hotel.",
-    "nota": "Vuelo + Hotel con la mejor relación precio-calidad. Comparamos aerolíneas y hoteles por ti."
+    "titulo": "Tu Próximo Viaje inicia aquí",
+    "texto": "Cuéntanos cuándo quieres viajar y te enviamos \nuna cotización con itinerario para tu viaje",
+    "nota": "Paquetes y Experiencias con la mejor relación precio-calidad"
   },
   "paquetes": {
     "titulo": "Paquetes Disponibles",
-    "subtitulo": "Tres formas de empezar. Todos se ajustan a tus fechas, tu ciudad de salida y tu presupuesto."
+    "subtitulo": "Descubre los Paquetes que tenemos listos para ti..."
   },
   "destinos": {
-    "titulo": "Más destinos",
-    "subtitulo": "Además de Cancún, armamos viajes a ciudades y pueblos de todo el país."
+    "titulo": "Más Destinos",
+    "subtitulo": "Armamos viajes a muchas más ciudades de México y el Mundo"
   }
 }
