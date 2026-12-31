@@ -188,7 +188,6 @@
       "id": "mega-europa-desde-tu-ciudad",
       "precio": "Desde $2,797 USD por persona (impuestos incluidos)",
       "vigencia": "Salidas 2027 de enero a noviembre, sujetas a disponibilidad",
-      "foto": "https://one.cdnmega.com/images/viajes/covers/12817-megaeuropadtc-1024x575-1_6a5a5827d80c0.webp",
       "incluye": [
         "Vuelo redondo en clase turista México – Madrid – México.",
         "15 noches de alojamiento en hoteles de categoría turista, con desayunos diarios.",
@@ -327,9 +326,7 @@
         "Impuestos hoteleros locales, que se pagan en destino y varían por ciudad.",
         "Exceso de equipaje."
       ],
-      "galeria": [
-        "https://one.cdnmega.com/images/viajes/covers/12817-megaeuropadtc-1024x575-1_6a5a5827d80c0.webp"
-      ],
+      "video": "https://www.youtube.com/watch?v=1HxkMJPj_Z4",
       "notas": "Precio por persona en ocupación doble, con impuestos aéreos incluidos. El precio varía según la fecha de salida (desde $2,797 USD; algunas fechas $2,897 o $2,997 USD). El pago en México se realiza en pesos mexicanos al tipo de cambio vigente el día del pago. Precios sujetos a disponibilidad y a cambios hasta confirmar la reservación; te confirmamos el precio total por escrito antes de pagar. Hoteles previstos o similares de categoría turista en Madrid, Burdeos, París, Zúrich, Venecia, Roma, Florencia, Riviera Francesa y Barcelona. Pasaporte con vigencia mínima de 6 meses desde la salida. Importante: la conexión aérea puede ser vía Estados Unidos, Europa, Canadá o Panamá; si es vía Estados Unidos se requiere visa americana de tránsito o ESTA, así que avísanos al reservar si no cuentas con visa americana o canadiense. El orden del itinerario puede modificarse por razones técnicas u operativas.",
       "ocultar": false
     }
