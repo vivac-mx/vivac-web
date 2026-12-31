@@ -20,4 +20,5 @@ VIVAC is a Mexican online travel agency offering customized packages to Cancún 
 
 - [Vive la Magia del Perú](https://www.vivac.mx/paquetes/vive-magia-peru.html): Vive la Magia del Perú; visitando lugares increíbles como Lima · Cusco · Koricancha · Valle Sagrado de los Incas · Pisac · Maras · Moray · Ollantaytambo · Machu Picchu
 - [Con Sabor a Colombia desde Cancún](https://www.vivac.mx/paquetes/con-sabor-a-colombia-cancun.html): Medellín, Cartagena y Bogotá en un solo viaje, con vuelo desde Cancún, hoteles 4 estrellas, desayunos y visitas de ciudad.
+- [Mega Europa desde tu Ciudad](https://www.vivac.mx/paquetes/mega-europa-desde-tu-ciudad.html): El gran circuito europeo: Madrid, París, Venecia, Roma, Florencia, la Riviera Francesa y Barcelona en 17 días, con vuelos, hoteles, desayunos y guía en español.
 <!-- paquetes:fin -->
